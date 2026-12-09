@@ -6,7 +6,6 @@
   "okButton": "OK",
   "comingSoon": "Coming Soon...",
   "retryAgain": "Try Again",
-
   "onboardingNotificationTitle": "Never Miss A Prayer",
   "onboardingNotificationSubtitle": "Allow notifications to wake up your screen and\nhear the beautiful Adhan at prayer times",
   "allowNotificationsButton": "Allow Notifications",
@@ -18,11 +17,9 @@
       }
     }
   },
-
   "onboardingLocationTitle": "Accurate Prayer Times",
   "onboardingLocationSubtitle": "Please allow location access to calculate exact\nprayer times for your city",
   "enableLocationButton": "Enable Location Access",
-
   "detectedLocation": "Detected Location",
   "loadingPrayer": "Loading prayer...",
   "loadingPrayerTimes": "Loading prayer times...",
@@ -40,7 +37,6 @@
   "dailyPrayerSchedule": "DAILY PRAYER SCHEDULE",
   "comingUpNext": "COMING UP NEXT",
   "alarmsArmed": ".. Alarms Armed",
-
   "prayerFajr": "Fajr",
   "prayerSunrise": "Sunrise",
   "prayerDhuhr": "Dhuhr",
@@ -48,7 +44,6 @@
   "prayerMaghrib": "Maghrib",
   "prayerIsha": "Isha",
   "prayerGeneral": "Prayer",
-
   "adhanChannelName": "Adhan Notifications",
   "adhanChannelDesc": "Adhan and prayer time alerts channel",
   "adhanNotificationTitle": "It's time for {prayer} prayer",
@@ -60,14 +55,12 @@
     }
   },
   "adhanNotificationBody": "Come to Prayer 🕌",
-
   "errorLocationDisabled": "Location services are disabled. Please turn on GPS.",
   "errorLocationDenied": "Location permission denied. Please grant location access.",
   "errorLocationPermanentlyDenied": "Location permission is permanently denied. Please enable it in device settings.",
   "errorLoadCityName": "Failed to detect city name.",
   "errorLoadPrayerTimes": "Failed to load prayer times. Please try again.",
   "unknownLocation": "Unknown Location",
-
   "settingsTitle": "Settings",
   "alarmAndNotificationSection": "ALARM & NOTIFICATION",
   "adhanSounds": "Adhan Sounds",
@@ -95,8 +88,7 @@
   "contactUs": "Contact Us",
   "privacyPolicy": "Privacy Policy",
   "aboutAndRateUs": "About & Rate Us",
-  "versionNumber": "v1.0.0",
-
+  "versionNumber": "v1.1.0",
   "developerName": "Ahmed Salah",
   "developerRole": "Software Engineer • Pray in Time",
   "developerBio": "Have questions, feedback, or need help? Feel free to reach out anytime.",
@@ -145,7 +137,6 @@
       }
     }
   },
-
   "privacyEmailSubject": "Pray in Time - Privacy Inquiry",
   "privacyShieldTitle": "Your Privacy is Sacred",
   "privacyShieldDesc": "Pray in Time operates completely on-device without tracking, ads, or external data collection.",
@@ -183,7 +174,34 @@
       }
     }
   },
-  "privacyFooterVersion": "Pray in Time • Version 1.0.0",
-  "privacyLastUpdated": "Last Updated: November 2026"
+  "privacyFooterVersion": "Pray in Time • Version 1.1.0",
+  "privacyLastUpdated": "Last Updated: November 2026",
+  "aboutHeroTagline": "Your faithful companion for accurate prayer times & full Adhan alerts — built with privacy and simplicity.",
+  "rateUsCardTitle": "Enjoying Pray in Time?",
+  "rateUsCardSubtitle": "Your 5-star review on APKPure helps other Muslims discover the app and motivates us to keep improving!",
+  "rateOnApkpureButton": "Write a Review on APKPure",
+  "shareAndUpdatesHeader": "SHARE & UPDATES",
+  "shareAppTitle": "Share App (Sadaqah Jariyah)",
+  "shareAppSubtitle": "Send download link to family & friends via WhatsApp",
+  "shareAction": "Share",
+  "copyAppLinkTitle": "Copy Download Link",
+  "copyAppLinkSubtitle": "apkpure.com/pray-in-time",
+  "appLinkLabel": "Download link",
+  "checkUpdatesTitle": "Check for Updates",
+  "checkUpdatesSubtitle": "Download the latest release from APKPure",
+  "openStoreAction": "Open",
+  "shareWhatsappMessage": "🕌 Pray in Time (صلاتي في وقتها)\nAccurate prayer times & full Adhan alarm even when the app is closed!\n\nDownload from APKPure:\n{url}",
+  "@shareWhatsappMessage": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutCalculationHeader": "PRAYER CALCULATION & FEATURES",
+  "calcMethodTitle": "Calculation Method",
+  "calcMethodDesc": "Egyptian General Authority of Survey • Shafi'i Madhab",
+  "alarmEngineTitle": "14-Day Native Adhan Engine",
+  "alarmEngineDesc": "Works offline in the background & restores alarms after phone restart",
+  "aboutFooterText": "Made with ❤️ for Muslims everywhere"
 }
-

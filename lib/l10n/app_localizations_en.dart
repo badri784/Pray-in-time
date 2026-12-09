@@ -204,7 +204,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutAndRateUs => 'About & Rate Us';
 
   @override
-  String get versionNumber => 'v1.0.0';
+  String get versionNumber => 'v1.1.0';
 
   @override
   String get developerName => 'Ahmed Salah';
@@ -402,8 +402,78 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get privacyFooterVersion => 'Pray in Time • Version 1.0.0';
+  String get privacyFooterVersion => 'Pray in Time • Version 1.1.0';
 
   @override
   String get privacyLastUpdated => 'Last Updated: November 2026';
+
+  @override
+  String get aboutHeroTagline =>
+      'Your faithful companion for accurate prayer times & full Adhan alerts — built with privacy and simplicity.';
+
+  @override
+  String get rateUsCardTitle => 'Enjoying Pray in Time?';
+
+  @override
+  String get rateUsCardSubtitle =>
+      'Your 5-star review on APKPure helps other Muslims discover the app and motivates us to keep improving!';
+
+  @override
+  String get rateOnApkpureButton => 'Write a Review on APKPure';
+
+  @override
+  String get shareAndUpdatesHeader => 'SHARE & UPDATES';
+
+  @override
+  String get shareAppTitle => 'Share App (Sadaqah Jariyah)';
+
+  @override
+  String get shareAppSubtitle =>
+      'Send download link to family & friends via WhatsApp';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String get copyAppLinkTitle => 'Copy Download Link';
+
+  @override
+  String get copyAppLinkSubtitle => 'apkpure.com/pray-in-time';
+
+  @override
+  String get appLinkLabel => 'Download link';
+
+  @override
+  String get checkUpdatesTitle => 'Check for Updates';
+
+  @override
+  String get checkUpdatesSubtitle => 'Download the latest release from APKPure';
+
+  @override
+  String get openStoreAction => 'Open';
+
+  @override
+  String shareWhatsappMessage(String url) {
+    return '🕌 Pray in Time (صلاتي في وقتها)\nAccurate prayer times & full Adhan alarm even when the app is closed!\n\nDownload from APKPure:\n$url';
+  }
+
+  @override
+  String get aboutCalculationHeader => 'PRAYER CALCULATION & FEATURES';
+
+  @override
+  String get calcMethodTitle => 'Calculation Method';
+
+  @override
+  String get calcMethodDesc =>
+      'Egyptian General Authority of Survey • Shafi\'i Madhab';
+
+  @override
+  String get alarmEngineTitle => '14-Day Native Adhan Engine';
+
+  @override
+  String get alarmEngineDesc =>
+      'Works offline in the background & restores alarms after phone restart';
+
+  @override
+  String get aboutFooterText => 'Made with ❤️ for Muslims everywhere';
 }

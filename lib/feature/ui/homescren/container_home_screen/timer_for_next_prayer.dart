@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/utils/responsive_helper.dart';
 
 class TimerForNextPrayer extends StatefulWidget {
@@ -54,6 +56,8 @@ class _TimerForNextPrayerState extends State<TimerForNextPrayer> {
         _remaining = Duration.zero;
         isDayEnd = true;
       });
+      // to avoid the bug when user open the app and the counter reach 00,00,00
+      context.read<PrayerTimeCubit>().getMyCoordinates();
     } else {
       setState(() {
         _remaining = target.difference(now);

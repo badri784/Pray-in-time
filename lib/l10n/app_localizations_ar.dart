@@ -204,7 +204,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutAndRateUs => 'عن التطبيق وتقييمنا';
 
   @override
-  String get versionNumber => 'الإصدار 1.0.0';
+  String get versionNumber => 'الإصدار 1.1.0';
 
   @override
   String get developerName => 'أحمد البدري';
@@ -402,8 +402,77 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get privacyFooterVersion => 'صلاتي في وقتها • الإصدار 1.0.0';
+  String get privacyFooterVersion => 'صلاتي في وقتها • الإصدار 1.1.0';
 
   @override
   String get privacyLastUpdated => 'آخر تحديث: نوفمبر 2026';
+
+  @override
+  String get aboutHeroTagline =>
+      'رفيقك الأمين لمواقيت الصلاة الدقيقة وتنبيهات الأذان الكاملة — صُمم بخصوصية وبساطة تامة.';
+
+  @override
+  String get rateUsCardTitle => 'هل أعجبك تطبيق صلاتي في وقتها؟';
+
+  @override
+  String get rateUsCardSubtitle =>
+      'تقييمك بـ 5 نجوم على APKPure يساعد غيرك في الوصول للتطبيق ويشجعنا على إضافة المزيد من المميزات!';
+
+  @override
+  String get rateOnApkpureButton => 'اكتب تقييمك على APKPure';
+
+  @override
+  String get shareAndUpdatesHeader => 'المشاركة والتحديثات';
+
+  @override
+  String get shareAppTitle => 'شارك التطبيق (صدقة جارية)';
+
+  @override
+  String get shareAppSubtitle => 'أرسل رابط التحميل لأهلك وأصدقائك عبر واتساب';
+
+  @override
+  String get shareAction => 'مشاركة';
+
+  @override
+  String get copyAppLinkTitle => 'نسخ رابط تحميل التطبيق';
+
+  @override
+  String get copyAppLinkSubtitle => 'apkpure.com/pray-in-time';
+
+  @override
+  String get appLinkLabel => 'رابط التحميل';
+
+  @override
+  String get checkUpdatesTitle => 'التحقق من التحديثات';
+
+  @override
+  String get checkUpdatesSubtitle =>
+      'حمّل أحدث إصدار رسمي من صفحة التطبيق على APKPure';
+
+  @override
+  String get openStoreAction => 'فتح';
+
+  @override
+  String shareWhatsappMessage(String url) {
+    return '🕌 تطبيق صلاتي في وقتها (Pray in Time)\nمواقيت صلاة دقيقة ومنبه أذان كامل يعمل حتى والتطبيق مغلق وبدون إعلانات!\n\nحمّله الآن من APKPure:\n$url';
+  }
+
+  @override
+  String get aboutCalculationHeader => 'طريقة الحساب والمميزات';
+
+  @override
+  String get calcMethodTitle => 'التقويم وطريقة الحساب';
+
+  @override
+  String get calcMethodDesc => 'الهيئة المصرية العامة للمساحة • المذهب الشافعي';
+
+  @override
+  String get alarmEngineTitle => 'محرك أذان تلقائي لمدة 14 يوماً';
+
+  @override
+  String get alarmEngineDesc =>
+      'يعمل في الخلفية بدون إنترنت ويستعيد المنبهات بعد إعادة تشغيل الهاتف';
+
+  @override
+  String get aboutFooterText => 'صُنع بحب ❤️ لخدمة المسلمين في كل مكان';
 }

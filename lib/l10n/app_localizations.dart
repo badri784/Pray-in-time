@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @versionNumber.
   ///
   /// In en, this message translates to:
-  /// **'v1.0.0'**
+  /// **'v1.1.0'**
   String get versionNumber;
 
   /// No description provided for @developerName.
@@ -809,7 +809,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyFooterVersion.
   ///
   /// In en, this message translates to:
-  /// **'Pray in Time • Version 1.0.0'**
+  /// **'Pray in Time • Version 1.1.0'**
   String get privacyFooterVersion;
 
   /// No description provided for @privacyLastUpdated.
@@ -817,6 +817,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last Updated: November 2026'**
   String get privacyLastUpdated;
+
+  /// No description provided for @aboutHeroTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your faithful companion for accurate prayer times & full Adhan alerts — built with privacy and simplicity.'**
+  String get aboutHeroTagline;
+
+  /// No description provided for @rateUsCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying Pray in Time?'**
+  String get rateUsCardTitle;
+
+  /// No description provided for @rateUsCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your 5-star review on APKPure helps other Muslims discover the app and motivates us to keep improving!'**
+  String get rateUsCardSubtitle;
+
+  /// No description provided for @rateOnApkpureButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a Review on APKPure'**
+  String get rateOnApkpureButton;
+
+  /// No description provided for @shareAndUpdatesHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'SHARE & UPDATES'**
+  String get shareAndUpdatesHeader;
+
+  /// No description provided for @shareAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share App (Sadaqah Jariyah)'**
+  String get shareAppTitle;
+
+  /// No description provided for @shareAppSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send download link to family & friends via WhatsApp'**
+  String get shareAppSubtitle;
+
+  /// No description provided for @shareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareAction;
+
+  /// No description provided for @copyAppLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Download Link'**
+  String get copyAppLinkTitle;
+
+  /// No description provided for @copyAppLinkSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'apkpure.com/pray-in-time'**
+  String get copyAppLinkSubtitle;
+
+  /// No description provided for @appLinkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download link'**
+  String get appLinkLabel;
+
+  /// No description provided for @checkUpdatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for Updates'**
+  String get checkUpdatesTitle;
+
+  /// No description provided for @checkUpdatesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the latest release from APKPure'**
+  String get checkUpdatesSubtitle;
+
+  /// No description provided for @openStoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openStoreAction;
+
+  /// No description provided for @shareWhatsappMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'🕌 Pray in Time (صلاتي في وقتها)\nAccurate prayer times & full Adhan alarm even when the app is closed!\n\nDownload from APKPure:\n{url}'**
+  String shareWhatsappMessage(String url);
+
+  /// No description provided for @aboutCalculationHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'PRAYER CALCULATION & FEATURES'**
+  String get aboutCalculationHeader;
+
+  /// No description provided for @calcMethodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation Method'**
+  String get calcMethodTitle;
+
+  /// No description provided for @calcMethodDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian General Authority of Survey • Shafi\'i Madhab'**
+  String get calcMethodDesc;
+
+  /// No description provided for @alarmEngineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'14-Day Native Adhan Engine'**
+  String get alarmEngineTitle;
+
+  /// No description provided for @alarmEngineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline in the background & restores alarms after phone restart'**
+  String get alarmEngineDesc;
+
+  /// No description provided for @aboutFooterText.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with ❤️ for Muslims everywhere'**
+  String get aboutFooterText;
 }
 
 class _AppLocalizationsDelegate
