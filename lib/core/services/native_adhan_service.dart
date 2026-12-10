@@ -66,4 +66,14 @@ class NativeAdhanService {
     if (defaultTargetPlatform != TargetPlatform.android) return;
     await _channel.invokeMethod<bool>('stopPreview');
   }
+
+  static Future<int> getAppBuildNumber() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return 0;
+    try {
+      final int? value = await _channel.invokeMethod<int>('getAppBuildNumber');
+      return value ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
 }

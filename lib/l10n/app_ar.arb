@@ -151,5 +151,11 @@
   "adhanSoundQatamiSubtitle": "الاذان بصوت الشيخ ناصر القطامي",
   "adhanSoundSaved": "تم اختيار صوت الأذان: {name}",
   "saveButton": "حفظ",
-  "backButton": "رجوع"
+  "backButton": "رجوع",
+
+  "updateAvailableTitle": "يتوفر تحديث جديد",
+  "updateVersionBadge": "الإصدار {version}",
+  "updateWhatsNew": "الجديد في هذا التحديث:",
+  "updateNowButton": "تحديث الآن",
+  "updateLaterButton": "لاحقاً"
 }

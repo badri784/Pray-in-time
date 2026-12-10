@@ -221,5 +221,18 @@
     }
   },
   "saveButton": "Save",
-  "backButton": "Back"
+  "backButton": "Back",
+
+  "updateAvailableTitle": "New Update Available",
+  "updateVersionBadge": "Version {version}",
+  "@updateVersionBadge": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateWhatsNew": "What's New:",
+  "updateNowButton": "Update Now",
+  "updateLaterButton": "Later"
 }

@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
+
+import '../../../core/logic/prayer_time_cubit.dart';
+import '../../../core/services/update_checker_service.dart';
+import '../../widget/app_update_dialog.dart';
 import 'container_home_screen/alarms_armed.dart';
 import 'container_home_screen/container_next_prayer_builder.dart';
 import 'home_widget/daily_prayer.dart';
@@ -8,8 +13,43 @@ import 'home_widget/hijri_date.dart';
 import 'home_widget/home_app_bar.dart';
 import 'home_widget/prayer_time_provider.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkAppUpdate();
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      context.read<PrayerTimeCubit>().getMyCoordinates();
+      setState(() {});
+    }
+  }
+
+  Future<void> _checkAppUpdate() async {
+    final AppUpdateInfo? updateInfo =
+        await UpdateCheckerService.checkForUpdate();
+    if (!mounted || updateInfo == null) return;
+    await showAppUpdateDialog(context, updateInfo);
+  }
 
   @override
   Widget build(BuildContext context) {

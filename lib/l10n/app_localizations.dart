@@ -1009,6 +1009,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get backButton;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Update Available'**
+  String get updateAvailableTitle;
+
+  /// No description provided for @updateVersionBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String updateVersionBadge(String version);
+
+  /// No description provided for @updateWhatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s New:'**
+  String get updateWhatsNew;
+
+  /// No description provided for @updateNowButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get updateNowButton;
+
+  /// No description provided for @updateLaterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLaterButton;
 }
 
 class _AppLocalizationsDelegate

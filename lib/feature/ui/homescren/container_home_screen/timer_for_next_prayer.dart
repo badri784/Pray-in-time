@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/utils/responsive_helper.dart';
 
@@ -18,6 +19,7 @@ class _TimerForNextPrayerState extends State<TimerForNextPrayer> {
   Timer? _timer;
   bool isDayEnd = false;
   bool salahIsNow = false;
+  bool _didTriggerRefresh = false;
 
   String dayEndAndNextPrayer(DateTime date) {
     DateTime now = DateTime.now();
@@ -31,7 +33,7 @@ class _TimerForNextPrayerState extends State<TimerForNextPrayer> {
   @override
   void initState() {
     super.initState();
-    _updateRemaining();
+    _updateRemaining(callSetState: false);
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       _updateRemaining();
     });
@@ -41,28 +43,47 @@ class _TimerForNextPrayerState extends State<TimerForNextPrayer> {
   void didUpdateWidget(TimerForNextPrayer oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.nextPrayerTime != widget.nextPrayerTime) {
-      setState(() {
-        _updateRemaining();
-      });
+      _didTriggerRefresh = false;
+      _updateRemaining(callSetState: false);
     }
   }
 
-  void _updateRemaining() {
+  void _updateRemaining({bool callSetState = true}) {
+    if (callSetState && !mounted) return;
+
     final now = DateTime.now();
     final target = widget.nextPrayerTime;
-    if (target == null || target.isBefore(now)) {
-      setState(() {
-        //if now is after the next prayer time , then it is the next prayer time
+    if (target == null || !target.isAfter(now)) {
+      void applyZero() {
         _remaining = Duration.zero;
         isDayEnd = true;
-      });
-      // to avoid the bug when user open the app and the counter reach 00,00,00
-      context.read<PrayerTimeCubit>().getMyCoordinates();
+      }
+
+      if (callSetState) {
+        setState(applyZero);
+      } else {
+        applyZero();
+      }
+
+      if (!_didTriggerRefresh) {
+        _didTriggerRefresh = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            context.read<PrayerTimeCubit>().getMyCoordinates();
+          }
+        });
+      }
     } else {
-      setState(() {
+      void applyRemaining() {
         _remaining = target.difference(now);
         isDayEnd = false;
-      });
+      }
+
+      if (callSetState) {
+        setState(applyRemaining);
+      } else {
+        applyRemaining();
+      }
     }
   }
 

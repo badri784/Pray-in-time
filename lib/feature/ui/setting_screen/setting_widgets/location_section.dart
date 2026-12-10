@@ -1,12 +1,15 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/logic/prayer_time_cubit.dart';
+import '../../../../core/logic/prayer_time_state.dart';
 import 'ambr_container.dart';
 import 'settings_listtile.dart';
 
@@ -27,9 +30,12 @@ class LocationSection extends StatelessWidget {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       final double? lat = prefs.getDouble('saved_lat');
       final double? lng = prefs.getDouble('saved_lng');
+      if (lat == null || lng == null) {
+        return '';
+      }
       final Geocoding geocoding = Geocoding();
       final List<Placemark> placemarks = await geocoding
-          .placemarkFromCoordinates(lat!, lng!)
+          .placemarkFromCoordinates(lat, lng)
           .timeout(const Duration(seconds: 5));
       if (placemarks.isNotEmpty) {
         final Placemark place = placemarks.first;
@@ -37,6 +43,10 @@ class LocationSection extends StatelessWidget {
         final String country = place.country ?? '';
         if (area.isNotEmpty && country.isNotEmpty) {
           return '$area, $country';
+        } else if (area.isNotEmpty) {
+          return area;
+        } else if (country.isNotEmpty) {
+          return country;
         }
       }
     } catch (e) {
@@ -80,28 +90,33 @@ class LocationSection extends StatelessWidget {
         Material(
           color: const Color(0xff121829),
           borderRadius: BorderRadius.circular(12.r),
-          child: FutureBuilder<String?>(
-            future: _loadSavedCity(),
-            builder: (context, snapshot) {
-              final String city =
-                  snapshot.connectionState == ConnectionState.waiting
-                  ? l10n.loading
-                  : (snapshot.data ?? l10n.cityNotFound);
-              return ListTileSetting(
-                text: l10n.currentLocation,
-                subtitle: l10n.autoDetectSubtitle(city),
-                leading: const AmberContainer(icon: Icons.location_on),
-                trailing: const Icon(Icons.done_sharp),
-                textStyle: context.adaptiveFont(
-                  color: Colors.white,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w400,
-                ),
-                subtitleStyle: context.adaptiveFont(
-                  color: Colors.white.withValues(alpha: 0.4),
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w400,
-                ),
+          child: BlocBuilder<PrayerTimeCubit, PrayerTimeState>(
+            builder: (context, state) {
+              return FutureBuilder<String?>(
+                key: ValueKey<int>(identityHashCode(state)),
+                future: _loadSavedCity(),
+                builder: (context, snapshot) {
+                  final String city =
+                      snapshot.connectionState == ConnectionState.waiting
+                      ? l10n.loading
+                      : (snapshot.data ?? l10n.cityNotFound);
+                  return ListTileSetting(
+                    text: l10n.currentLocation,
+                    subtitle: l10n.autoDetectSubtitle(city),
+                    leading: const AmberContainer(icon: Icons.location_on),
+                    trailing: const Icon(Icons.done_sharp),
+                    textStyle: context.adaptiveFont(
+                      color: Colors.white,
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    subtitleStyle: context.adaptiveFont(
+                      color: Colors.white.withValues(alpha: 0.4),
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  );
+                },
               );
             },
           ),

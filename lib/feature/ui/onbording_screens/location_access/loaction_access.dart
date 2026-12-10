@@ -72,11 +72,13 @@ class LoactionAccess extends StatelessWidget {
                           context.pushReplacementName(Routes.homeScreen);
                         }
                         if (state is PrayerTimeError) {
-                          SnackBar(
-                            content: Text(
-                              PrayerTimeErrorWidget.resolveErrorMessage(
-                                context,
-                                state.message,
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                PrayerTimeErrorWidget.resolveErrorMessage(
+                                  context,
+                                  state.message,
+                                ),
                               ),
                             ),
                           );

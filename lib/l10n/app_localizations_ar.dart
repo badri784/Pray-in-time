@@ -511,4 +511,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backButton => 'رجوع';
+
+  @override
+  String get updateAvailableTitle => 'يتوفر تحديث جديد';
+
+  @override
+  String updateVersionBadge(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get updateWhatsNew => 'الجديد في هذا التحديث:';
+
+  @override
+  String get updateNowButton => 'تحديث الآن';
+
+  @override
+  String get updateLaterButton => 'لاحقاً';
 }

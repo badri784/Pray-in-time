@@ -1,6 +1,7 @@
 package com.example.pray_in_time
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Build
@@ -100,6 +101,29 @@ class MainActivity : FlutterActivity() {
                 "stopPreview" -> {
                     stopPreviewPlayer()
                     result.success(true)
+                }
+
+                "getAppBuildNumber" -> {
+                    try {
+                        val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            packageManager.getPackageInfo(
+                                packageName,
+                                PackageManager.PackageInfoFlags.of(0)
+                            )
+                        } else {
+                            @Suppress("DEPRECATION")
+                            packageManager.getPackageInfo(packageName, 0)
+                        }
+                        val versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                            pkgInfo.longVersionCode
+                        } else {
+                            @Suppress("DEPRECATION")
+                            pkgInfo.versionCode.toLong()
+                        }
+                        result.success(versionCode)
+                    } catch (e: Exception) {
+                        result.success(0L)
+                    }
                 }
 
                 else -> result.notImplemented()

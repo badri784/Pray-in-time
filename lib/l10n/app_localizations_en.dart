@@ -512,4 +512,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backButton => 'Back';
+
+  @override
+  String get updateAvailableTitle => 'New Update Available';
+
+  @override
+  String updateVersionBadge(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateWhatsNew => 'What\'s New:';
+
+  @override
+  String get updateNowButton => 'Update Now';
+
+  @override
+  String get updateLaterButton => 'Later';
 }
