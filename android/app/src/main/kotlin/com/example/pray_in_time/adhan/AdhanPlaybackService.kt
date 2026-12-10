@@ -33,6 +33,15 @@ class AdhanPlaybackService : Service() {
         private const val COMPLETED_NOTIFICATION_ID = 7002
         private const val FLUTTER_PREFS_NAME = "FlutterSharedPreferences"
         private const val FLUTTER_LOCALE_KEY = "flutter.app_locale"
+        const val FLUTTER_SOUND_KEY = "flutter.selected_adhan_sound"
+
+        fun resolveSoundResId(soundKey: String?): Int {
+            return when (soundKey) {
+                "adhan_gazy" -> R.raw.adhan_gazy
+                "nasser_elkatame" -> R.raw.nasser_elkatame
+                else -> R.raw.alarm
+            }
+        }
     }
 
     private var mediaPlayer: MediaPlayer? = null
@@ -40,6 +49,12 @@ class AdhanPlaybackService : Service() {
     private var audioFocusRequest: AudioFocusRequest? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun getSelectedSoundResId(): Int {
+        val prefs = getSharedPreferences(FLUTTER_PREFS_NAME, Context.MODE_PRIVATE)
+        val saved = prefs.getString(FLUTTER_SOUND_KEY, null)
+        return resolveSoundResId(saved)
+    }
 
     private fun isArabicLocale(): Boolean {
         val prefs = getSharedPreferences(FLUTTER_PREFS_NAME, Context.MODE_PRIVATE)
@@ -92,7 +107,7 @@ class AdhanPlaybackService : Service() {
         requestAlarmAudioFocus()
 
         try {
-            val afd = resources.openRawResourceFd(R.raw.alarm)
+            val afd = resources.openRawResourceFd(getSelectedSoundResId())
             mediaPlayer = MediaPlayer().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()

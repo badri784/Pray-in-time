@@ -405,7 +405,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacyFooterVersion => 'صلاتي في وقتها • الإصدار 1.1.0';
 
   @override
-  String get privacyLastUpdated => 'آخر تحديث: نوفمبر 2026';
+  String get privacyLastUpdated => 'آخر تحديث: ديسمبر 2026';
 
   @override
   String get aboutHeroTagline =>
@@ -475,4 +475,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutFooterText => 'صُنع بحب ❤️ لخدمة المسلمين في كل مكان';
+
+  @override
+  String get chooseAdhanSound => 'اختر صوت الأذان';
+
+  @override
+  String get chooseAdhanSoundHint =>
+      'اضغط على المؤذن للاختيار، أو زر التشغيل للاستماع';
+
+  @override
+  String get adhanSoundDefault => 'الأذان بصوت الشيخ مشاري راشد العفاسي';
+
+  @override
+  String get adhanSoundDefaultSubtitle => 'مشاري راشد العفاسي';
+
+  @override
+  String get adhanSoundGazy => 'الشيخ محمد جازي';
+
+  @override
+  String get adhanSoundGazySubtitle => 'الاذان بصوت الشيخ محمد جازي';
+
+  @override
+  String get adhanSoundQatami => 'الشيخ ناصر القطامي';
+
+  @override
+  String get adhanSoundQatamiSubtitle => 'الاذان بصوت الشيخ ناصر القطامي';
+
+  @override
+  String adhanSoundSaved(String name) {
+    return 'تم اختيار صوت الأذان: $name';
+  }
+
+  @override
+  String get saveButton => 'حفظ';
+
+  @override
+  String get backButton => 'رجوع';
 }

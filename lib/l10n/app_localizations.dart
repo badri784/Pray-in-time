@@ -815,7 +815,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyLastUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Last Updated: November 2026'**
+  /// **'Last Updated: December 2026'**
   String get privacyLastUpdated;
 
   /// No description provided for @aboutHeroTagline.
@@ -943,6 +943,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made with ❤️ for Muslims everywhere'**
   String get aboutFooterText;
+
+  /// No description provided for @chooseAdhanSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Adhan Sound'**
+  String get chooseAdhanSound;
+
+  /// No description provided for @chooseAdhanSoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a muezzin to select, or press play to preview'**
+  String get chooseAdhanSoundHint;
+
+  /// No description provided for @adhanSoundDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan by Sheikh Mishary Alafasy'**
+  String get adhanSoundDefault;
+
+  /// No description provided for @adhanSoundDefaultSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheikh Mishary Alafasy'**
+  String get adhanSoundDefaultSubtitle;
+
+  /// No description provided for @adhanSoundGazy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheikh Mohamed Gazy'**
+  String get adhanSoundGazy;
+
+  /// No description provided for @adhanSoundGazySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm reverent Adhan'**
+  String get adhanSoundGazySubtitle;
+
+  /// No description provided for @adhanSoundQatami.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheikh Nasser Al-Qatami'**
+  String get adhanSoundQatami;
+
+  /// No description provided for @adhanSoundQatamiSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Melodious soulful Adhan'**
+  String get adhanSoundQatamiSubtitle;
+
+  /// No description provided for @adhanSoundSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan sound set to {name}'**
+  String adhanSoundSaved(String name);
+
+  /// No description provided for @saveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveButton;
+
+  /// No description provided for @backButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backButton;
 }
 
 class _AppLocalizationsDelegate

@@ -405,7 +405,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyFooterVersion => 'Pray in Time • Version 1.1.0';
 
   @override
-  String get privacyLastUpdated => 'Last Updated: November 2026';
+  String get privacyLastUpdated => 'Last Updated: December 2026';
 
   @override
   String get aboutHeroTagline =>
@@ -476,4 +476,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutFooterText => 'Made with ❤️ for Muslims everywhere';
+
+  @override
+  String get chooseAdhanSound => 'Choose Adhan Sound';
+
+  @override
+  String get chooseAdhanSoundHint =>
+      'Tap a muezzin to select, or press play to preview';
+
+  @override
+  String get adhanSoundDefault => 'Adhan by Sheikh Mishary Alafasy';
+
+  @override
+  String get adhanSoundDefaultSubtitle => 'Sheikh Mishary Alafasy';
+
+  @override
+  String get adhanSoundGazy => 'Sheikh Mohamed Gazy';
+
+  @override
+  String get adhanSoundGazySubtitle => 'Calm reverent Adhan';
+
+  @override
+  String get adhanSoundQatami => 'Sheikh Nasser Al-Qatami';
+
+  @override
+  String get adhanSoundQatamiSubtitle => 'Melodious soulful Adhan';
+
+  @override
+  String adhanSoundSaved(String name) {
+    return 'Adhan sound set to $name';
+  }
+
+  @override
+  String get saveButton => 'Save';
+
+  @override
+  String get backButton => 'Back';
 }

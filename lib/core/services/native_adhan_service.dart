@@ -8,6 +8,21 @@ class NativeAdhanService {
     'com.example.pray_in_time/adhan_alarm',
   );
 
+  static VoidCallback? _onPreviewCompleted;
+  static bool _handlerRegistered = false;
+
+  static void setOnPreviewCompleted(VoidCallback? callback) {
+    _onPreviewCompleted = callback;
+    if (!_handlerRegistered) {
+      _handlerRegistered = true;
+      _channel.setMethodCallHandler((MethodCall call) async {
+        if (call.method == 'onPreviewCompleted') {
+          _onPreviewCompleted?.call();
+        }
+      });
+    }
+  }
+
   static Future<void> scheduleAdhan({
     required int id,
     required String prayerName,
@@ -39,5 +54,16 @@ class NativeAdhanService {
       'prayerName': prayerName,
     });
   }
-}
 
+  static Future<void> previewAdhan(String soundKey) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    await _channel.invokeMethod<bool>('previewAdhan', <String, dynamic>{
+      'soundKey': soundKey,
+    });
+  }
+
+  static Future<void> stopPreview() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    await _channel.invokeMethod<bool>('stopPreview');
+  }
+}

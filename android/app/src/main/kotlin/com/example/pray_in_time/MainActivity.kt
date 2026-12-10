@@ -1,8 +1,11 @@
 package com.example.pray_in_time
 
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.WindowManager
 import com.example.pray_in_time.adhan.AdhanPlaybackService
 import com.example.pray_in_time.adhan.AdhanScheduler
@@ -12,8 +15,12 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     companion object {
+        private const val TAG = "MainActivity"
         private const val ADHAN_CHANNEL = "com.example.pray_in_time/adhan_alarm"
     }
+
+    private var previewPlayer: MediaPlayer? = null
+    private var adhanChannel: MethodChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,56 +41,136 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, ADHAN_CHANNEL)
-            .setMethodCallHandler { call, result ->
-                when (call.method) {
-                    "scheduleAdhan" -> {
-                        val id = call.argument<Int>("id")
-                        val prayerName = call.argument<String>("prayerName")
-                        val epochMillis = call.argument<Number>("epochMillis")?.toLong()
+        val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, ADHAN_CHANNEL)
+        adhanChannel = channel
 
-                        if (id == null || prayerName == null || epochMillis == null) {
-                            result.error("INVALID_ARGS", "Missing id, prayerName, or epochMillis", null)
-                        } else {
-                            AdhanScheduler.schedule(applicationContext, id, prayerName, epochMillis)
-                            result.success(true)
-                        }
-                    }
+        channel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "scheduleAdhan" -> {
+                    val id = call.argument<Int>("id")
+                    val prayerName = call.argument<String>("prayerName")
+                    val epochMillis = call.argument<Number>("epochMillis")?.toLong()
 
-                    "cancelAdhan" -> {
-                        val id = call.argument<Int>("id")
-                        if (id == null) {
-                            result.error("INVALID_ARGS", "Missing id", null)
-                        } else {
-                            AdhanScheduler.cancel(applicationContext, id)
-                            result.success(true)
-                        }
-                    }
-
-                    "stopAdhan" -> {
-                        val stopIntent = Intent(applicationContext, AdhanPlaybackService::class.java).apply {
-                            action = AdhanPlaybackService.ACTION_STOP_ADHAN
-                        }
-                        applicationContext.startService(stopIntent)
+                    if (id == null || prayerName == null || epochMillis == null) {
+                        result.error("INVALID_ARGS", "Missing id, prayerName, or epochMillis", null)
+                    } else {
+                        AdhanScheduler.schedule(applicationContext, id, prayerName, epochMillis)
                         result.success(true)
                     }
-
-                    "playAdhanNow" -> {
-                        val prayerName = call.argument<String>("prayerName") ?: "الصلاة"
-                        val serviceIntent = Intent(applicationContext, AdhanPlaybackService::class.java).apply {
-                            action = AdhanPlaybackService.ACTION_START_ADHAN
-                            putExtra(AdhanScheduler.EXTRA_PRAYER_NAME, prayerName)
-                        }
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            applicationContext.startForegroundService(serviceIntent)
-                        } else {
-                            applicationContext.startService(serviceIntent)
-                        }
-                        result.success(true)
-                    }
-
-                    else -> result.notImplemented()
                 }
+
+                "cancelAdhan" -> {
+                    val id = call.argument<Int>("id")
+                    if (id == null) {
+                        result.error("INVALID_ARGS", "Missing id", null)
+                    } else {
+                        AdhanScheduler.cancel(applicationContext, id)
+                        result.success(true)
+                    }
+                }
+
+                "stopAdhan" -> {
+                    val stopIntent = Intent(applicationContext, AdhanPlaybackService::class.java).apply {
+                        action = AdhanPlaybackService.ACTION_STOP_ADHAN
+                    }
+                    applicationContext.startService(stopIntent)
+                    result.success(true)
+                }
+
+                "playAdhanNow" -> {
+                    val prayerName = call.argument<String>("prayerName") ?: "الصلاة"
+                    val serviceIntent = Intent(applicationContext, AdhanPlaybackService::class.java).apply {
+                        action = AdhanPlaybackService.ACTION_START_ADHAN
+                        putExtra(AdhanScheduler.EXTRA_PRAYER_NAME, prayerName)
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        applicationContext.startForegroundService(serviceIntent)
+                    } else {
+                        applicationContext.startService(serviceIntent)
+                    }
+                    result.success(true)
+                }
+
+                "previewAdhan" -> {
+                    val soundKey = call.argument<String>("soundKey") ?: "alarm"
+                    startPreviewPlayer(soundKey)
+                    result.success(true)
+                }
+
+                "stopPreview" -> {
+                    stopPreviewPlayer()
+                    result.success(true)
+                }
+
+                else -> result.notImplemented()
             }
+        }
+    }
+
+    private fun startPreviewPlayer(soundKey: String) {
+        stopPreviewPlayer()
+
+        try {
+            val resId = AdhanPlaybackService.resolveSoundResId(soundKey)
+            val afd = resources.openRawResourceFd(resId)
+            previewPlayer = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .build()
+                )
+                setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                afd.close()
+                isLooping = false
+                setOnCompletionListener {
+                    stopPreviewPlayer()
+                    runOnUiThread {
+                        adhanChannel?.invokeMethod("onPreviewCompleted", null)
+                    }
+                }
+                setOnErrorListener { _, what, extra ->
+                    Log.e(TAG, "Preview MediaPlayer error (what=$what, extra=$extra)")
+                    stopPreviewPlayer()
+                    runOnUiThread {
+                        adhanChannel?.invokeMethod("onPreviewCompleted", null)
+                    }
+                    true
+                }
+                prepare()
+                start()
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error starting preview MediaPlayer: ${e.message}", e)
+            stopPreviewPlayer()
+            runOnUiThread {
+                adhanChannel?.invokeMethod("onPreviewCompleted", null)
+            }
+        }
+    }
+
+    private fun stopPreviewPlayer() {
+        try {
+            previewPlayer?.let { player ->
+                if (player.isPlaying) {
+                    player.stop()
+                }
+                player.release()
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Preview MediaPlayer release warning: ${e.message}")
+        } finally {
+            previewPlayer = null
+        }
+    }
+
+    override fun onPause() {
+        stopPreviewPlayer()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        stopPreviewPlayer()
+        super.onDestroy()
     }
 }

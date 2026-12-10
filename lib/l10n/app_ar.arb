@@ -119,7 +119,7 @@
   "privacyQuestionsDesc": "إذا كان لديك أي سؤال أو اقتراح بخصوص سياسة الخصوصية، يسعدنا تواصلك معنا.",
   "privacyEmailButton": "البريد: {email}",
   "privacyFooterVersion": "صلاتي في وقتها • الإصدار 1.1.0",
-  "privacyLastUpdated": "آخر تحديث: نوفمبر 2026",
+  "privacyLastUpdated": "آخر تحديث: ديسمبر 2026",
   "aboutHeroTagline": "رفيقك الأمين لمواقيت الصلاة الدقيقة وتنبيهات الأذان الكاملة — صُمم بخصوصية وبساطة تامة.",
   "rateUsCardTitle": "هل أعجبك تطبيق صلاتي في وقتها؟",
   "rateUsCardSubtitle": "تقييمك بـ 5 نجوم على APKPure يساعد غيرك في الوصول للتطبيق ويشجعنا على إضافة المزيد من المميزات!",
@@ -140,5 +140,16 @@
   "calcMethodDesc": "الهيئة المصرية العامة للمساحة • المذهب الشافعي",
   "alarmEngineTitle": "محرك أذان تلقائي لمدة 14 يوماً",
   "alarmEngineDesc": "يعمل في الخلفية بدون إنترنت ويستعيد المنبهات بعد إعادة تشغيل الهاتف",
-  "aboutFooterText": "صُنع بحب ❤️ لخدمة المسلمين في كل مكان"
+  "aboutFooterText": "صُنع بحب ❤️ لخدمة المسلمين في كل مكان",
+  "chooseAdhanSound": "اختر صوت الأذان",
+  "chooseAdhanSoundHint": "اضغط على المؤذن للاختيار، أو زر التشغيل للاستماع",
+  "adhanSoundDefault": "الأذان بصوت الشيخ مشاري راشد العفاسي",
+  "adhanSoundDefaultSubtitle": "مشاري راشد العفاسي",
+  "adhanSoundGazy": "الشيخ محمد جازي",
+  "adhanSoundGazySubtitle": "الاذان بصوت الشيخ محمد جازي",
+  "adhanSoundQatami": "الشيخ ناصر القطامي",
+  "adhanSoundQatamiSubtitle": "الاذان بصوت الشيخ ناصر القطامي",
+  "adhanSoundSaved": "تم اختيار صوت الأذان: {name}",
+  "saveButton": "حفظ",
+  "backButton": "رجوع"
 }

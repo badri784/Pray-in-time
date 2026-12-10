@@ -175,7 +175,7 @@
     }
   },
   "privacyFooterVersion": "Pray in Time • Version 1.1.0",
-  "privacyLastUpdated": "Last Updated: November 2026",
+  "privacyLastUpdated": "Last Updated: December 2026",
   "aboutHeroTagline": "Your faithful companion for accurate prayer times & full Adhan alerts — built with privacy and simplicity.",
   "rateUsCardTitle": "Enjoying Pray in Time?",
   "rateUsCardSubtitle": "Your 5-star review on APKPure helps other Muslims discover the app and motivates us to keep improving!",
@@ -203,5 +203,23 @@
   "calcMethodDesc": "Egyptian General Authority of Survey • Shafi'i Madhab",
   "alarmEngineTitle": "14-Day Native Adhan Engine",
   "alarmEngineDesc": "Works offline in the background & restores alarms after phone restart",
-  "aboutFooterText": "Made with ❤️ for Muslims everywhere"
+  "aboutFooterText": "Made with ❤️ for Muslims everywhere",
+  "chooseAdhanSound": "Choose Adhan Sound",
+  "chooseAdhanSoundHint": "Tap a muezzin to select, or press play to preview",
+  "adhanSoundDefault": "Adhan by Sheikh Mishary Alafasy",
+  "adhanSoundDefaultSubtitle": "Sheikh Mishary Alafasy",
+  "adhanSoundGazy": "Sheikh Mohamed Gazy",
+  "adhanSoundGazySubtitle": "Calm reverent Adhan",
+  "adhanSoundQatami": "Sheikh Nasser Al-Qatami",
+  "adhanSoundQatamiSubtitle": "Melodious soulful Adhan",
+  "adhanSoundSaved": "Adhan sound set to {name}",
+  "@adhanSoundSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saveButton": "Save",
+  "backButton": "Back"
 }
