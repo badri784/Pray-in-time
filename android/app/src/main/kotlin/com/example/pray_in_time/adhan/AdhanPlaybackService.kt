@@ -5,17 +5,23 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.database.ContentObserver
 import android.graphics.drawable.Icon
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.PowerManager
+import android.provider.Settings
 import android.util.Log
 import com.example.pray_in_time.MainActivity
 import com.example.pray_in_time.R
@@ -34,6 +40,12 @@ class AdhanPlaybackService : Service() {
         private const val FLUTTER_PREFS_NAME = "FlutterSharedPreferences"
         private const val FLUTTER_LOCALE_KEY = "flutter.app_locale"
         const val FLUTTER_SOUND_KEY = "flutter.selected_adhan_sound"
+        private const val ACTION_VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
+        private const val EXTRA_VOLUME_STREAM_TYPE = "android.media.EXTRA_VOLUME_STREAM_TYPE"
+        private const val VOLUME_GRACE_PERIOD_MS = 500L
+
+        @Volatile
+        var isPlayingAdhan: Boolean = false
 
         fun resolveSoundResId(soundKey: String?): Int {
             return when (soundKey) {
@@ -47,6 +59,13 @@ class AdhanPlaybackService : Service() {
     private var mediaPlayer: MediaPlayer? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var audioFocusRequest: AudioFocusRequest? = null
+    private var volumeReceiver: BroadcastReceiver? = null
+    private var volumeContentObserver: ContentObserver? = null
+    private var initialAlarmVolume: Int = -1
+    private var initialMusicVolume: Int = -1
+    private var initialRingVolume: Int = -1
+    private var playbackStartedAtMs: Long = 0L
+    private var isStoppingFromVolume: Boolean = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -132,6 +151,8 @@ class AdhanPlaybackService : Service() {
                 prepare()
                 start()
             }
+            isPlayingAdhan = true
+            registerVolumeButtonListeners()
             Log.d(TAG, "Playing full Adhan for $prayerName")
         } catch (e: Exception) {
             Log.e(TAG, "Error starting Adhan MediaPlayer: ${e.message}", e)
@@ -327,6 +348,9 @@ class AdhanPlaybackService : Service() {
     }
 
     private fun releaseAudioAndWakeLock() {
+        isPlayingAdhan = false
+        unregisterVolumeButtonListeners()
+
         try {
             mediaPlayer?.let { player ->
                 if (player.isPlaying) {
@@ -358,5 +382,118 @@ class AdhanPlaybackService : Service() {
     override fun onDestroy() {
         releaseAudioAndWakeLock()
         super.onDestroy()
+    }
+
+    private fun registerVolumeButtonListeners() {
+        unregisterVolumeButtonListeners()
+
+        val audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        initialAlarmVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
+        initialMusicVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+        initialRingVolume = audioManager.getStreamVolume(AudioManager.STREAM_RING)
+        playbackStartedAtMs = System.currentTimeMillis()
+        isStoppingFromVolume = false
+
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                if (isStoppingFromVolume) return
+                if (System.currentTimeMillis() - playbackStartedAtMs < VOLUME_GRACE_PERIOD_MS) return
+
+                val streamType = intent?.getIntExtra(EXTRA_VOLUME_STREAM_TYPE, -1) ?: -1
+                if (
+                    streamType == AudioManager.STREAM_ALARM ||
+                    streamType == AudioManager.STREAM_MUSIC ||
+                    streamType == AudioManager.STREAM_RING ||
+                    streamType == -1
+                ) {
+                    handleVolumeButtonStop()
+                }
+            }
+        }
+        volumeReceiver = receiver
+
+        val filter = IntentFilter(ACTION_VOLUME_CHANGED)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
+            } else {
+                @Suppress("DEPRECATION")
+                registerReceiver(receiver, filter)
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to register volumeReceiver: ${e.message}")
+            volumeReceiver = null
+        }
+
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                super.onChange(selfChange)
+                if (isStoppingFromVolume) return
+                if (System.currentTimeMillis() - playbackStartedAtMs < VOLUME_GRACE_PERIOD_MS) return
+
+                val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+                val alarmChanged = am.getStreamVolume(AudioManager.STREAM_ALARM) != initialAlarmVolume
+                val musicChanged = am.getStreamVolume(AudioManager.STREAM_MUSIC) != initialMusicVolume
+                val ringChanged = am.getStreamVolume(AudioManager.STREAM_RING) != initialRingVolume
+                if (alarmChanged || musicChanged || ringChanged) {
+                    handleVolumeButtonStop()
+                }
+            }
+        }
+        volumeContentObserver = observer
+
+        try {
+            contentResolver.registerContentObserver(
+                Settings.System.CONTENT_URI,
+                true,
+                observer
+            )
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to register volumeContentObserver: ${e.message}")
+            volumeContentObserver = null
+        }
+    }
+
+    private fun handleVolumeButtonStop() {
+        if (isStoppingFromVolume) return
+        isStoppingFromVolume = true
+
+        unregisterVolumeButtonListeners()
+
+        try {
+            if (initialAlarmVolume >= 0) {
+                val audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+                if (audioManager.getStreamVolume(AudioManager.STREAM_ALARM) != initialAlarmVolume) {
+                    audioManager.setStreamVolume(AudioManager.STREAM_ALARM, initialAlarmVolume, 0)
+                }
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to restore alarm volume: ${e.message}")
+        }
+
+        Log.d(TAG, "Adhan stopped by hardware volume button.")
+        stopAdhanAndSelf()
+    }
+
+    private fun unregisterVolumeButtonListeners() {
+        volumeReceiver?.let { receiver ->
+            try {
+                unregisterReceiver(receiver)
+            } catch (e: Exception) {
+                Log.w(TAG, "unregisterReceiver warning: ${e.message}")
+            } finally {
+                volumeReceiver = null
+            }
+        }
+
+        volumeContentObserver?.let { observer ->
+            try {
+                contentResolver.unregisterContentObserver(observer)
+            } catch (e: Exception) {
+                Log.w(TAG, "unregisterContentObserver warning: ${e.message}")
+            } finally {
+                volumeContentObserver = null
+            }
+        }
     }
 }

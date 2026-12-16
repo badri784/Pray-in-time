@@ -7,6 +7,7 @@ import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.KeyEvent
 import android.view.WindowManager
 import com.example.pray_in_time.adhan.AdhanPlaybackService
 import com.example.pray_in_time.adhan.AdhanScheduler
@@ -186,6 +187,22 @@ class MainActivity : FlutterActivity() {
         } finally {
             previewPlayer = null
         }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (
+            event.action == KeyEvent.ACTION_DOWN &&
+            (event.keyCode == KeyEvent.KEYCODE_VOLUME_UP ||
+                event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) &&
+            AdhanPlaybackService.isPlayingAdhan
+        ) {
+            val stopIntent = Intent(applicationContext, AdhanPlaybackService::class.java).apply {
+                action = AdhanPlaybackService.ACTION_STOP_ADHAN
+            }
+            applicationContext.startService(stopIntent)
+            return true
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onPause() {
