@@ -1,5 +1,6 @@
 import 'package:adhan/adhan.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/theming/app_palette.dart';
 import 'prayer_info.dart';
 import 'prayer_row.dart';
 
@@ -14,6 +15,7 @@ class PrayerTimeListTile extends StatelessWidget {
     final rawNext = prayerTimes.nextPrayer();
     final nextPrayer = rawNext == Prayer.none ? Prayer.fajr : rawNext;
     final prayers = PrayerInfo.fromPrayerTimes(prayerTimes);
+    final p = context.palette;
 
     return Column(
       children: List.generate(prayers.length, (index) {
@@ -28,9 +30,7 @@ class PrayerTimeListTile extends StatelessWidget {
               Divider(
                 height: 1,
                 thickness: 0.5,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.08),
+                color: p.divider,
               ),
           ],
         );

@@ -277,7 +277,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whatsappDefaultMessage =>
-      'السلام عليكم يا أحمد،\nأتواصل معك بخصوص تطبيق صلاتي في وقتها (Pray in Time).';
+      'السلام عليكم بشمهندس احمد بتواصل معاك بخصوص ابلكيشن Pray in time';
 
   @override
   String get emailDefaultSubject => 'دعم وملاحظات تطبيق صلاتي في وقتها';
@@ -528,4 +528,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateLaterButton => 'لاحقاً';
+
+  @override
+  String get appearanceSection => 'المظهر';
+
+  @override
+  String get themeTileTitleLight => 'الوضع النهاري';
+
+  @override
+  String get themeTileTitleDark => 'الوضع الليلي';
+
+  @override
+  String get themeTileSubtitleToDark => 'بدّل للتحويل إلى الوضع الليلي';
+
+  @override
+  String get themeTileSubtitleToLight => 'بدّل للتحويل إلى الوضع النهاري';
 }

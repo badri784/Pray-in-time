@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import 'prayer_info.dart';
 
@@ -30,66 +31,67 @@ class PrayerRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final p = context.palette;
     final formattedTime = DateFormat(
       'hh:mm a',
       context.localeCode,
     ).format(prayer.time);
-    final fadedOnSurface = colorScheme.onSurface.withValues(alpha: 0.35);
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
       decoration: BoxDecoration(
-        color: isNext
-            ? colorScheme.tertiary.withValues(alpha: 0.3)
-            : Colors.transparent,
+        color: isNext ? p.nextPrayerRowBg : Colors.transparent,
         borderRadius: isNext ? BorderRadius.circular(14.r) : null,
+        border: isNext && !p.isDark
+            ? Border.all(color: p.nextPrayerRowBorder, width: 1)
+            : null,
       ),
       child: Row(
         children: [
-          _buildIcon(colorScheme, fadedOnSurface),
+          _buildIcon(p),
           SizedBox(width: 14.w),
-          _buildName(context, colorScheme, fadedOnSurface),
-          _buildTime(formattedTime, colorScheme, fadedOnSurface),
+          _buildName(context, p),
+          _buildTime(formattedTime, p),
           SizedBox(width: 10.w),
-          _buildBell(colorScheme, fadedOnSurface),
+          _buildBell(p),
         ],
       ),
     );
   }
 
-  Widget _buildIcon(ColorScheme colorScheme, Color fadedOnSurface) {
+  Widget _buildIcon(AppPalette p) {
+    final Color bgColor = isNext
+        ? (p.isDark ? p.gold.withValues(alpha: 0.2) : p.emerald)
+        : p.iconContainerBg;
+    final Color fgColor = isNext
+        ? (p.isDark ? p.gold : Colors.white)
+        : _resolveColor(
+            active: p.accent,
+            passed: p.textMuted.withValues(alpha: 0.7),
+            normal: p.isDark ? p.gold : p.textMuted,
+          );
+
     return Container(
       padding: EdgeInsets.all(8.clampSp()),
       decoration: BoxDecoration(
-        color: isNext
-            ? colorScheme.secondary.withValues(alpha: 0.2)
-            : colorScheme.surface,
+        color: bgColor,
         shape: BoxShape.circle,
-        border: isNext
+        border: isNext && p.isDark
             ? Border.all(
-                color: colorScheme.secondary.withValues(alpha: 0.4),
+                color: p.gold.withValues(alpha: 0.4),
                 width: 1.5,
               )
             : null,
       ),
       child: Icon(
         prayer.icon,
-        color: _resolveColor(
-          active: colorScheme.secondary,
-          passed: fadedOnSurface,
-          normal: colorScheme.secondary,
-        ),
+        color: fgColor,
         size: 18.clampSp(),
       ),
     );
   }
 
-  Widget _buildName(
-    BuildContext context,
-    ColorScheme colorScheme,
-    Color fadedOnSurface,
-  ) {
+  Widget _buildName(BuildContext context, AppPalette p) {
     final displayName = context.localizedPrayerName(prayer.prayer.name);
     return Expanded(
       child: Column(
@@ -101,9 +103,9 @@ class PrayerRow extends StatelessWidget {
               fontSize: 15.clampSp(),
               fontWeight: isNext ? FontWeight.w700 : FontWeight.w600,
               color: _resolveColor(
-                active: colorScheme.secondary,
-                passed: colorScheme.onSurface.withValues(alpha: 0.4),
-                normal: colorScheme.onSurface,
+                active: p.isDark ? p.gold : p.textPrimary,
+                passed: p.textMuted,
+                normal: p.textPrimary,
               ),
             ),
           ),
@@ -115,7 +117,7 @@ class PrayerRow extends StatelessWidget {
                 fontSize: 9.clampSp(),
                 fontWeight: FontWeight.w800,
                 letterSpacing: context.isArabic ? 0 : 1.2,
-                color: colorScheme.primary,
+                color: p.emerald,
               ),
             ),
           ],
@@ -124,32 +126,28 @@ class PrayerRow extends StatelessWidget {
     );
   }
 
-  Widget _buildTime(
-    String formattedTime,
-    ColorScheme colorScheme,
-    Color fadedOnSurface,
-  ) {
+  Widget _buildTime(String formattedTime, AppPalette p) {
     return Text(
       formattedTime,
       style: TextStyle(
         fontSize: 13.clampSp(),
         fontWeight: isNext ? FontWeight.w700 : FontWeight.w500,
         color: _resolveColor(
-          active: colorScheme.secondary,
-          passed: fadedOnSurface,
-          normal: colorScheme.onSurface.withValues(alpha: 0.6),
+          active: p.accent,
+          passed: p.textMuted,
+          normal: p.textSecondary,
         ),
       ),
     );
   }
 
-  Widget _buildBell(ColorScheme colorScheme, Color fadedOnSurface) {
+  Widget _buildBell(AppPalette p) {
     return Icon(
       isNext ? Icons.notifications_active : Icons.notifications_outlined,
       color: _resolveColor(
-        active: colorScheme.secondary,
-        passed: colorScheme.onSurface.withValues(alpha: 0.25),
-        normal: colorScheme.secondary.withValues(alpha: 0.7),
+        active: p.accent,
+        passed: p.textMuted.withValues(alpha: 0.55),
+        normal: p.isDark ? p.gold.withValues(alpha: 0.7) : p.textMuted,
       ),
       size: 20.clampSp(),
     );

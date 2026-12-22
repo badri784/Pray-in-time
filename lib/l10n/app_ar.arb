@@ -82,7 +82,7 @@
   "sendToEmail": "إرسال إلى {email}",
   "contactReplyTime": "نرد عادةً خلال 24 ساعة",
   "couldNotLaunchAction": "تعذّر فتح الرابط، يرجى المحاولة مرة أخرى.",
-  "whatsappDefaultMessage": "السلام عليكم يا أحمد،\nأتواصل معك بخصوص تطبيق صلاتي في وقتها (Pray in Time).",
+  "whatsappDefaultMessage": "السلام عليكم بشمهندس احمد بتواصل معاك بخصوص ابلكيشن Pray in time",
   "emailDefaultSubject": "دعم وملاحظات تطبيق صلاتي في وقتها",
   "emailFeedbackSubject": "ملاحظات حول تطبيق صلاتي في وقتها",
   "phoneNumberLabel": "رقم الهاتف",
@@ -152,10 +152,15 @@
   "adhanSoundSaved": "تم اختيار صوت الأذان: {name}",
   "saveButton": "حفظ",
   "backButton": "رجوع",
-
   "updateAvailableTitle": "يتوفر تحديث جديد",
   "updateVersionBadge": "الإصدار {version}",
   "updateWhatsNew": "الجديد في هذا التحديث:",
   "updateNowButton": "تحديث الآن",
-  "updateLaterButton": "لاحقاً"
+  "updateLaterButton": "لاحقاً",
+
+  "appearanceSection": "المظهر",
+  "themeTileTitleLight": "الوضع النهاري",
+  "themeTileTitleDark": "الوضع الليلي",
+  "themeTileSubtitleToDark": "بدّل للتحويل إلى الوضع الليلي",
+  "themeTileSubtitleToLight": "بدّل للتحويل إلى الوضع النهاري"
 }

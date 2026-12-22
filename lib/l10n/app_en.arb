@@ -124,7 +124,7 @@
   },
   "contactReplyTime": "We usually reply within 24 hours",
   "couldNotLaunchAction": "Could not launch action. Please try again.",
-  "whatsappDefaultMessage": "Assalamu Alaikum Ahmed,\nI'm contacting you regarding the Pray in Time app.",
+  "whatsappDefaultMessage": "Hi Ahmed,\nI'm contacting you regarding the Pray in Time app.",
   "emailDefaultSubject": "Pray in Time Support & Feedback",
   "emailFeedbackSubject": "Pray in Time Feedback",
   "phoneNumberLabel": "Phone number",
@@ -222,7 +222,6 @@
   },
   "saveButton": "Save",
   "backButton": "Back",
-
   "updateAvailableTitle": "New Update Available",
   "updateVersionBadge": "Version {version}",
   "@updateVersionBadge": {
@@ -234,5 +233,11 @@
   },
   "updateWhatsNew": "What's New:",
   "updateNowButton": "Update Now",
-  "updateLaterButton": "Later"
+  "updateLaterButton": "Later",
+
+  "appearanceSection": "APPEARANCE",
+  "themeTileTitleLight": "Light Mode",
+  "themeTileTitleDark": "Dark Mode",
+  "themeTileSubtitleToDark": "Switch to Dark Mode",
+  "themeTileSubtitleToLight": "Switch to Light Mode"
 }

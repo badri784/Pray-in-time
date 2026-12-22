@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
+import '../../../../../core/theming/app_palette.dart';
 import '../../../../../core/utils/responsive_helper.dart';
 import '../../setting_widgets/ambr_container.dart';
 
@@ -20,13 +21,12 @@ class PrivacyPolicyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
+
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: const Color(0xff121829),
-        borderRadius: BorderRadius.circular(16.r),
-      ),
+      decoration: p.cardDecoration(radius: 16.r),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -43,7 +43,7 @@ class PrivacyPolicyCard extends StatelessWidget {
                 child: Text(
                   title,
                   style: context.adaptiveFont(
-                    color: Colors.white,
+                    color: p.textPrimary,
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w600,
                   ),
@@ -55,7 +55,7 @@ class PrivacyPolicyCard extends StatelessWidget {
           Text(
             content,
             style: context.adaptiveFont(
-              color: Colors.white.withValues(alpha: 0.75),
+              color: p.textSecondary,
               fontSize: 13.sp,
               height: 1.45,
             ),

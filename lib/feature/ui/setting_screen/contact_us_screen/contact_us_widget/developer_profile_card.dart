@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
-import '../../../../../core/theming/app_color.dart';
+import '../../../../../core/theming/app_palette.dart';
 
 class DeveloperProfileCard extends StatelessWidget {
   const DeveloperProfileCard({
@@ -23,18 +23,14 @@ class DeveloperProfileCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final accentColor = Theme.of(context).colorScheme.secondary;
+    final p = context.palette;
 
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(18.r),
-      decoration: BoxDecoration(
-        color: const Color(0xff121829),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: accentColor.withValues(alpha: 0.2),
-          width: 1,
-        ),
+      decoration: p.cardDecoration(
+        radius: 16.r,
+        borderColor: p.isDark ? p.gold.withValues(alpha: 0.2) : p.cardBorder,
       ),
       child: Row(
         children: [
@@ -45,8 +41,8 @@ class DeveloperProfileCard extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  AppColors.primaryEmerald,
-                  accentColor,
+                  p.emerald,
+                  p.gold,
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -71,7 +67,7 @@ class DeveloperProfileCard extends StatelessWidget {
                 Text(
                   name ?? l10n.developerName,
                   style: context.adaptiveFont(
-                    color: Colors.white,
+                    color: p.textPrimary,
                     fontSize: 17.sp,
                     fontWeight: FontWeight.w700,
                   ),
@@ -80,16 +76,16 @@ class DeveloperProfileCard extends StatelessWidget {
                 Text(
                   role ?? l10n.developerRole,
                   style: context.adaptiveFont(
-                    color: accentColor,
+                    color: p.gold,
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const Gap(6),
                 Text(
                   bio ?? l10n.developerBio,
                   style: context.adaptiveFont(
-                    color: Colors.white.withValues(alpha: 0.65),
+                    color: p.textSecondary,
                     fontSize: 12.sp,
                     height: 1.35,
                   ),

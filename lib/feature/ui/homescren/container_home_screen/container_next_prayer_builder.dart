@@ -8,6 +8,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/logic/prayer_time_state.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../widget/prayer_time_error_widget.dart';
 import '../../../widget/prayer_time_loading_widget.dart';
 import 'alarm_active.dart';
@@ -21,29 +22,15 @@ class ConrtainerOfNextPrayreBuilder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final p = context.palette;
+
     return BlocBuilder<PrayerTimeCubit, PrayerTimeState>(
       builder: (context, state) {
         if (state is PrayerTimeLoading) {
           return Container(
             height: min(250.h, 300),
             width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16.r),
-              gradient: const LinearGradient(
-                colors: [
-                  Color(0xff0d0f2f),
-                  Color(0xff0f1134),
-                  Color(0xff101239),
-                  Color(0xff12133e),
-                  Color(0xff101239),
-                  Color(0xff0f1134),
-                  Color(0xff0d0f2f),
-                ],
-                stops: [0.0, 0.15, 0.35, 0.5, 0.65, 0.85, 1.0],
-                begin: Alignment.bottomRight,
-                end: Alignment.topLeft,
-              ),
-            ),
+            decoration: p.heroDecoration(radius: 16.r),
             child: PrayerTimeLoadingWidget(text: l10n.loadingPrayer),
           );
         }
@@ -71,26 +58,11 @@ class ConrtainerOfNextPrayreBuilder extends StatelessWidget {
           } else {
             nextPrayerTime = prayerTimes.timeForPrayer(currentNext);
           }
+
           return Container(
             height: min(250.h, 300),
             width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16.r),
-              gradient: const LinearGradient(
-                colors: [
-                  Color(0xff0d0f2f),
-                  Color(0xff0f1134),
-                  Color(0xff101239),
-                  Color(0xff12133e),
-                  Color(0xff101239),
-                  Color(0xff0f1134),
-                  Color(0xff0d0f2f),
-                ],
-                stops: [0.0, 0.15, 0.35, 0.5, 0.65, 0.85, 1.0],
-                begin: Alignment.bottomRight,
-                end: Alignment.topLeft,
-              ),
-            ),
+            decoration: p.heroDecoration(radius: 16.r),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -114,24 +86,13 @@ class ConrtainerOfNextPrayreBuilder extends StatelessWidget {
           return Container(
             height: min(250.h, 300),
             width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16.r),
-              gradient: const LinearGradient(
-                colors: [
-                  Color(0xff0d0f2f),
-                  Color(0xff0f1134),
-                  Color(0xff101239),
-                  Color(0xff12133e),
-                  Color(0xff101239),
-                  Color(0xff0f1134),
-                  Color(0xff0d0f2f),
-                ],
-                stops: [0.0, 0.15, 0.35, 0.5, 0.65, 0.85, 1.0],
-                begin: Alignment.bottomRight,
-                end: Alignment.topLeft,
+            decoration: p.heroDecoration(radius: 16.r),
+            child: Center(
+              child: Text(
+                l10n.noPrayerTimesFound,
+                style: TextStyle(color: p.textPrimary),
               ),
             ),
-            child: Center(child: Text(l10n.noPrayerTimesFound)),
           );
         }
       },

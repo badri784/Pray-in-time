@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/localization/l10n_extension.dart';
-import '../../../../core/theming/app_color.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../setting_widgets/ambr_container.dart';
 import 'privacy_policy_widget/privacy_contact_card.dart';
@@ -37,17 +37,17 @@ class PrivacyPolicyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final secondaryColor = Theme.of(context).colorScheme.secondary;
+    final p = context.palette;
 
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: p.background,
       appBar: AppBar(
-        backgroundColor: AppColors.darkBackground,
+        backgroundColor: p.background,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_rounded,
-            color: Colors.white,
+            color: p.textPrimary,
           ),
           onPressed: () => Navigator.pop(context),
         ),
@@ -56,7 +56,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           style: context.adaptiveFont(
             fontSize: 20.sp,
             fontWeight: FontWeight.w700,
-            color: Colors.white,
+            color: p.textPrimary,
           ),
         ),
         actions: [
@@ -66,10 +66,11 @@ class PrivacyPolicyScreen extends StatelessWidget {
               height: 40.h,
               width: 40.w,
               icon: Icons.verified_user_outlined,
-              iconColor: secondaryColor,
-              color: Theme.of(context).colorScheme.surface,
+              iconColor: p.accent,
+              color: p.card,
               shape: BoxShape.rectangle,
               borderRadius: BorderRadius.circular(14.r),
+              borderColor: p.isDark ? null : p.cardBorder,
               iconSize: 22.clampSp(),
             ),
           ),

@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/localization/l10n_extension.dart';
 import '../../core/services/update_checker_service.dart';
-import '../../core/theming/app_color.dart';
+import '../../core/theming/app_palette.dart';
 import '../../core/utils/responsive_helper.dart';
 
 Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async {
@@ -14,17 +14,17 @@ Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async
     barrierDismissible: !info.forceUpdate,
     builder: (dialogContext) {
       final l10n = dialogContext.l10n;
-      final accentColor = Theme.of(dialogContext).colorScheme.secondary;
+      final p = dialogContext.palette;
       final String notes = info.localizedNotes(dialogContext.isArabic);
 
       return PopScope(
         canPop: !info.forceUpdate,
         child: AlertDialog(
-          backgroundColor: const Color(0xFF121829),
+          backgroundColor: p.card,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18.r),
             side: BorderSide(
-              color: accentColor.withValues(alpha: 0.35),
+              color: p.accent.withValues(alpha: 0.35),
               width: 1,
             ),
           ),
@@ -36,12 +36,12 @@ Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async
               Container(
                 padding: EdgeInsets.all(10.r),
                 decoration: BoxDecoration(
-                  color: accentColor.withValues(alpha: 0.14),
+                  color: p.iconContainerBg,
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Icon(
                   Icons.system_update_rounded,
-                  color: accentColor,
+                  color: p.iconContainerFg,
                   size: 24.clampSp(),
                 ),
               ),
@@ -53,7 +53,7 @@ Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async
                     Text(
                       l10n.updateAvailableTitle,
                       style: dialogContext.adaptiveFont(
-                        color: Colors.white,
+                        color: p.textPrimary,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w700,
                       ),
@@ -65,18 +65,16 @@ Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async
                         vertical: 3.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.primaryEmerald.withValues(alpha: 0.16),
+                        color: p.emerald.withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(20.r),
                         border: Border.all(
-                          color: AppColors.primaryEmerald.withValues(
-                            alpha: 0.4,
-                          ),
+                          color: p.emerald.withValues(alpha: 0.35),
                         ),
                       ),
                       child: Text(
                         l10n.updateVersionBadge(info.latestVersion),
                         style: dialogContext.adaptiveFont(
-                          color: AppColors.primaryEmerald,
+                          color: p.emerald,
                           fontSize: 11.5.sp,
                           fontWeight: FontWeight.w600,
                         ),
@@ -93,12 +91,12 @@ Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Divider(color: Colors.white.withValues(alpha: 0.08)),
+                    Divider(color: p.divider),
                     Gap(6.h),
                     Text(
                       l10n.updateWhatsNew,
                       style: dialogContext.adaptiveFont(
-                        color: accentColor,
+                        color: p.accent,
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w600,
                       ),
@@ -107,7 +105,7 @@ Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async
                     Text(
                       notes,
                       style: dialogContext.adaptiveFont(
-                        color: Colors.white.withValues(alpha: 0.8),
+                        color: p.textSecondary,
                         fontSize: 13.sp,
                         height: 1.45,
                       ),
@@ -121,7 +119,7 @@ Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async
                 child: Text(
                   l10n.updateLaterButton,
                   style: dialogContext.adaptiveFont(
-                    color: Colors.white.withValues(alpha: 0.7),
+                    color: p.textMuted,
                     fontSize: 13.5.sp,
                     fontWeight: FontWeight.w600,
                   ),
@@ -156,7 +154,7 @@ Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryEmerald,
+                backgroundColor: p.emerald,
                 padding: EdgeInsets.symmetric(
                   horizontal: 16.w,
                   vertical: 10.h,

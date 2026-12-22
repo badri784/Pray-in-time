@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
+import '../../../../../core/theming/app_palette.dart';
 import '../../setting_widgets/ambr_container.dart';
 
 class ContactActionTile extends StatelessWidget {
@@ -24,6 +25,8 @@ class ContactActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
+
     return ListTile(
       onTap: onTap,
       contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
@@ -31,7 +34,7 @@ class ContactActionTile extends StatelessWidget {
       title: Text(
         title,
         style: context.adaptiveFont(
-          color: Colors.white,
+          color: p.textPrimary,
           fontSize: 15.sp,
           fontWeight: FontWeight.w500,
         ),
@@ -39,7 +42,7 @@ class ContactActionTile extends StatelessWidget {
       subtitle: Text(
         subtitle,
         style: context.adaptiveFont(
-          color: Colors.white.withValues(alpha: 0.5),
+          color: p.textMuted,
           fontSize: 12.sp,
           fontWeight: FontWeight.w400,
         ),

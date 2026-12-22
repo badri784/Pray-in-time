@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../../core/utils/responsive_helper.dart';
 
 class AlarmActive extends StatelessWidget {
@@ -11,14 +12,16 @@ class AlarmActive extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
+
     return Container(
       constraints: BoxConstraints(minWidth: min(200.w, 280)),
       height: 36.h,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12.r),
+        color: p.gold.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.5),
+          color: p.gold.withValues(alpha: 0.5),
         ),
       ),
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
@@ -29,7 +32,7 @@ class AlarmActive extends StatelessWidget {
           Icon(
             Icons.notifications,
             size: 16.clampSp(),
-            color: Theme.of(context).colorScheme.secondary,
+            color: p.gold,
           ),
           const SizedBox(width: 8),
           Text(
@@ -37,6 +40,7 @@ class AlarmActive extends StatelessWidget {
             style: TextStyle(
               fontSize: 12.clampSp(),
               fontWeight: FontWeight.bold,
+              color: p.isDark ? Colors.white : const Color(0xFF7A5912),
             ),
           ),
         ],

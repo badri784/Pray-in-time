@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
+import '../../../../../core/theming/app_palette.dart';
 import '../../../../../core/utils/responsive_helper.dart';
 
 class RateUsInteractiveCard extends StatefulWidget {
@@ -23,18 +24,16 @@ class _RateUsInteractiveCardState extends State<RateUsInteractiveCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final accentColor = Theme.of(context).colorScheme.secondary;
+    final p = context.palette;
 
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
-      decoration: BoxDecoration(
-        color: const Color(0xff121829),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: accentColor.withValues(alpha: 0.35),
-          width: 1,
-        ),
+      decoration: p.cardDecoration(
+        radius: 16.r,
+        borderColor: p.isDark
+            ? p.gold.withValues(alpha: 0.35)
+            : p.cardBorder,
       ),
       child: Column(
         children: [
@@ -42,7 +41,7 @@ class _RateUsInteractiveCardState extends State<RateUsInteractiveCard> {
             l10n.rateUsCardTitle,
             textAlign: TextAlign.center,
             style: context.adaptiveFont(
-              color: Colors.white,
+              color: p.textPrimary,
               fontSize: 17.sp,
               fontWeight: FontWeight.w700,
             ),
@@ -52,7 +51,7 @@ class _RateUsInteractiveCardState extends State<RateUsInteractiveCard> {
             l10n.rateUsCardSubtitle,
             textAlign: TextAlign.center,
             style: context.adaptiveFont(
-              color: Colors.white.withValues(alpha: 0.65),
+              color: p.textSecondary,
               fontSize: 12.5.sp,
               height: 1.4,
             ),
@@ -77,8 +76,8 @@ class _RateUsInteractiveCardState extends State<RateUsInteractiveCard> {
                         ? Icons.star_rounded
                         : Icons.star_outline_rounded,
                     color: isSelected
-                        ? accentColor
-                        : Colors.white.withValues(alpha: 0.3),
+                        ? p.gold
+                        : p.textMuted.withValues(alpha: 0.4),
                     size: 36.clampSp(),
                   ),
                 ),
@@ -90,21 +89,21 @@ class _RateUsInteractiveCardState extends State<RateUsInteractiveCard> {
             width: double.infinity,
             child: ElevatedButton.icon(
               onPressed: widget.onRateTap,
-              icon: const Icon(
+              icon: Icon(
                 Icons.rate_review_rounded,
-                color: Colors.black,
+                color: p.isDark ? Colors.black : Colors.white,
                 size: 20,
               ),
               label: Text(
                 l10n.rateOnApkpureButton,
                 style: context.adaptiveFont(
-                  color: Colors.black,
+                  color: p.isDark ? Colors.black : Colors.white,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: accentColor,
+                backgroundColor: p.accent,
                 padding: EdgeInsets.symmetric(vertical: 14.h),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12.r),

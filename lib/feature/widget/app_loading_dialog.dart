@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import '../../core/localization/l10n_extension.dart';
+import '../../core/theming/app_palette.dart';
 import '../../core/utils/responsive_helper.dart';
 
 Future<T> runWithLoadingDialog<T>({
@@ -20,15 +21,15 @@ Future<T> runWithLoadingDialog<T>({
     barrierDismissible: false,
     useRootNavigator: true,
     builder: (dialogContext) {
-      final accentColor = Theme.of(dialogContext).colorScheme.secondary;
+      final p = dialogContext.palette;
       return PopScope(
         canPop: false,
         child: AlertDialog(
-          backgroundColor: const Color(0xff121829),
+          backgroundColor: p.card,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16.r),
             side: BorderSide(
-              color: accentColor.withValues(alpha: 0.3),
+              color: p.accent.withValues(alpha: 0.3),
               width: 1,
             ),
           ),
@@ -39,7 +40,7 @@ Future<T> runWithLoadingDialog<T>({
           content: Row(
             children: [
               LoadingAnimationWidget.threeArchedCircle(
-                color: accentColor,
+                color: p.accent,
                 size: 28.clampSp(),
               ),
               SizedBox(width: 16.w),
@@ -47,7 +48,7 @@ Future<T> runWithLoadingDialog<T>({
                 child: Text(
                   message,
                   style: dialogContext.adaptiveFont(
-                    color: Colors.white,
+                    color: p.textPrimary,
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w500,
                   ),

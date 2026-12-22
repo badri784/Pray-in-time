@@ -3,7 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
-import '../../../../../core/theming/app_color.dart';
+import '../../../../../core/theming/app_palette.dart';
 import '../../../../../core/utils/responsive_helper.dart';
 
 class PrivacyHighlightsRow extends StatelessWidget {
@@ -12,34 +12,37 @@ class PrivacyHighlightsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final secondaryColor = Theme.of(context).colorScheme.secondary;
+    final p = context.palette;
 
     return Row(
       children: [
         Expanded(
           child: _buildBadge(
             context: context,
+            p: p,
             icon: Icons.cloud_off_rounded,
             label: l10n.privacyBadgeOffline,
-            color: secondaryColor,
+            color: p.isDark ? p.gold : p.textPrimary,
           ),
         ),
         SizedBox(width: 8.w),
         Expanded(
           child: _buildBadge(
             context: context,
+            p: p,
             icon: Icons.no_accounts_rounded,
             label: l10n.privacyBadgeNoAccounts,
-            color: AppColors.primaryEmerald,
+            color: p.isDark ? p.emerald : p.textPrimary,
           ),
         ),
         SizedBox(width: 8.w),
         Expanded(
           child: _buildBadge(
             context: context,
+            p: p,
             icon: Icons.block_rounded,
             label: l10n.privacyBadgeZeroAds,
-            color: const Color(0xFF3897F0),
+            color: p.isDark ? const Color(0xFF3897F0) : p.textPrimary,
           ),
         ),
       ],
@@ -48,16 +51,16 @@ class PrivacyHighlightsRow extends StatelessWidget {
 
   Widget _buildBadge({
     required BuildContext context,
+    required AppPalette p,
     required IconData icon,
     required String label,
     required Color color,
   }) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 8.w),
-      decoration: BoxDecoration(
-        color: const Color(0xff121829),
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
+      decoration: p.cardDecoration(
+        radius: 12.r,
+        borderColor: p.isDark ? color.withValues(alpha: 0.2) : p.cardBorder,
       ),
       child: Column(
         children: [
@@ -66,7 +69,7 @@ class PrivacyHighlightsRow extends StatelessWidget {
           Text(
             label,
             style: context.adaptiveFont(
-              color: Colors.white,
+              color: p.textPrimary,
               fontSize: 11.sp,
               fontWeight: FontWeight.w500,
             ),

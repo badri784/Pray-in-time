@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
+import '../../../../../core/theming/app_palette.dart';
 
 class ContactFooter extends StatelessWidget {
   const ContactFooter({
@@ -17,7 +18,7 @@ class ContactFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final secondaryColor = Theme.of(context).colorScheme.secondary;
+    final p = context.palette;
 
     return Center(
       child: Column(
@@ -25,7 +26,7 @@ class ContactFooter extends StatelessWidget {
           Text(
             appName ?? l10n.appTitle,
             style: context.adaptiveFont(
-              color: secondaryColor,
+              color: p.accent,
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
             ),
@@ -34,7 +35,7 @@ class ContactFooter extends StatelessWidget {
           Text(
             subtitle ?? l10n.contactReplyTime,
             style: context.adaptiveFont(
-              color: Colors.white.withValues(alpha: 0.4),
+              color: p.textMuted,
               fontSize: 12.sp,
             ),
           ),

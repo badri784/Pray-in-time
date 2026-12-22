@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_color.dart';
+import 'app_palette.dart';
 
 class AppTheme {
-  // =========================================
-  // 1. Light Theme
-  // =========================================
   static ThemeData lightTheme([Locale? locale]) {
     final bool isArabic = locale?.languageCode == 'ar';
     final String? fontFamily = isArabic
@@ -17,29 +15,28 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.lightBackground,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.lightBackground,
+        foregroundColor: AppColors.lightTextPrimary,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        elevation: 0,
+      ),
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.primaryEmerald,
+        seedColor: AppColors.lightEmerald,
         brightness: Brightness.light,
-        // الألوان الأساسية
-        primary: AppColors.primaryEmerald,
+        primary: AppColors.lightEmerald,
         onPrimary: const Color(0xFFFFFFFF),
-
-        // الألوان الفرعية (زي زرار التنبيه أو العداد الدهبي)
-        secondary: AppColors.accentGold,
+        secondary: AppColors.lightGold,
         onSecondary: const Color(0xFF000000),
-
-        // ألوان الكروت والخلفيات
         surface: AppColors.lightSurface,
         onSurface: AppColors.lightTextPrimary,
-
-        // ألوان إضافية للـ Highlights (اختياري)
-        tertiary: AppColors.primaryNavy,
-        onTertiary: const Color(0xFFFFFFFF),
-
-        // ألوان الخطأ
+        tertiary: AppColors.lightNextPrayerRow,
+        onTertiary: AppColors.lightTextPrimary,
         error: const Color(0xFFBA1A1A),
         onError: const Color(0xFFFFFFFF),
       ),
+      extensions: const <ThemeExtension<dynamic>>[AppPalette.light],
     );
   }
 
@@ -54,29 +51,28 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: AppColors.darkBackground,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.darkBackground,
+        foregroundColor: AppColors.darkTextPrimary,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        elevation: 0,
+      ),
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primaryEmerald,
         brightness: Brightness.dark,
-        // الألوان الأساسية (ممكن نخلي الأخضر أفتح سنة بسيطة في الـ Dark لو حبيت، أو نسيبه زي ما هو)
         primary: AppColors.primaryEmerald,
         onPrimary: const Color(0xFFFFFFFF),
-
-        // الألوان الفرعية
         secondary: AppColors.accentGold,
         onSecondary: const Color(0xFF000000),
-
-        // ألوان الكروت والخلفيات
         surface: AppColors.darkSurface,
         onSurface: AppColors.darkTextPrimary,
-
-        // ألوان إضافية للـ Highlights
         tertiary: AppColors.darkSurfaceHighlight,
         onTertiary: const Color(0xFFFFFFFF),
-
-        // ألوان الخطأ
         error: const Color(0xFFCF6679),
         onError: const Color(0xFF000000),
       ),
+      extensions: const <ThemeExtension<dynamic>>[AppPalette.dark],
     );
   }
 }

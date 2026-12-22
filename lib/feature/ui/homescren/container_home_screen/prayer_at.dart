@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../../core/utils/responsive_helper.dart';
 
 class PrayerAtTime extends StatelessWidget {
@@ -20,12 +21,14 @@ class PrayerAtTime extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Icon(
           Icons.access_time,
-          color: Theme.of(context).colorScheme.secondary,
+          color: p.accent,
           size: 20.clampSp(),
         ),
         const SizedBox(width: 8),
@@ -35,14 +38,17 @@ class PrayerAtTime extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: context.l10n.prayerAt,
-                      style: TextStyle(fontSize: 14.clampSp()),
+                      style: TextStyle(
+                        fontSize: 14.clampSp(),
+                        color: p.textSecondary,
+                      ),
                     ),
                     TextSpan(
                       text: formateTime(nextPrayerTimes!, context.localeCode),
                       style: TextStyle(
                         fontSize: 14.clampSp(),
                         fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.secondary,
+                        color: p.accent,
                       ),
                     ),
                   ],

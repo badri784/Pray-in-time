@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../about_rate_us_screen/about_rate_us_screen.dart';
 import '../contact_us_screen/contact_us_screen.dart';
@@ -30,21 +31,23 @@ class SupportAndInfoSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final p = context.palette;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.supportAndInfoSection,
           style: context.adaptiveFont(
-            color: Colors.white.withValues(alpha: 0.4),
+            color: p.textMuted,
             fontSize: 12.sp,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w500,
           ),
         ),
         const Gap(8),
         Material(
-          color: const Color(0xff121829),
-          borderRadius: BorderRadius.circular(12.r),
+          color: p.card,
+          shape: p.cardShape(radius: 12.r),
           clipBehavior: Clip.antiAlias,
           child: Column(
             children: [
@@ -62,14 +65,14 @@ class SupportAndInfoSection extends StatelessWidget {
                     },
                 text: l10n.contactUs,
                 textStyle: context.adaptiveFont(
-                  color: Colors.white,
+                  color: p.textPrimary,
                   fontSize: 15.sp,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w500,
                 ),
                 leading: const AmberContainer(icon: Icons.comment_outlined),
                 trailing: Icon(
-                  Icons.keyboard_arrow_down,
-                  color: const Color(0xFF4B5B76),
+                  Icons.chevron_right_rounded,
+                  color: p.textMuted,
                   size: 22.clampSp(),
                 ),
               ),
@@ -89,14 +92,14 @@ class SupportAndInfoSection extends StatelessWidget {
                     },
                 text: l10n.privacyPolicy,
                 textStyle: context.adaptiveFont(
-                  color: Colors.white,
+                  color: p.textPrimary,
                   fontSize: 15.sp,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w500,
                 ),
                 leading: const AmberContainer(icon: Icons.lock),
                 trailing: Icon(
-                  Icons.keyboard_arrow_down,
-                  color: const Color(0xFF4B5B76),
+                  Icons.chevron_right_rounded,
+                  color: p.textMuted,
                   size: 22.clampSp(),
                 ),
               ),
@@ -116,14 +119,14 @@ class SupportAndInfoSection extends StatelessWidget {
                     },
                 text: l10n.aboutAndRateUs,
                 textStyle: context.adaptiveFont(
-                  color: Colors.white,
+                  color: p.textPrimary,
                   fontSize: 15.sp,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w500,
                 ),
                 leading: const AmberContainer(icon: Icons.star),
                 trailing: Icon(
-                  Icons.keyboard_arrow_down,
-                  color: const Color(0xFF4B5B76),
+                  Icons.chevron_right_rounded,
+                  color: p.textMuted,
                   size: 22.clampSp(),
                 ),
               ),
@@ -140,16 +143,16 @@ class SupportAndInfoSection extends StatelessWidget {
               Text(
                 appName ?? l10n.appTitle,
                 style: context.adaptiveFont(
-                  color: Theme.of(context).colorScheme.secondary,
+                  color: p.accent,
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               Gap(4.h),
               Text(
                 version ?? l10n.versionNumber,
                 style: context.adaptiveFont(
-                  color: Colors.white.withValues(alpha: 0.4),
+                  color: p.textMuted,
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w400,
                 ),

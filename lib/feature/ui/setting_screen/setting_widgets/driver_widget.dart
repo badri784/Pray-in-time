@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/theming/app_palette.dart';
+
 class DriverWidget extends StatelessWidget {
   const DriverWidget({super.key});
 
@@ -13,7 +15,7 @@ class DriverWidget extends StatelessWidget {
           child: Divider(
             height: 1,
             thickness: 1,
-            color: Colors.white.withOpacity(0.06),
+            color: context.palette.divider,
           ),
         ),
         SizedBox(width: 20.w),

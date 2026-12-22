@@ -3,7 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
-import '../../../../../core/theming/app_color.dart';
+import '../../../../../core/theming/app_palette.dart';
 import '../../../../../core/utils/responsive_helper.dart';
 
 class PrivacyShieldBanner extends StatelessWidget {
@@ -19,29 +19,31 @@ class PrivacyShieldBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final p = context.palette;
+
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(18.r),
-      decoration: BoxDecoration(
-        color: const Color(0xff121829),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: AppColors.primaryEmerald.withValues(alpha: 0.3),
-          width: 1,
-        ),
+      decoration: p.cardDecoration(
+        radius: 16.r,
+        borderColor: p.isDark
+            ? p.emerald.withValues(alpha: 0.3)
+            : p.cardBorder,
       ),
       child: Row(
         children: [
           Container(
             padding: EdgeInsets.all(12.r),
             decoration: BoxDecoration(
-              color: AppColors.primaryEmerald.withValues(alpha: 0.15),
-              shape: BoxShape.circle,
+              color: p.isDark
+                  ? p.emerald.withValues(alpha: 0.15)
+                  : p.iconContainerBg,
+              borderRadius: BorderRadius.circular(14.r),
             ),
             child: Icon(
-              Icons.security_rounded,
-              color: AppColors.primaryEmerald,
-              size: 28.clampSp(),
+              Icons.verified_user_outlined,
+              color: p.emerald,
+              size: 26.clampSp(),
             ),
           ),
           SizedBox(width: 14.w),
@@ -52,7 +54,7 @@ class PrivacyShieldBanner extends StatelessWidget {
                 Text(
                   title ?? l10n.privacyShieldTitle,
                   style: context.adaptiveFont(
-                    color: Colors.white,
+                    color: p.textPrimary,
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
                   ),
@@ -61,7 +63,7 @@ class PrivacyShieldBanner extends StatelessWidget {
                 Text(
                   description ?? l10n.privacyShieldDesc,
                   style: context.adaptiveFont(
-                    color: Colors.white.withValues(alpha: 0.7),
+                    color: p.textSecondary,
                     fontSize: 12.sp,
                     height: 1.35,
                   ),

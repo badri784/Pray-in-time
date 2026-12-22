@@ -67,14 +67,12 @@ Future<void> schedulePrayerAlarms(
       final int prayerKey = entry.key;
       final DateTime time = entry.value;
       final int alarmId = day * 10 + prayerKey;
-
       if (time.isAfter(now)) {
         await NativeAdhanService.scheduleAdhan(
           id: alarmId,
           prayerName: names[prayerKey]!,
           scheduledTime: time,
         );
-      
       } else {
         await NativeAdhanService.cancelAdhan(alarmId);
       }

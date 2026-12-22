@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/logic/prayer_time_cubit.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../setting_screen/setting_screen.dart';
 
@@ -43,7 +44,7 @@ class _HomeAppBarState extends State<HomeAppBar> {
   }
 
   TextStyle _subtitleStyle(BuildContext context) => TextStyle(
-    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+    color: context.palette.textMuted,
     fontSize: 12.clampSp(),
   );
 
@@ -53,7 +54,7 @@ class _HomeAppBarState extends State<HomeAppBar> {
     final formattedDate = DateFormat.yMMMMd(localeCode).format(_now);
     final weekDay = DateFormat('EEEE', localeCode).format(_now);
     final formattedClock = DateFormat.jm(localeCode).format(_now);
-    final colorScheme = Theme.of(context).colorScheme;
+    final p = context.palette;
 
     return Row(
       children: [
@@ -61,7 +62,7 @@ class _HomeAppBarState extends State<HomeAppBar> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildLocationRow(context, colorScheme),
+              _buildLocationRow(context, p),
               SizedBox(height: 2.h),
               _buildDateRow(weekDay, formattedDate),
             ],
@@ -71,32 +72,33 @@ class _HomeAppBarState extends State<HomeAppBar> {
           children: [
             Icon(
               Icons.access_time,
-              color: colorScheme.secondary,
+              color: p.accent,
               size: 15.clampSp(),
             ),
             SizedBox(width: 4.w),
             Text(
               formattedClock,
               style: TextStyle(
-                color: colorScheme.secondary,
+                color: p.accent,
                 fontSize: 14.clampSp(),
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
         ),
         SizedBox(width: 11.w),
-        _buildSettingsButton(colorScheme),
+        _buildSettingsButton(p),
       ],
     );
   }
 
-  Widget _buildLocationRow(BuildContext context, ColorScheme colorScheme) {
+  Widget _buildLocationRow(BuildContext context, AppPalette p) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(
           Icons.location_on,
-          color: colorScheme.secondary,
+          color: p.accent,
           size: 20.clampSp(),
         ),
         SizedBox(width: 4.w),
@@ -104,9 +106,9 @@ class _HomeAppBarState extends State<HomeAppBar> {
           child: Text(
             context.l10n.detectedLocation,
             style: TextStyle(
-              color: colorScheme.onSurface,
+              color: p.textPrimary,
               fontSize: 18.clampSp(),
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
             ),
             overflow: TextOverflow.ellipsis,
           ),
@@ -130,7 +132,7 @@ class _HomeAppBarState extends State<HomeAppBar> {
     );
   }
 
-  Widget _buildSettingsButton(ColorScheme colorScheme) {
+  Widget _buildSettingsButton(AppPalette p) {
     return GestureDetector(
       onTap:
           widget.onSettingsTap ??
@@ -149,12 +151,12 @@ class _HomeAppBarState extends State<HomeAppBar> {
       child: Container(
         padding: EdgeInsets.all(8.clampSp()),
         decoration: BoxDecoration(
-          color: colorScheme.surface,
+          color: p.isDark ? p.iconContainerBg : p.emerald,
           borderRadius: BorderRadius.circular(12.r),
         ),
         child: Icon(
           Icons.settings,
-          color: colorScheme.secondary,
+          color: p.isDark ? p.gold : Colors.white,
           size: 24.clampSp(),
         ),
       ),

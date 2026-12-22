@@ -3,7 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
-import '../../../../../core/theming/app_color.dart';
+import '../../../../../core/theming/app_palette.dart';
 import '../../../../../core/utils/responsive_helper.dart';
 import '../../setting_widgets/driver_widget.dart';
 
@@ -13,19 +13,18 @@ class PrivacyPermissionsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final p = context.palette;
+
     return Container(
       padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: const Color(0xff121829),
-        borderRadius: BorderRadius.circular(16.r),
-      ),
+      decoration: p.cardDecoration(radius: 16.r),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l10n.permissionsUsedHeader,
             style: context.adaptiveFont(
-              color: Colors.white.withValues(alpha: 0.4),
+              color: p.textMuted,
               fontSize: 12.sp,
               fontWeight: FontWeight.w500,
               letterSpacing: 0.8,
@@ -34,6 +33,7 @@ class PrivacyPermissionsCard extends StatelessWidget {
           const Gap(12),
           _buildPermissionRow(
             context: context,
+            p: p,
             icon: Icons.my_location_rounded,
             title: l10n.permLocationTitle,
             desc: l10n.permLocationDesc,
@@ -41,6 +41,7 @@ class PrivacyPermissionsCard extends StatelessWidget {
           const DriverWidget(),
           _buildPermissionRow(
             context: context,
+            p: p,
             icon: Icons.notifications_none_rounded,
             title: l10n.permNotificationsTitle,
             desc: l10n.permNotificationsDesc,
@@ -48,6 +49,7 @@ class PrivacyPermissionsCard extends StatelessWidget {
           const DriverWidget(),
           _buildPermissionRow(
             context: context,
+            p: p,
             icon: Icons.alarm_rounded,
             title: l10n.permExactAlarmsTitle,
             desc: l10n.permExactAlarmsDesc,
@@ -55,6 +57,7 @@ class PrivacyPermissionsCard extends StatelessWidget {
           const DriverWidget(),
           _buildPermissionRow(
             context: context,
+            p: p,
             icon: Icons.volume_up_rounded,
             title: l10n.permForegroundMediaTitle,
             desc: l10n.permForegroundMediaDesc,
@@ -62,6 +65,7 @@ class PrivacyPermissionsCard extends StatelessWidget {
           const DriverWidget(),
           _buildPermissionRow(
             context: context,
+            p: p,
             icon: Icons.restart_alt_rounded,
             title: l10n.permBootTitle,
             desc: l10n.permBootDesc,
@@ -73,6 +77,7 @@ class PrivacyPermissionsCard extends StatelessWidget {
 
   Widget _buildPermissionRow({
     required BuildContext context,
+    required AppPalette p,
     required IconData icon,
     required String title,
     required String desc,
@@ -84,7 +89,7 @@ class PrivacyPermissionsCard extends StatelessWidget {
         children: [
           Icon(
             icon,
-            color: AppColors.primaryEmerald,
+            color: p.emerald,
             size: 20.clampSp(),
           ),
           SizedBox(width: 12.w),
@@ -95,7 +100,7 @@ class PrivacyPermissionsCard extends StatelessWidget {
                 Text(
                   title,
                   style: context.adaptiveFont(
-                    color: Colors.white,
+                    color: p.textPrimary,
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w600,
                   ),
@@ -104,7 +109,7 @@ class PrivacyPermissionsCard extends StatelessWidget {
                 Text(
                   desc,
                   style: context.adaptiveFont(
-                    color: Colors.white.withValues(alpha: 0.6),
+                    color: p.textSecondary,
                     fontSize: 12.sp,
                   ),
                 ),

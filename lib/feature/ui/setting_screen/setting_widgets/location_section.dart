@@ -10,11 +10,25 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/logic/prayer_time_state.dart';
+import '../../../../core/theming/app_palette.dart';
 import 'ambr_container.dart';
 import 'settings_listtile.dart';
 
-class LocationSection extends StatelessWidget {
+class LocationSection extends StatefulWidget {
   const LocationSection({super.key});
+
+  @override
+  State<LocationSection> createState() => _LocationSectionState();
+}
+
+class _LocationSectionState extends State<LocationSection> {
+  late Future<String?> _cityFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _cityFuture = _loadSavedCity();
+  }
 
   Future<void> saveCityName(String cityName) async {
     try {
@@ -75,50 +89,56 @@ class LocationSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final p = context.palette;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.locationSection,
           style: context.adaptiveFont(
-            color: Colors.white.withValues(alpha: 0.4),
+            color: p.textMuted,
             fontSize: 12.sp,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w500,
           ),
         ),
         const Gap(8),
         Material(
-          color: const Color(0xff121829),
-          borderRadius: BorderRadius.circular(12.r),
-          child: BlocBuilder<PrayerTimeCubit, PrayerTimeState>(
-            builder: (context, state) {
-              return FutureBuilder<String?>(
-                key: ValueKey<int>(identityHashCode(state)),
-                future: _loadSavedCity(),
-                builder: (context, snapshot) {
-                  final String city =
-                      snapshot.connectionState == ConnectionState.waiting
-                      ? l10n.loading
-                      : (snapshot.data ?? l10n.cityNotFound);
-                  return ListTileSetting(
-                    text: l10n.currentLocation,
-                    subtitle: l10n.autoDetectSubtitle(city),
-                    leading: const AmberContainer(icon: Icons.location_on),
-                    trailing: const Icon(Icons.done_sharp),
-                    textStyle: context.adaptiveFont(
-                      color: Colors.white,
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w400,
-                    ),
-                    subtitleStyle: context.adaptiveFont(
-                      color: Colors.white.withValues(alpha: 0.4),
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  );
-                },
-              );
+          color: p.card,
+          shape: p.cardShape(radius: 12.r),
+          clipBehavior: Clip.antiAlias,
+          child: BlocListener<PrayerTimeCubit, PrayerTimeState>(
+            listenWhen: (previous, current) => current is PrayerTimeLoaded,
+            listener: (context, state) {
+              setState(() {
+                _cityFuture = _loadSavedCity();
+              });
             },
+            child: FutureBuilder<String?>(
+              future: _cityFuture,
+              builder: (context, snapshot) {
+                final String city =
+                    snapshot.connectionState == ConnectionState.waiting
+                    ? l10n.loading
+                    : (snapshot.data ?? l10n.cityNotFound);
+                return ListTileSetting(
+                  text: l10n.currentLocation,
+                  subtitle: l10n.autoDetectSubtitle(city),
+                  leading: const AmberContainer(icon: Icons.location_on),
+                  trailing: Icon(Icons.done_sharp, color: p.accent),
+                  textStyle: context.adaptiveFont(
+                    color: p.textPrimary,
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  subtitleStyle: context.adaptiveFont(
+                    color: p.textMuted,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w400,
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ],

@@ -277,7 +277,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsappDefaultMessage =>
-      'Assalamu Alaikum Ahmed,\nI\'m contacting you regarding the Pray in Time app.';
+      'Hi Ahmed,\nI\'m contacting you regarding the Pray in Time app.';
 
   @override
   String get emailDefaultSubject => 'Pray in Time Support & Feedback';
@@ -529,4 +529,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateLaterButton => 'Later';
+
+  @override
+  String get appearanceSection => 'APPEARANCE';
+
+  @override
+  String get themeTileTitleLight => 'Light Mode';
+
+  @override
+  String get themeTileTitleDark => 'Dark Mode';
+
+  @override
+  String get themeTileSubtitleToDark => 'Switch to Dark Mode';
+
+  @override
+  String get themeTileSubtitleToLight => 'Switch to Light Mode';
 }

@@ -3,7 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
-import '../../../../../core/theming/app_color.dart';
+import '../../../../../core/theming/app_palette.dart';
 
 class PrivacyContactCard extends StatelessWidget {
   const PrivacyContactCard({
@@ -18,16 +18,15 @@ class PrivacyContactCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final accentColor = Theme.of(context).colorScheme.secondary;
+    final p = context.palette;
 
     return Container(
       padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: const Color(0xff121829),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: accentColor.withValues(alpha: 0.25),
-        ),
+      decoration: p.cardDecoration(
+        radius: 16.r,
+        borderColor: p.isDark
+            ? p.gold.withValues(alpha: 0.25)
+            : p.cardBorder,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,7 +34,7 @@ class PrivacyContactCard extends StatelessWidget {
           Text(
             l10n.privacyQuestionsTitle,
             style: context.adaptiveFont(
-              color: Colors.white,
+              color: p.textPrimary,
               fontSize: 15.sp,
               fontWeight: FontWeight.w600,
             ),
@@ -44,7 +43,7 @@ class PrivacyContactCard extends StatelessWidget {
           Text(
             l10n.privacyQuestionsDesc,
             style: context.adaptiveFont(
-              color: Colors.white.withValues(alpha: 0.65),
+              color: p.textSecondary,
               fontSize: 12.sp,
               height: 1.35,
             ),
@@ -66,7 +65,7 @@ class PrivacyContactCard extends StatelessWidget {
               ),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryEmerald,
+              backgroundColor: p.emerald,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.r),
               ),

@@ -5,7 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/localization/l10n_extension.dart';
-import '../../../../core/theming/app_color.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../setting_widgets/ambr_container.dart';
 import 'about_rate_us_widget/rate_us_interactive_card.dart';
@@ -29,7 +29,7 @@ class AboutRateUsScreen extends StatelessWidget {
       }
     } catch (_) {
       if (context.mounted) {
-        _showSnackBar(context, context.l10n.couldNotLaunchAction);
+        context.showAppSnackBar(context.l10n.couldNotLaunchAction);
       }
     }
   }
@@ -50,46 +50,23 @@ class AboutRateUsScreen extends StatelessWidget {
 
   void _copyDownloadLink(BuildContext context) {
     Clipboard.setData(const ClipboardData(text: appPageUrl));
-    _showSnackBar(
-      context,
+    context.showAppSnackBar(
       context.l10n.copiedToClipboard(context.l10n.appLinkLabel),
-    );
-  }
-
-  void _showSnackBar(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          message,
-          style: context.adaptiveFont(color: Colors.white, fontSize: 13.sp),
-        ),
-        backgroundColor: const Color(0xff121829),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10.r),
-          side: BorderSide(
-            color: Theme.of(
-              context,
-            ).colorScheme.secondary.withValues(alpha: 0.3),
-          ),
-        ),
-        duration: const Duration(seconds: 2),
-      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final secondaryColor = Theme.of(context).colorScheme.secondary;
+    final p = context.palette;
 
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: p.background,
       appBar: AppBar(
-        backgroundColor: AppColors.darkBackground,
+        backgroundColor: p.background,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_rounded, color: Colors.white),
+          icon: Icon(Icons.arrow_back_ios_rounded, color: p.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -97,7 +74,7 @@ class AboutRateUsScreen extends StatelessWidget {
           style: context.adaptiveFont(
             fontSize: 20.sp,
             fontWeight: FontWeight.w700,
-            color: Colors.white,
+            color: p.textPrimary,
           ),
         ),
         actions: [
@@ -107,10 +84,11 @@ class AboutRateUsScreen extends StatelessWidget {
               height: 40.h,
               width: 40.w,
               icon: Icons.star_rounded,
-              iconColor: secondaryColor,
-              color: Theme.of(context).colorScheme.surface,
+              iconColor: p.accent,
+              color: p.card,
               shape: BoxShape.rectangle,
               borderRadius: BorderRadius.circular(14.r),
+              borderColor: p.isDark ? null : p.cardBorder,
               iconSize: 22.clampSp(),
             ),
           ),
@@ -131,6 +109,7 @@ class AboutRateUsScreen extends StatelessWidget {
               onCopyAppLink: () => _copyDownloadLink(context),
               onOpenAppStorePage: () => _openAppStorePage(context),
             ),
+            const Gap(24),
           ],
         ),
       ),
@@ -141,7 +120,7 @@ class AboutRateUsScreen extends StatelessWidget {
     return Text(
       title,
       style: context.adaptiveFont(
-        color: Colors.white.withValues(alpha: 0.4),
+        color: context.palette.textMuted,
         fontSize: 12.sp,
         fontWeight: FontWeight.w500,
         letterSpacing: 0.8,

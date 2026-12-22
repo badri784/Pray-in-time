@@ -593,7 +593,7 @@ abstract class AppLocalizations {
   /// No description provided for @whatsappDefaultMessage.
   ///
   /// In en, this message translates to:
-  /// **'Assalamu Alaikum Ahmed,\nI\'m contacting you regarding the Pray in Time app.'**
+  /// **'Hi Ahmed,\nI\'m contacting you regarding the Pray in Time app.'**
   String get whatsappDefaultMessage;
 
   /// No description provided for @emailDefaultSubject.
@@ -1039,6 +1039,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Later'**
   String get updateLaterButton;
+
+  /// No description provided for @appearanceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'APPEARANCE'**
+  String get appearanceSection;
+
+  /// No description provided for @themeTileTitleLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light Mode'**
+  String get themeTileTitleLight;
+
+  /// No description provided for @themeTileTitleDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get themeTileTitleDark;
+
+  /// No description provided for @themeTileSubtitleToDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Dark Mode'**
+  String get themeTileSubtitleToDark;
+
+  /// No description provided for @themeTileSubtitleToLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Light Mode'**
+  String get themeTileSubtitleToLight;
 }
 
 class _AppLocalizationsDelegate

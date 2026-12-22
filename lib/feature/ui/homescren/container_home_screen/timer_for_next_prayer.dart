@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/logic/prayer_time_cubit.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../../core/utils/responsive_helper.dart';
 
 class TimerForNextPrayer extends StatefulWidget {
@@ -106,7 +107,11 @@ class _TimerForNextPrayerState extends State<TimerForNextPrayer> {
   Widget build(BuildContext context) {
     return Text(
       _formatDuration(_remaining),
-      style: TextStyle(fontSize: 48.clampSp(), fontWeight: FontWeight.bold),
+      style: TextStyle(
+        fontSize: 48.clampSp(),
+        fontWeight: FontWeight.bold,
+        color: context.palette.isDark ? Colors.white : context.palette.emerald,
+      ),
     );
   }
 }

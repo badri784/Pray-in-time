@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
+import '../../../../../core/theming/app_palette.dart';
 import '../../../../../core/utils/responsive_helper.dart';
 import '../../setting_widgets/driver_widget.dart';
 import 'contact_action_tile.dart';
@@ -32,11 +33,11 @@ class ContactMethodsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final accentColor = Theme.of(context).colorScheme.secondary;
+    final p = context.palette;
 
     return Material(
-      color: const Color(0xff121829),
-      borderRadius: BorderRadius.circular(16.r),
+      color: p.card,
+      shape: p.cardShape(radius: 16.r),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
@@ -54,7 +55,7 @@ class ContactMethodsCard extends StatelessWidget {
                   tooltip: l10n.copyPhoneTooltip,
                   icon: Icon(
                     Icons.copy_rounded,
-                    color: Colors.white.withValues(alpha: 0.5),
+                    color: p.textMuted,
                     size: 18.clampSp(),
                   ),
                   onPressed: onCopyPhone,
@@ -63,7 +64,7 @@ class ContactMethodsCard extends StatelessWidget {
                   tooltip: l10n.callTooltip,
                   icon: Icon(
                     Icons.call_rounded,
-                    color: accentColor,
+                    color: p.accent,
                     size: 20.clampSp(),
                   ),
                   onPressed: onCallPhone,
@@ -76,14 +77,16 @@ class ContactMethodsCard extends StatelessWidget {
           // 2. WhatsApp
           ContactActionTile(
             icon: Icons.chat_rounded,
-            iconColor: const Color(0xFF25D366),
+            iconColor: p.isDark ? const Color(0xFF25D366) : p.emerald,
             title: l10n.whatsappTitle,
             subtitle: l10n.whatsappSubtitle('\u200E+20 150 073 0240\u200E'),
             onTap: onOpenWhatsApp,
             trailing: Container(
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
               decoration: BoxDecoration(
-                color: const Color(0xFF25D366).withValues(alpha: 0.15),
+                color: p.isDark
+                    ? const Color(0xFF25D366).withValues(alpha: 0.15)
+                    : p.iconContainerBg,
                 borderRadius: BorderRadius.circular(20.r),
               ),
               child: Row(
@@ -92,7 +95,7 @@ class ContactMethodsCard extends StatelessWidget {
                   Text(
                     l10n.chatAction,
                     style: context.adaptiveFont(
-                      color: const Color(0xFF25D366),
+                      color: p.isDark ? const Color(0xFF25D366) : p.emerald,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
                     ),
@@ -100,7 +103,7 @@ class ContactMethodsCard extends StatelessWidget {
                   SizedBox(width: 4.w),
                   Icon(
                     Icons.arrow_forward_ios_rounded,
-                    color: const Color(0xFF25D366),
+                    color: p.isDark ? const Color(0xFF25D366) : p.emerald,
                     size: 12.clampSp(),
                   ),
                 ],
@@ -122,7 +125,7 @@ class ContactMethodsCard extends StatelessWidget {
                   tooltip: l10n.copyEmailTooltip,
                   icon: Icon(
                     Icons.copy_rounded,
-                    color: Colors.white.withValues(alpha: 0.5),
+                    color: p.textMuted,
                     size: 18.clampSp(),
                   ),
                   onPressed: onCopyEmail,
@@ -131,7 +134,7 @@ class ContactMethodsCard extends StatelessWidget {
                   tooltip: l10n.composeTooltip,
                   icon: Icon(
                     Icons.send_rounded,
-                    color: accentColor,
+                    color: p.accent,
                     size: 18.clampSp(),
                   ),
                   onPressed: onSendEmail,
@@ -144,14 +147,16 @@ class ContactMethodsCard extends StatelessWidget {
           // 4. LinkedIn Profile
           ContactActionTile(
             icon: Icons.business_center_rounded,
-            iconColor: const Color(0xFF0A66C2),
+            iconColor: p.isDark ? const Color(0xFF0A66C2) : p.emerald,
             title: l10n.linkedinTitle,
             subtitle: 'ahmed-salah-g63',
             onTap: onOpenLinkedIn,
             trailing: Container(
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
               decoration: BoxDecoration(
-                color: const Color(0xFF0A66C2).withValues(alpha: 0.15),
+                color: p.isDark
+                    ? const Color(0xFF0A66C2).withValues(alpha: 0.15)
+                    : p.iconContainerBg,
                 borderRadius: BorderRadius.circular(20.r),
               ),
               child: Row(
@@ -160,7 +165,7 @@ class ContactMethodsCard extends StatelessWidget {
                   Text(
                     l10n.connectAction,
                     style: context.adaptiveFont(
-                      color: const Color(0xFF3897F0),
+                      color: p.isDark ? const Color(0xFF3897F0) : p.emerald,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
                     ),
@@ -168,7 +173,7 @@ class ContactMethodsCard extends StatelessWidget {
                   SizedBox(width: 4.w),
                   Icon(
                     Icons.open_in_new_rounded,
-                    color: const Color(0xFF3897F0),
+                    color: p.isDark ? const Color(0xFF3897F0) : p.emerald,
                     size: 14.clampSp(),
                   ),
                 ],
