@@ -34,6 +34,27 @@ class NotificationHelper {
     return NotificationDetails(android: androidDetails);
   }
 
+  static NotificationDetails _buildReminderNotificationDetails(bool isArabic) {
+    final AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
+          'prayer_reminder_channel_v1',
+          isArabic ? 'تذكير قبل الصلاة' : 'Prayer Reminders',
+          channelDescription: isArabic
+              ? 'إشعارات التذكير قبل دخول وقت الصلاة'
+              : 'Pre-prayer reminder notifications',
+          importance: Importance.high,
+          priority: Priority.high,
+          playSound: true,
+          category: AndroidNotificationCategory.reminder,
+          visibility: NotificationVisibility.public,
+          enableVibration: true,
+          icon: '@drawable/ic_app_notification',
+          color: const Color(0xFFFFAB00),
+          autoCancel: true,
+        );
+    return NotificationDetails(android: androidDetails);
+  }
+
   static Future<bool> _isArabicSelected() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     return (prefs.getString('app_locale') ?? 'en') == 'ar';
@@ -89,6 +110,32 @@ class NotificationHelper {
       scheduledDate: tzScheduledDate,
       notificationDetails: _buildNotificationDetails(isArabic),
       androidScheduleMode: AndroidScheduleMode.alarmClock,
+    );
+  }
+
+  static Future<void> scheduleReminderNotification({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime scheduledTime,
+    bool? isArabic,
+  }) async {
+    await init();
+    await flutterLocalNotificationsPlugin.cancel(id: id);
+    final bool resolvedArabic = isArabic ?? await _isArabicSelected();
+
+    final tz.TZDateTime tzScheduledDate = tz.TZDateTime.from(
+      scheduledTime,
+      tz.UTC,
+    );
+
+    await flutterLocalNotificationsPlugin.zonedSchedule(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: tzScheduledDate,
+      notificationDetails: _buildReminderNotificationDetails(resolvedArabic),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     );
   }
 

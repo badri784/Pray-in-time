@@ -39,9 +39,8 @@ Future<void> schedulePrayerAlarms(
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final String resolvedLang =
       languageCode ?? prefs.getString('app_locale') ?? 'en';
-  final Map<int, String> names = resolvedLang == 'ar'
-      ? prayerNamesAr
-      : prayerNamesEn;
+  final bool isArabic = resolvedLang == 'ar';
+  final Map<int, String> names = isArabic ? prayerNamesAr : prayerNamesEn;
 
   final DateTime now = DateTime.now();
   final CalculationParameters params = buildPrayerParams();
@@ -67,15 +66,61 @@ Future<void> schedulePrayerAlarms(
       final int prayerKey = entry.key;
       final DateTime time = entry.value;
       final int alarmId = day * 10 + prayerKey;
+      final String prayerName = names[prayerKey]!;
+
       if (time.isAfter(now)) {
         await NativeAdhanService.scheduleAdhan(
           id: alarmId,
-          prayerName: names[prayerKey]!,
+          prayerName: prayerName,
           scheduledTime: time,
         );
       } else {
         await NativeAdhanService.cancelAdhan(alarmId);
       }
+
+      await _schedulePrePrayerReminder(
+        id: 1000 + alarmId,
+        prayerName: prayerName,
+        prayerTime: time,
+        minutesBefore: 15,
+        now: now,
+        isArabic: isArabic,
+      );
     }
+
+    await _schedulePrePrayerReminder(
+      id: 2000 + day,
+      prayerName: names[0]!,
+      prayerTime: dailyPrayers.fajr,
+      minutesBefore: 30,
+      now: now,
+      isArabic: isArabic,
+    );
   }
+}
+
+Future<void> _schedulePrePrayerReminder({
+  required int id,
+  required String prayerName,
+  required DateTime prayerTime,
+  required int minutesBefore,
+  required DateTime now,
+  required bool isArabic,
+}) async {
+  final DateTime reminderTime = prayerTime.subtract(
+    Duration(minutes: minutesBefore),
+  );
+  if (!reminderTime.isAfter(now)) return;
+
+  await NotificationHelper.scheduleReminderNotification(
+    id: id,
+    title: isArabic
+        ? 'اقتربت صلاة $prayerName'
+        : '$prayerName Prayer Reminder',
+    body: isArabic
+        ? 'باقي $minutesBefore دقيقة على أذان $prayerName'
+        : '$minutesBefore minutes remaining until $prayerName Adhan',
+    scheduledTime: reminderTime,
+    isArabic: isArabic,
+  );
 }
