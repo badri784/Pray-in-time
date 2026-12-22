@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../alarm.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/models/adhan_sound.dart';
@@ -27,19 +28,40 @@ class AlarmAndNofiticationSection extends StatefulWidget {
 class _AlarmAndNofiticationSectionState
     extends State<AlarmAndNofiticationSection> {
   String _selectedSoundId = AdhanSound.defaultId;
+  bool _remindersEnabled = true;
+  bool _isUpdatingReminders = false;
 
   @override
   void initState() {
     super.initState();
-    _loadSelectedSound();
+    _loadInitialSettings();
   }
 
-  Future<void> _loadSelectedSound() async {
+  Future<void> _loadInitialSettings() async {
     final String id = await AdhanSound.loadSelectedId();
+    final bool remindersEnabled = await loadPrayerRemindersEnabled();
     if (!mounted) return;
     setState(() {
       _selectedSoundId = id;
+      _remindersEnabled = remindersEnabled;
     });
+  }
+
+  Future<void> _onToggleReminders(bool enabled) async {
+    if (_isUpdatingReminders) return;
+    setState(() {
+      _remindersEnabled = enabled;
+      _isUpdatingReminders = true;
+    });
+    try {
+      await setPrayerRemindersEnabled(enabled);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isUpdatingReminders = false;
+        });
+      }
+    }
   }
 
   void _openSoundPicker(BuildContext context) {
@@ -154,6 +176,36 @@ class _AlarmAndNofiticationSectionState
                   size: 24.clampSp(),
                 ),
                 leading: const AmberContainer(icon: Icons.restart_alt_rounded),
+              ),
+              const Gap(6),
+              const DriverWidget(),
+              const Gap(6),
+              SwitchListTile(
+                secondary: AmberContainer(
+                  icon: _remindersEnabled
+                      ? Icons.notifications_active_rounded
+                      : Icons.notifications_off_rounded,
+                ),
+                activeThumbColor: p.switchActiveThumb,
+                activeTrackColor: p.switchActiveTrack,
+                title: Text(
+                  l10n.prayerRemindersTitle,
+                  style: context.adaptiveFont(
+                    color: p.textPrimary,
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                subtitle: Text(
+                  l10n.prayerRemindersSubtitle,
+                  style: context.adaptiveFont(
+                    color: p.textMuted,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                value: _remindersEnabled,
+                onChanged: _isUpdatingReminders ? null : _onToggleReminders,
               ),
               const Gap(6),
               const DriverWidget(),
