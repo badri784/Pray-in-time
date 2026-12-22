@@ -1,108 +1,117 @@
 # 🕌 Pray in Time
 
-A beautiful Flutter app that displays accurate Islamic prayer times based on your current location, featuring a live countdown timer to the next prayer, Hijri date display, and full daily prayer schedule.
+A privacy-first Flutter prayer times & Adhan alarm app for Android. It calculates accurate prayer times from your location, schedules reliable 14-day native Adhan alarms that work even when the app is closed, and supports full Arabic/English localization with Light & Dark themes.
 
 ## ✨ Features
 
-- **📍 Location-Based Prayer Times** — Automatically detects your GPS location to calculate accurate prayer times using the [Adhan](https://pub.dev/packages/adhan) library with the **Egyptian** calculation method and **Shafi** madhab.
-- **⏱️ Live Countdown Timer** — Real-time countdown to the next prayer that ticks every second.
-- **🗓️ Hijri Date** — Displays the current Hijri (Islamic) calendar date.
-- **📋 Daily Prayer Schedule** — Full list of all six prayer times (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) with icons and Arabic names.
-- **🌙 Dark & Light Themes** — Custom-designed themes with an emerald & gold color palette using Material 3.
-- **📱 Responsive UI** — Adaptive layout powered by `flutter_screenutil_plus`.
-- **🏙️ Fallback Coordinates** — Falls back to Cairo coordinates (30.0444, 31.2357) if GPS is unavailable.
+- **📍 Location-Based Prayer Times (Offline-Ready)** — Automatically detects your GPS coordinates via `geolocator` and calculates daily prayer times using [adhan](https://pub.dev/packages/adhan) (**Egyptian** calculation method, **Shafi** madhab), caching coordinates and city name locally for offline use.
+- **🔊 14-Day Native Adhan Alarms** — Schedules exact Android `AlarmClock` alarms (`AlarmManager`) up to 14 days ahead with a foreground `MediaPlayer` service so the full Adhan plays reliably even when the app is closed, on the lock screen, or after device reboot.
+- **🎚️ Stop Adhan with Volume Buttons** — Press **Volume Up** or **Volume Down** while the Adhan is playing to silence it immediately.
+- **🎙️ Selectable Muezzin Voices** — Choose between 3 Adhan recitations (Sheikh Mishary Alafasy, Sheikh Mohamed Gazy, Sheikh Nasser Al-Qatami) with instant audio preview.
+- **🔔 Pre-Prayer Reminders** — Optional local notification reminders **15 minutes before every prayer** and **30 & 15 minutes before Fajr**, toggleable from Settings.
+- **⏱️ Live Countdown & Hijri Date** — Second-by-second countdown to the next prayer alongside the current Hijri and Gregorian dates.
+- **🌐 Bilingual (Arabic & English)** — Full RTL/LTR support with `intl` / `flutter_localizations`, rescheduling localized notification titles on language switch.
+- **🌓 Light & Dark Themes** — Custom Material 3 `AppPalette` theme extension with persistent Light and Dark mode switching.
+- **🔄 In-App Update Check & Store Integration** — Checks for new releases and links to APKPure for reviews, sharing, and updates, plus built-in Contact Us & Privacy Policy screens.
 
 ## 🛠️ Tech Stack
 
 | Category | Technology |
 |---|---|
-| Framework | Flutter (Dart) |
-| State Management | flutter_bloc (Cubit) |
+| Framework | Flutter (Dart `^3.12.2`) |
+| State Management | `flutter_bloc` (`PrayerTimeCubit`, `LocaleCubit`, `ThemeCubit`) |
 | Prayer Calculations | [adhan](https://pub.dev/packages/adhan) |
-| Location | [geolocator](https://pub.dev/packages/geolocator) |
+| Native Android Alarms & Audio | Kotlin (`AlarmManager`, Foreground `MediaPlayer` Service, `BroadcastReceiver`) |
+| Pre-Prayer Notifications | [flutter_local_notifications](https://pub.dev/packages/flutter_local_notifications), [timezone](https://pub.dev/packages/timezone) |
+| Location & Geocoding | [geolocator](https://pub.dev/packages/geolocator), [geocoding](https://pub.dev/packages/geocoding) |
+| Persistence | [shared_preferences](https://pub.dev/packages/shared_preferences) |
 | Hijri Calendar | [hijri_date](https://pub.dev/packages/hijri_date) |
-| Responsive UI | [flutter_screenutil_plus](https://pub.dev/packages/flutter_screenutil_plus) |
-| Typography | [google_fonts](https://pub.dev/packages/google_fonts) (Space Grotesk) |
-| Loading Animations | [loading_animation_widget](https://pub.dev/packages/loading_animation_widget) |
+| Localization & Formatting | `intl`, `flutter_localizations` (`app_en.arb`, `app_ar.arb`) |
+| Responsive UI | [flutter_screenutil_plus](https://pub.dev/packages/flutter_screenutil_plus), `gap` |
+| Typography | [google_fonts](https://pub.dev/packages/google_fonts) (Space Grotesk & Cairo) |
+| UI Effects & Links | [shimmer_animation](https://pub.dev/packages/shimmer_animation), [loading_animation_widget](https://pub.dev/packages/loading_animation_widget), [url_launcher](https://pub.dev/packages/url_launcher) |
 
 ## 📁 Project Structure
 
 ```
 lib/
-├── main.dart                          # App entry point
-├── pray_in_time.dart                  # Root MaterialApp with BlocProvider
-├── simble_bloc_ob.dart                # Bloc observer for debugging
+├── main.dart                                  # App initialization, SharedPreferences & MultiBlocProvider
+├── pray_in_time.dart                          # Root MaterialApp, themes, locales & scroll behavior
+├── alarm.dart                                 # 14-day Adhan & pre-prayer reminder scheduler
+├── notification_helper.dart                   # Local notifications setup & reminder channel
+├── simble_bloc_ob.dart                        # Bloc observer for debugging
 │
 ├── core/
-│   ├── logic/
-│   │   ├── prayer_time_cubit.dart     # Cubit: fetches location & calculates prayer times
-│   │   └── prayer_time_state.dart     # States: Initial, Loading, Loaded, Error
-│   ├── theming/
-│   │   ├── app_theme.dart             # Light & Dark ThemeData (Material 3)
-│   │   └── app_color.dart             # Color palette constants
-│   └── Route/                         # (Reserved for navigation)
+│   ├── localization/                          # LocaleCubit & l10n BuildContext extension
+│   ├── logic/                                 # PrayerTimeCubit & PrayerTimeState
+│   ├── models/                                # AdhanSound catalog & persistence
+│   ├── Route/                                 # AppRouter & route constants
+│   ├── services/                              # NativeAdhanService (MethodChannel) & UpdateCheckerService
+│   ├── theming/                               # AppColors, AppPalette (ThemeExtension), AppTheme, ThemeCubit
+│   └── utils/                                 # ResponsiveHelper & clamped scaling utilities
+│
+├── l10n/                                      # app_en.arb, app_ar.arb & generated localizations
 │
 └── feature/
     ├── ui/
-    │   └── homescren/
-    │       ├── home_screen.dart                        # Main screen scaffold
-    │       ├── home_widget/
-    │       │   ├── home_app_bar.dart                   # Custom AppBar with location & time
-    │       │   ├── hijri_date.dart                     # Hijri date display
-    │       │   ├── daily_prayer.dart                   # Daily prayer section
-    │       │   ├── prayer_time_provider.dart           # BlocBuilder for prayer states
-    │       │   ├── prayer_time_list_tile.dart           # Prayer list container
-    │       │   ├── prayer_row.dart                     # Individual prayer row widget
-    │       │   └── prayer_info.dart                    # PrayerInfo data model
-    │       └── container_home_screen/
-    │           ├── container_next_prayer_builder.dart  # BlocBuilder for next prayer section
-    │           ├── conteiner_loaded_prayer.dart        # Next prayer container layout
-    │           ├── next_prayer.dart                    # Next prayer name badge
-    │           ├── timer_for_next_prayer.dart          # Live countdown timer widget
-    │           └── prayer_at.dart                      # "Prayer at HH:MM" display
-    └── widget/
-        ├── prayer_time_loading_widget.dart             # Loading state widget
-        └── prayer_time_error_widget.dart               # Error state widget
+    │   ├── onbording_screens/                 # Notification & location permission onboarding
+    │   ├── homescren/                         # Main prayer dashboard, countdown & daily schedule
+    │   └── setting_screen/                    # Settings, Adhan picker, Contact Us, Privacy Policy & About/Rate Us
+    └── widget/                                # Shared loading, error & update dialogs
+
+android/app/src/main/kotlin/com/example/pray_in_time/
+├── MainActivity.kt                            # MethodChannel bridge, audio preview & volume-key stop handler
+└── adhan/
+    ├── AdhanScheduler.kt                      # Exact AlarmClock scheduling & SharedPreferences persistence
+    ├── AdhanAlarmReceiver.kt                  # BroadcastReceiver waking device for Adhan playback
+    ├── AdhanBootReceiver.kt                   # Restores scheduled alarms after device reboot
+    └── AdhanPlaybackService.kt                # Foreground service playing selected Adhan audio
 ```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Flutter SDK `^3.12.2`
+- Flutter SDK (with Dart SDK `^3.12.2`)
 - Android Studio / VS Code with Flutter extension
-- A physical device or emulator with location services enabled
+- Android device or emulator with location & notification permissions enabled
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/Pray-in-time.git
+git clone https://github.com/badri784/Pray-in-time.git
 cd Pray-in-time
 
 # Install dependencies
 flutter pub get
 
+# (Optional) Regenerate localization files
+flutter gen-l10n
+
 # Run the app
 flutter run
 ```
 
-### Permissions
+### Android Permissions
 
-The app requires **location permission** to calculate prayer times for your area. On first launch, it will request access to your device's GPS.
+Declared in [`AndroidManifest.xml`](android/app/src/main/AndroidManifest.xml):
 
-| Platform | Permission |
+| Permission | Purpose |
 |---|---|
-| Android | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` |
-| iOS | `NSLocationWhenInUseUsageDescription` |
+| `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | Calculate accurate prayer times & detect city name |
+| `POST_NOTIFICATIONS` | Display Adhan playback controls & pre-prayer reminders |
+| `SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM` | Trigger prayer alarms & reminders on exact times |
+| `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK` | Restore alarms after reboot & wake device on prayer time |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Play full Adhan audio reliably in the background |
+| `INTERNET` | Reverse geocoding (city name) & in-app update check |
 
 ## 🎨 Design
 
-The app uses a custom **Material 3** theme with:
-- **Primary**: Emerald green
-- **Secondary / Accent**: Gold
-- **Dark mode** as default with a navy-toned surface palette
-- **Typography**: Space Grotesk via Google Fonts
+The app uses a custom **Material 3** design system via `AppPalette` (`ThemeExtension`):
+- **Dark Mode (Default)**: Deep navy background (`#020618`), slate cards (`#121829`), and warm gold accents (`#F5A623`).
+- **Light Mode**: Warm off-white background (`#F7F5F1`), soft cream hero gradient (`#FFFDF8` → `#F3EEE3`), deep emerald (`#0E4128`), and muted gold (`#B8891F`).
+- **Typography**: `Space Grotesk` for English and `Cairo` for Arabic via Google Fonts.
 
 ## 📄 License
 
