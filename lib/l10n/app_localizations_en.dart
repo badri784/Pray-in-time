@@ -544,4 +544,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeTileSubtitleToLight => 'Switch to Light Mode';
+
+  @override
+  String get prayerRemindersTitle => 'Pre-Prayer Reminders';
+
+  @override
+  String get prayerRemindersSubtitle =>
+      '15 min before prayers, 30 & 15 min before Fajr';
 }

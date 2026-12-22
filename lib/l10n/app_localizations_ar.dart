@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'صلاتي في وقتها';
+  String get appTitle => 'الصلاه في وقتها';
 
   @override
   String get routeNotFound => 'الصفحة غير موجودة، يرجى المحاولة مرة أخرى.';
@@ -543,4 +543,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeTileSubtitleToLight => 'بدّل للتحويل إلى الوضع النهاري';
+
+  @override
+  String get prayerRemindersTitle => 'التذكير قبل الصلاة';
+
+  @override
+  String get prayerRemindersSubtitle =>
+      'قبل الصلوات بـ 15 دقيقة وقبل الفجر بـ 30 و15 دقيقة';
 }

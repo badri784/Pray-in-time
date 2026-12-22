@@ -1069,6 +1069,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Switch to Light Mode'**
   String get themeTileSubtitleToLight;
+
+  /// No description provided for @prayerRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-Prayer Reminders'**
+  String get prayerRemindersTitle;
+
+  /// No description provided for @prayerRemindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'15 min before prayers, 30 & 15 min before Fajr'**
+  String get prayerRemindersSubtitle;
 }
 
 class _AppLocalizationsDelegate

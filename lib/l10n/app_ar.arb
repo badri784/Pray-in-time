@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "appTitle": "صلاتي في وقتها",
+  "appTitle": "الصلاه في وقتها",
   "routeNotFound": "الصفحة غير موجودة، يرجى المحاولة مرة أخرى.",
   "loading": "جاري التحميل...",
   "okButton": "حسناً",
@@ -162,5 +162,7 @@
   "themeTileTitleLight": "الوضع النهاري",
   "themeTileTitleDark": "الوضع الليلي",
   "themeTileSubtitleToDark": "بدّل للتحويل إلى الوضع الليلي",
-  "themeTileSubtitleToLight": "بدّل للتحويل إلى الوضع النهاري"
+  "themeTileSubtitleToLight": "بدّل للتحويل إلى الوضع النهاري",
+  "prayerRemindersTitle": "التذكير قبل الصلاة",
+  "prayerRemindersSubtitle": "قبل الصلوات بـ 15 دقيقة وقبل الفجر بـ 30 و15 دقيقة"
 }

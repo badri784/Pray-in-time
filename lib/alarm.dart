@@ -5,6 +5,7 @@ import 'core/services/native_adhan_service.dart';
 import 'notification_helper.dart';
 
 const int kDaysToSchedule = 14;
+const String kPrayerRemindersPrefKey = 'prayer_reminders_enabled';
 
 const Map<int, String> prayerNamesAr = {
   0: 'الفجر',
@@ -29,6 +30,28 @@ CalculationParameters buildPrayerParams() {
   return params;
 }
 
+Future<bool> loadPrayerRemindersEnabled() async {
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+  return prefs.getBool(kPrayerRemindersPrefKey) ?? true;
+}
+
+Future<void> setPrayerRemindersEnabled(bool enabled) async {
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(kPrayerRemindersPrefKey, enabled);
+
+  if (!enabled) {
+    await NotificationHelper.init();
+    await NotificationHelper.flutterLocalNotificationsPlugin.cancelAll();
+    return;
+  }
+
+  final double? savedLat = prefs.getDouble('saved_lat');
+  final double? savedLng = prefs.getDouble('saved_lng');
+  if (savedLat != null && savedLng != null) {
+    await schedulePrayerAlarms(Coordinates(savedLat, savedLng));
+  }
+}
+
 Future<void> schedulePrayerAlarms(
   Coordinates coordinates, {
   String? languageCode,
@@ -40,6 +63,7 @@ Future<void> schedulePrayerAlarms(
   final String resolvedLang =
       languageCode ?? prefs.getString('app_locale') ?? 'en';
   final bool isArabic = resolvedLang == 'ar';
+  final bool remindersEnabled = prefs.getBool(kPrayerRemindersPrefKey) ?? true;
   final Map<int, String> names = isArabic ? prayerNamesAr : prayerNamesEn;
 
   final DateTime now = DateTime.now();
@@ -78,24 +102,28 @@ Future<void> schedulePrayerAlarms(
         await NativeAdhanService.cancelAdhan(alarmId);
       }
 
+      if (remindersEnabled) {
+        await _schedulePrePrayerReminder(
+          id: 1000 + alarmId,
+          prayerName: prayerName,
+          prayerTime: time,
+          minutesBefore: 15,
+          now: now,
+          isArabic: isArabic,
+        );
+      }
+    }
+
+    if (remindersEnabled) {
       await _schedulePrePrayerReminder(
-        id: 1000 + alarmId,
-        prayerName: prayerName,
-        prayerTime: time,
-        minutesBefore: 15,
+        id: 2000 + day,
+        prayerName: names[0]!,
+        prayerTime: dailyPrayers.fajr,
+        minutesBefore: 30,
         now: now,
         isArabic: isArabic,
       );
     }
-
-    await _schedulePrePrayerReminder(
-      id: 2000 + day,
-      prayerName: names[0]!,
-      prayerTime: dailyPrayers.fajr,
-      minutesBefore: 30,
-      now: now,
-      isArabic: isArabic,
-    );
   }
 }
 
