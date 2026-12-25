@@ -1,3 +1,4 @@
+import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
@@ -5,10 +6,12 @@ import 'package:gap/gap.dart';
 
 import '../../../../alarm.dart';
 import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/localization/locale_cubit.dart';
 import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/models/adhan_sound.dart';
 import '../../../../core/services/native_adhan_service.dart';
 import '../../../../core/theming/app_palette.dart';
+import '../../../../core/theming/app_theme.dart';
 import '../../../../core/theming/theme_cubit.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../widget/app_loading_dialog.dart';
@@ -210,9 +213,10 @@ class _AlarmAndNofiticationSectionState
               const Gap(6),
               const DriverWidget(),
               const Gap(6),
-              BlocBuilder<ThemeCubit, ThemeMode>(
-                builder: (context, themeMode) {
-                  final bool isLight = themeMode == ThemeMode.light;
+              ThemeSwitcher.withTheme(
+                clipper: const ThemeSwitcherCircleClipper(),
+                builder: (context, switcher, theme) {
+                  final bool isLight = theme.brightness == Brightness.light;
                   return SwitchListTile(
                     secondary: AmberContainer(
                       icon: isLight
@@ -243,6 +247,12 @@ class _AlarmAndNofiticationSectionState
                     ),
                     value: isLight,
                     onChanged: (bool switchToLight) {
+                      final Locale locale = context.read<LocaleCubit>().state;
+                      switcher.changeTheme(
+                        theme: switchToLight
+                            ? AppTheme.lightTheme(locale)
+                            : AppTheme.darkTheme(locale),
+                      );
                       context.read<ThemeCubit>().setThemeMode(
                         switchToLight ? ThemeMode.light : ThemeMode.dark,
                       );

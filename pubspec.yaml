@@ -51,6 +51,8 @@ dependencies:
   gap: ^3.0.1
   url_launcher: ^6.3.3
   geocoding: ^5.0.1
+  toastification: ^3.2.2
+  animated_theme_switcher: ^2.0.10
 
 dev_dependencies:
   flutter_test:

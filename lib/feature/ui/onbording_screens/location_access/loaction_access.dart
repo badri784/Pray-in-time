@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:toastification/toastification.dart';
 
 import '../../../../core/Route/route.dart';
 import '../../../../core/helper/extensionss.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/logic/prayer_time_state.dart';
+import '../../../../core/theming/app_palette.dart';
 import '../../../widget/prayer_time_error_widget.dart';
 import '../notification_access/widget/allow_notification_button.dart';
 import '../notification_access/widget/notification_access_header.dart';
@@ -72,15 +74,12 @@ class LoactionAccess extends StatelessWidget {
                           context.pushReplacementName(Routes.homeScreen);
                         }
                         if (state is PrayerTimeError) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                PrayerTimeErrorWidget.resolveErrorMessage(
-                                  context,
-                                  state.message,
-                                ),
-                              ),
+                          context.showAppSnackBar(
+                            PrayerTimeErrorWidget.resolveErrorMessage(
+                              context,
+                              state.message,
                             ),
+                            type: ToastificationType.error,
                           );
                         }
                         const SizedBox.shrink();

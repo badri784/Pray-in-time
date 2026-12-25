@@ -30,7 +30,8 @@ CalculationParameters buildPrayerParams() {
   return params;
 }
 
-Future<bool> loadPrayerRemindersEnabled() async {
+Future<bool> loadPrayerRemindersEnabled() async 
+{
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   return prefs.getBool(kPrayerRemindersPrefKey) ?? true;
 }

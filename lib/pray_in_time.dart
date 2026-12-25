@@ -1,6 +1,8 @@
+import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:toastification/toastification.dart';
 
 import 'core/Route/app_router.dart';
 import 'core/Route/route.dart';
@@ -34,29 +36,46 @@ class PrayerInTimeApp extends StatelessWidget {
           minTextAdapt: true,
           splitScreenMode: true,
           builder: (context, child) {
-            return BlocBuilder<LocaleCubit, Locale>(
-              builder: (context, locale) {
-                return BlocBuilder<ThemeCubit, ThemeMode>(
-                  builder: (context, themeMode) {
-                    return MaterialApp(
-                      debugShowCheckedModeBanner: false,
-                      scrollBehavior: const _AppScrollBehavior(),
-                      onGenerateTitle: (ctx) => ctx.l10n.appTitle,
-                      locale: locale,
-                      localizationsDelegates:
-                          AppLocalizations.localizationsDelegates,
-                      supportedLocales: AppLocalizations.supportedLocales,
-                      theme: AppTheme.lightTheme(locale),
-                      darkTheme: AppTheme.darkTheme(locale),
-                      themeMode: themeMode,
-                      initialRoute: isFirstLaunch
-                          ? Routes.notificationAccess
-                          : Routes.homeScreen,
-                      onGenerateRoute: appRouter.generateRoute,
-                    );
-                  },
-                );
-              },
+            final Locale initialLocale = context.read<LocaleCubit>().state;
+            final bool initialIsLight = context.read<ThemeCubit>().isLight;
+            final ThemeData initTheme = initialIsLight
+                ? AppTheme.lightTheme(initialLocale)
+                : AppTheme.darkTheme(initialLocale);
+
+            return ToastificationWrapper(
+              config: const ToastificationConfig(
+                alignment: Alignment.bottomCenter,
+                animationDuration: Duration(milliseconds: 350),
+                maxTitleLines: 3,
+              ),
+              child: ThemeProvider(
+                initTheme: initTheme,
+                duration: const Duration(milliseconds: 550),
+                builder: (context, myTheme) {
+                  return BlocBuilder<LocaleCubit, Locale>(
+                    builder: (context, locale) {
+                      final ThemeData activeTheme =
+                          myTheme.brightness == Brightness.dark
+                          ? AppTheme.darkTheme(locale)
+                          : AppTheme.lightTheme(locale);
+                      return MaterialApp(
+                        debugShowCheckedModeBanner: false,
+                        scrollBehavior: const _AppScrollBehavior(),
+                        onGenerateTitle: (ctx) => ctx.l10n.appTitle,
+                        locale: locale,
+                        localizationsDelegates:
+                            AppLocalizations.localizationsDelegates,
+                        supportedLocales: AppLocalizations.supportedLocales,
+                        theme: activeTheme,
+                        initialRoute: isFirstLaunch
+                            ? Routes.notificationAccess
+                            : Routes.homeScreen,
+                        onGenerateRoute: appRouter.generateRoute,
+                      );
+                    },
+                  );
+                },
+              ),
             );
           },
         );

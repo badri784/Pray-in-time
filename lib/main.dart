@@ -13,7 +13,6 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await NotificationHelper.init();
   Bloc.observer = SimbleBlocOb();
-
   final prefs = await SharedPreferences.getInstance();
   final bool isFirstLaunch = prefs.getBool('isFirstLaunch') ?? true;
   final Locale initialLocale = await LocaleCubit.loadInitialLocale();

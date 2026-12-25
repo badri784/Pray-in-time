@@ -123,7 +123,6 @@ class NotificationHelper {
     await init();
     await flutterLocalNotificationsPlugin.cancel(id: id);
     final bool resolvedArabic = isArabic ?? await _isArabicSelected();
-
     final tz.TZDateTime tzScheduledDate = tz.TZDateTime.from(
       scheduledTime,
       tz.UTC,
@@ -135,11 +134,13 @@ class NotificationHelper {
       body: body,
       scheduledDate: tzScheduledDate,
       notificationDetails: _buildReminderNotificationDetails(resolvedArabic),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      // 
+      androidScheduleMode: AndroidScheduleMode.alarmClock,
     );
   }
 
   static Future<void> cancelNotification(int id) async {
+    
     await flutterLocalNotificationsPlugin.cancel(id: id);
   }
 

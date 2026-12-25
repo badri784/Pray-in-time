@@ -29,7 +29,10 @@ class AboutRateUsScreen extends StatelessWidget {
       }
     } catch (_) {
       if (context.mounted) {
-        context.showAppSnackBar(context.l10n.couldNotLaunchAction);
+        context.showAppSnackBar(
+          context.l10n.couldNotLaunchAction,
+          isError: true,
+        );
       }
     }
   }
