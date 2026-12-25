@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:gap/gap.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,6 +12,7 @@ import '../../../../core/logic/prayer_time_state.dart';
 import '../../../../core/theming/app_palette.dart';
 import 'ambr_container.dart';
 import 'settings_listtile.dart';
+import 'settings_section_card.dart';
 
 class LocationSection extends StatefulWidget {
   const LocationSection({super.key});
@@ -91,57 +91,41 @@ class _LocationSectionState extends State<LocationSection> {
     final l10n = context.l10n;
     final p = context.palette;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.locationSection,
-          style: context.adaptiveFont(
-            color: p.textMuted,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w500,
-          ),
+    return SettingsSectionCard(
+      title: l10n.locationSection,
+      child: BlocListener<PrayerTimeCubit, PrayerTimeState>(
+        listenWhen: (previous, current) => current is PrayerTimeLoaded,
+        listener: (context, state) {
+          setState(() {
+            _cityFuture = _loadSavedCity();
+          });
+        },
+        child: FutureBuilder<String?>(
+          future: _cityFuture,
+          builder: (context, snapshot) {
+            final String city =
+                snapshot.connectionState == ConnectionState.waiting
+                ? l10n.loading
+                : (snapshot.data ?? l10n.cityNotFound);
+            return ListTileSetting(
+              text: l10n.currentLocation,
+              subtitle: l10n.autoDetectSubtitle(city),
+              leading: const AmberContainer(icon: Icons.location_on),
+              trailing: Icon(Icons.done_sharp, color: p.accent),
+              textStyle: context.adaptiveFont(
+                color: p.textPrimary,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w500,
+              ),
+              subtitleStyle: context.adaptiveFont(
+                color: p.textMuted,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w400,
+              ),
+            );
+          },
         ),
-        const Gap(8),
-        Material(
-          color: p.card,
-          shape: p.cardShape(radius: 12.r),
-          clipBehavior: Clip.antiAlias,
-          child: BlocListener<PrayerTimeCubit, PrayerTimeState>(
-            listenWhen: (previous, current) => current is PrayerTimeLoaded,
-            listener: (context, state) {
-              setState(() {
-                _cityFuture = _loadSavedCity();
-              });
-            },
-            child: FutureBuilder<String?>(
-              future: _cityFuture,
-              builder: (context, snapshot) {
-                final String city =
-                    snapshot.connectionState == ConnectionState.waiting
-                    ? l10n.loading
-                    : (snapshot.data ?? l10n.cityNotFound);
-                return ListTileSetting(
-                  text: l10n.currentLocation,
-                  subtitle: l10n.autoDetectSubtitle(city),
-                  leading: const AmberContainer(icon: Icons.location_on),
-                  trailing: Icon(Icons.done_sharp, color: p.accent),
-                  textStyle: context.adaptiveFont(
-                    color: p.textPrimary,
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  subtitleStyle: context.adaptiveFont(
-                    color: p.textMuted,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w400,
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

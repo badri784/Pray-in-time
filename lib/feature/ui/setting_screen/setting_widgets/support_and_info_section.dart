@@ -11,6 +11,7 @@ import '../privacy_policy_screen/privacy_policy_screen.dart';
 import 'ambr_container.dart';
 import 'driver_widget.dart';
 import 'settings_listtile.dart';
+import 'settings_section_card.dart';
 
 class SupportAndInfoSection extends StatelessWidget {
   const SupportAndInfoSection({
@@ -28,6 +29,10 @@ class SupportAndInfoSection extends StatelessWidget {
   final String? appName;
   final String? version;
 
+  void _pushScreen(BuildContext context, Widget screen) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -36,106 +41,43 @@ class SupportAndInfoSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.supportAndInfoSection,
-          style: context.adaptiveFont(
-            color: p.textMuted,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const Gap(8),
-        Material(
-          color: p.card,
-          shape: p.cardShape(radius: 12.r),
-          clipBehavior: Clip.antiAlias,
+        SettingsSectionCard(
+          title: l10n.supportAndInfoSection,
           child: Column(
             children: [
               const Gap(8),
-              ListTileSetting(
-                ontap:
+              _SupportNavTile(
+                icon: Icons.comment_outlined,
+                title: l10n.contactUs,
+                onTap:
                     onTapContactUs ??
-                    () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const ContactUsScreen(),
-                        ),
-                      );
-                    },
-                text: l10n.contactUs,
-                textStyle: context.adaptiveFont(
-                  color: p.textPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-                leading: const AmberContainer(icon: Icons.comment_outlined),
-                trailing: Icon(
-                  Icons.chevron_right_rounded,
-                  color: p.textMuted,
-                  size: 22.clampSp(),
-                ),
+                    () => _pushScreen(context, const ContactUsScreen()),
               ),
               const Gap(8),
               const DriverWidget(),
               const Gap(8),
-              ListTileSetting(
-                ontap:
+              _SupportNavTile(
+                icon: Icons.lock,
+                title: l10n.privacyPolicy,
+                onTap:
                     onTapPrivacyPolicy ??
-                    () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const PrivacyPolicyScreen(),
-                        ),
-                      );
-                    },
-                text: l10n.privacyPolicy,
-                textStyle: context.adaptiveFont(
-                  color: p.textPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-                leading: const AmberContainer(icon: Icons.lock),
-                trailing: Icon(
-                  Icons.chevron_right_rounded,
-                  color: p.textMuted,
-                  size: 22.clampSp(),
-                ),
+                    () => _pushScreen(context, const PrivacyPolicyScreen()),
               ),
               const Gap(8),
               const DriverWidget(),
               const Gap(8),
-              ListTileSetting(
-                ontap:
+              _SupportNavTile(
+                icon: Icons.star,
+                title: l10n.aboutAndRateUs,
+                onTap:
                     onTapAboutRateUs ??
-                    () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const AboutRateUsScreen(),
-                        ),
-                      );
-                    },
-                text: l10n.aboutAndRateUs,
-                textStyle: context.adaptiveFont(
-                  color: p.textPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-                leading: const AmberContainer(icon: Icons.star),
-                trailing: Icon(
-                  Icons.chevron_right_rounded,
-                  color: p.textMuted,
-                  size: 22.clampSp(),
-                ),
+                    () => _pushScreen(context, const AboutRateUsScreen()),
               ),
               const Gap(8),
             ],
           ),
         ),
-        const Gap(8),
-        Gap(28.h),
+        Gap(36.h),
         Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -161,6 +103,38 @@ class SupportAndInfoSection extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _SupportNavTile extends StatelessWidget {
+  const _SupportNavTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return ListTileSetting(
+      ontap: onTap,
+      text: title,
+      textStyle: context.adaptiveFont(
+        color: p.textPrimary,
+        fontSize: 15.sp,
+        fontWeight: FontWeight.w500,
+      ),
+      leading: AmberContainer(icon: icon),
+      trailing: Icon(
+        Icons.chevron_right_rounded,
+        color: p.textMuted,
+        size: 22.clampSp(),
+      ),
     );
   }
 }

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/helper/url_launcher_helper.dart';
 import '../../core/localization/l10n_extension.dart';
 import '../../core/services/update_checker_service.dart';
 import '../../core/theming/app_palette.dart';
@@ -127,15 +127,11 @@ Future<void> showAppUpdateDialog(BuildContext context, AppUpdateInfo info) async
               ),
             ElevatedButton.icon(
               onPressed: () async {
-                final uri = Uri.parse(info.downloadUrl);
-                try {
-                  final canLaunch = await canLaunchUrl(uri);
-                  if (canLaunch) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
-                  } else {
-                    await launchUrl(uri, mode: LaunchMode.platformDefault);
-                  }
-                } catch (_) {}
+                await launchExternalUri(
+                  dialogContext,
+                  Uri.parse(info.downloadUrl),
+                  showErrorToast: false,
+                );
                 if (!info.forceUpdate && dialogContext.mounted) {
                   Navigator.pop(dialogContext);
                 }

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/helper/url_launcher_helper.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/theming/app_palette.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../setting_widgets/ambr_container.dart';
+import '../setting_widgets/appbar_setting.dart';
 import 'privacy_policy_widget/privacy_contact_card.dart';
 import 'privacy_policy_widget/privacy_footer.dart';
 import 'privacy_policy_widget/privacy_highlights_row.dart';
@@ -27,11 +26,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
         'subject': context.l10n.privacyEmailSubject,
       },
     );
-    try {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      }
-    } catch (_) {}
+    await launchExternalUri(context, uri, showErrorToast: false);
   }
 
   @override
@@ -41,40 +36,10 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: p.background,
-      appBar: AppBar(
-        backgroundColor: p.background,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_rounded,
-            color: p.textPrimary,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          l10n.privacyPolicy,
-          style: context.adaptiveFont(
-            fontSize: 20.sp,
-            fontWeight: FontWeight.w700,
-            color: p.textPrimary,
-          ),
-        ),
-        actions: [
-          Padding(
-            padding: EdgeInsetsDirectional.only(end: 16.w),
-            child: AmberContainer(
-              height: 40.h,
-              width: 40.w,
-              icon: Icons.verified_user_outlined,
-              iconColor: p.accent,
-              color: p.card,
-              shape: BoxShape.rectangle,
-              borderRadius: BorderRadius.circular(14.r),
-              borderColor: p.isDark ? null : p.cardBorder,
-              iconSize: 22.clampSp(),
-            ),
-          ),
-        ],
+      appBar: AppBarSettings(
+        title: l10n.privacyPolicy,
+        trailingIcon: Icons.verified_user_outlined,
+        showBackButton: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),

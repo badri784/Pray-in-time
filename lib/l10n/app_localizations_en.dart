@@ -551,4 +551,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get prayerRemindersSubtitle =>
       '15 min before prayers, 30 & 15 min before Fajr';
+
+  @override
+  String get prayerRemindersEnabled => 'Pre-prayer reminders enabled';
+
+  @override
+  String get prayerRemindersDisabled => 'Pre-prayer reminders disabled';
 }

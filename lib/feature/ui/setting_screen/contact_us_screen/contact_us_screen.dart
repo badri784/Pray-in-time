@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/helper/url_launcher_helper.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/theming/app_palette.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../setting_widgets/ambr_container.dart';
+import '../setting_widgets/appbar_setting.dart';
+import '../setting_widgets/settings_section_card.dart';
 import 'contact_us_widget/contact_footer.dart';
 import 'contact_us_widget/contact_methods_card.dart';
 import 'contact_us_widget/developer_profile_card.dart';
@@ -22,27 +22,8 @@ class ContactUsScreen extends StatelessWidget {
   static const String _linkedinUrl =
       'https://www.linkedin.com/in/ahmed-salah-g63/';
 
-  Future<void> _launchUri(Uri uri, BuildContext context) async {
-    try {
-      final canLaunch = await canLaunchUrl(uri);
-      if (canLaunch) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      } else {
-        await launchUrl(uri, mode: LaunchMode.platformDefault);
-      }
-    } catch (_) {
-      if (context.mounted) {
-        context.showAppSnackBar(
-          context.l10n.couldNotLaunchAction,
-          isError: true,
-        );
-      }
-    }
-  }
-
   void _callPhone(BuildContext context) {
-    final uri = Uri(scheme: 'tel', path: _phoneNumber);
-    _launchUri(uri, context);
+    launchExternalUri(context, Uri(scheme: 'tel', path: _phoneNumber));
   }
 
   void _openWhatsApp(BuildContext context) {
@@ -50,7 +31,7 @@ class ContactUsScreen extends StatelessWidget {
     final uri = Uri.parse(
       'https://wa.me/$_whatsappNumber?text=${Uri.encodeComponent(text)}',
     );
-    _launchUri(uri, context);
+    launchExternalUri(context, uri);
   }
 
   void _sendEmail(BuildContext context, {String? subject, String? body}) {
@@ -62,12 +43,11 @@ class ContactUsScreen extends StatelessWidget {
         if (body != null && body.isNotEmpty) 'body': body,
       },
     );
-    _launchUri(uri, context);
+    launchExternalUri(context, uri);
   }
 
   void _openLinkedIn(BuildContext context) {
-    final uri = Uri.parse(_linkedinUrl);
-    _launchUri(uri, context);
+    launchExternalUri(context, Uri.parse(_linkedinUrl));
   }
 
   void _copyToClipboard(BuildContext context, String text, String label) {
@@ -82,37 +62,10 @@ class ContactUsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: p.background,
-      appBar: AppBar(
-        backgroundColor: p.background,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_rounded, color: p.textPrimary),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          l10n.contactUs,
-          style: context.adaptiveFont(
-            fontSize: 20.sp,
-            fontWeight: FontWeight.w700,
-            color: p.textPrimary,
-          ),
-        ),
-        actions: [
-          Padding(
-            padding: EdgeInsetsDirectional.only(end: 16.w),
-            child: AmberContainer(
-              height: 40.h,
-              width: 40.w,
-              icon: Icons.support_agent_rounded,
-              iconColor: p.accent,
-              color: p.card,
-              shape: BoxShape.rectangle,
-              borderRadius: BorderRadius.circular(14.r),
-              borderColor: p.isDark ? null : p.cardBorder,
-              iconSize: 22.clampSp(),
-            ),
-          ),
-        ],
+      appBar: AppBarSettings(
+        title: l10n.contactUs,
+        trailingIcon: Icons.support_agent_rounded,
+        showBackButton: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
@@ -121,7 +74,10 @@ class ContactUsScreen extends StatelessWidget {
           children: [
             const DeveloperProfileCard(),
             const Gap(24),
-            _buildSectionHeader(context, l10n.getInTouchSection),
+            SettingsSectionHeader(
+              title: l10n.getInTouchSection,
+              letterSpacing: 0.8,
+            ),
             const Gap(10),
             ContactMethodsCard(
               phoneNumber: _phoneNumber,
@@ -142,7 +98,10 @@ class ContactUsScreen extends StatelessWidget {
               onOpenLinkedIn: () => _openLinkedIn(context),
             ),
             const Gap(24),
-            _buildSectionHeader(context, l10n.sendQuickMessageSection),
+            SettingsSectionHeader(
+              title: l10n.sendQuickMessageSection,
+              letterSpacing: 0.8,
+            ),
             const Gap(10),
             QuickMessageForm(
               targetEmail: _emailAddress,
@@ -165,18 +124,6 @@ class ContactUsScreen extends StatelessWidget {
             const Gap(24),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildSectionHeader(BuildContext context, String title) {
-    return Text(
-      title,
-      style: context.adaptiveFont(
-        color: context.palette.textMuted,
-        fontSize: 12.sp,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0.8,
       ),
     );
   }

@@ -1081,6 +1081,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'15 min before prayers, 30 & 15 min before Fajr'**
   String get prayerRemindersSubtitle;
+
+  /// No description provided for @prayerRemindersEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-prayer reminders enabled'**
+  String get prayerRemindersEnabled;
+
+  /// No description provided for @prayerRemindersDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-prayer reminders disabled'**
+  String get prayerRemindersDisabled;
 }
 
 class _AppLocalizationsDelegate

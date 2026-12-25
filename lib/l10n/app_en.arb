@@ -241,5 +241,7 @@
   "themeTileSubtitleToDark": "Switch to Dark Mode",
   "themeTileSubtitleToLight": "Switch to Light Mode",
   "prayerRemindersTitle": "Pre-Prayer Reminders",
-  "prayerRemindersSubtitle": "15 min before prayers, 30 & 15 min before Fajr"
+  "prayerRemindersSubtitle": "15 min before prayers, 30 & 15 min before Fajr",
+  "prayerRemindersEnabled": "Pre-prayer reminders enabled",
+  "prayerRemindersDisabled": "Pre-prayer reminders disabled"
 }

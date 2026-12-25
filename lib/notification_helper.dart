@@ -10,20 +10,29 @@ class NotificationHelper {
 
   static bool _isInitialized = false;
 
-  static NotificationDetails _buildNotificationDetails(bool isArabic) {
+  static NotificationDetails _buildAndroidDetails({
+    required String channelId,
+    required String channelName,
+    required String channelDescription,
+    required Importance importance,
+    required Priority priority,
+    required AndroidNotificationCategory category,
+    String? soundName,
+    AudioAttributesUsage? audioUsage,
+  }) {
     final AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
-          'adhan_alarm_channel_v2',
-          isArabic ? 'إشعارات الأذان' : 'Adhan Notifications',
-          channelDescription: isArabic
-              ? 'قناة الأذان والتنبيهات لأوقات الصلاة'
-              : 'Adhan and prayer time alerts channel',
-          importance: Importance.max,
-          priority: Priority.max,
+          channelId,
+          channelName,
+          channelDescription: channelDescription,
+          importance: importance,
+          priority: priority,
           playSound: true,
-          sound: const RawResourceAndroidNotificationSound('alarm'),
-          audioAttributesUsage: AudioAttributesUsage.alarm,
-          category: AndroidNotificationCategory.alarm,
+          sound: soundName != null
+              ? RawResourceAndroidNotificationSound(soundName)
+              : null,
+          audioAttributesUsage: audioUsage ?? AudioAttributesUsage.notification,
+          category: category,
           fullScreenIntent: false,
           visibility: NotificationVisibility.public,
           enableVibration: true,
@@ -34,25 +43,32 @@ class NotificationHelper {
     return NotificationDetails(android: androidDetails);
   }
 
-  static NotificationDetails _buildReminderNotificationDetails(bool isArabic) {
-    final AndroidNotificationDetails androidDetails =
-        AndroidNotificationDetails(
-          'prayer_reminder_channel_v1',
-          isArabic ? 'تذكير قبل الصلاة' : 'Prayer Reminders',
-          channelDescription: isArabic
-              ? 'إشعارات التذكير قبل دخول وقت الصلاة'
-              : 'Pre-prayer reminder notifications',
-          importance: Importance.high,
-          priority: Priority.high,
-          playSound: true,
-          category: AndroidNotificationCategory.reminder,
-          visibility: NotificationVisibility.public,
-          enableVibration: true,
-          icon: '@drawable/ic_app_notification',
-          color: const Color(0xFFFFAB00),
-          autoCancel: true,
-        );
-    return NotificationDetails(android: androidDetails);
+  static NotificationDetails _buildAdhanDetails(bool isArabic) {
+    return _buildAndroidDetails(
+      channelId: 'adhan_alarm_channel_v2',
+      channelName: isArabic ? 'إشعارات الأذان' : 'Adhan Notifications',
+      channelDescription: isArabic
+          ? 'قناة الأذان والتنبيهات لأوقات الصلاة'
+          : 'Adhan and prayer time alerts channel',
+      importance: Importance.max,
+      priority: Priority.max,
+      category: AndroidNotificationCategory.alarm,
+      soundName: 'alarm',
+      audioUsage: AudioAttributesUsage.alarm,
+    );
+  }
+
+  static NotificationDetails _buildReminderDetails(bool isArabic) {
+    return _buildAndroidDetails(
+      channelId: 'prayer_reminder_channel_v1',
+      channelName: isArabic ? 'تذكير قبل الصلاة' : 'Prayer Reminders',
+      channelDescription: isArabic
+          ? 'إشعارات التذكير قبل دخول وقت الصلاة'
+          : 'Pre-prayer reminder notifications',
+      importance: Importance.high,
+      priority: Priority.high,
+      category: AndroidNotificationCategory.reminder,
+    );
   }
 
   static Future<bool> _isArabicSelected() async {
@@ -87,42 +103,17 @@ class NotificationHelper {
     }
   }
 
-  static Future<void> scheduleAdhanNotification({
-    required int id,
-    required String prayerName,
-    required DateTime scheduledTime,
-  }) async {
-    await init();
-    await flutterLocalNotificationsPlugin.cancel(id: id);
-    final bool isArabic = await _isArabicSelected();
-
-    final tz.TZDateTime tzScheduledDate = tz.TZDateTime.from(
-      scheduledTime,
-      tz.UTC,
-    );
-
-    await flutterLocalNotificationsPlugin.zonedSchedule(
-      id: id,
-      title: isArabic
-          ? 'حان وقت صلاة $prayerName'
-          : "It's time for $prayerName prayer",
-      body: isArabic ? 'حيّ على الصلاة 🕌' : 'Come to Prayer 🕌',
-      scheduledDate: tzScheduledDate,
-      notificationDetails: _buildNotificationDetails(isArabic),
-      androidScheduleMode: AndroidScheduleMode.alarmClock,
-    );
-  }
-
-  static Future<void> scheduleReminderNotification({
+  static Future<void> _scheduleZoned({
     required int id,
     required String title,
     required String body,
     required DateTime scheduledTime,
-    bool? isArabic,
+    required NotificationDetails details,
+    required AndroidScheduleMode scheduleMode,
   }) async {
     await init();
     await flutterLocalNotificationsPlugin.cancel(id: id);
-    final bool resolvedArabic = isArabic ?? await _isArabicSelected();
+
     final tz.TZDateTime tzScheduledDate = tz.TZDateTime.from(
       scheduledTime,
       tz.UTC,
@@ -133,20 +124,52 @@ class NotificationHelper {
       title: title,
       body: body,
       scheduledDate: tzScheduledDate,
-      notificationDetails: _buildReminderNotificationDetails(resolvedArabic),
-      // 
-      androidScheduleMode: AndroidScheduleMode.alarmClock,
+      notificationDetails: details,
+      androidScheduleMode: scheduleMode,
+    );
+  }
+
+  static Future<void> scheduleAdhanNotification({
+    required int id,
+    required String prayerName,
+    required DateTime scheduledTime,
+  }) async {
+    final bool isArabic = await _isArabicSelected();
+    await _scheduleZoned(
+      id: id,
+      title: isArabic
+          ? 'حان وقت صلاة $prayerName'
+          : "It's time for $prayerName prayer",
+      body: isArabic ? 'حيّ على الصلاة 🕌' : 'Come to Prayer 🕌',
+      scheduledTime: scheduledTime,
+      details: _buildAdhanDetails(isArabic),
+      scheduleMode: AndroidScheduleMode.alarmClock,
+    );
+  }
+
+  static Future<void> scheduleReminderNotification({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime scheduledTime,
+    bool? isArabic,
+  }) async {
+    final bool resolvedArabic = isArabic ?? await _isArabicSelected();
+    await _scheduleZoned(
+      id: id,
+      title: title,
+      body: body,
+      scheduledTime: scheduledTime,
+      details: _buildReminderDetails(resolvedArabic),
+      scheduleMode: AndroidScheduleMode.alarmClock,
     );
   }
 
   static Future<void> cancelNotification(int id) async {
-    
     await flutterLocalNotificationsPlugin.cancel(id: id);
   }
 
-  static Future<void> showAlarmNotification({
-    String? prayerName,
-  }) async {
+  static Future<void> showAlarmNotification({String? prayerName}) async {
     await init();
     final bool isArabic = await _isArabicSelected();
     final String resolvedPrayer =
@@ -158,7 +181,7 @@ class NotificationHelper {
           ? 'حان وقت صلاة $resolvedPrayer'
           : "It's time for $resolvedPrayer prayer",
       body: isArabic ? 'حيّ على الصلاة 🕌' : 'Come to Prayer 🕌',
-      notificationDetails: _buildNotificationDetails(isArabic),
+      notificationDetails: _buildAdhanDetails(isArabic),
     );
   }
 }

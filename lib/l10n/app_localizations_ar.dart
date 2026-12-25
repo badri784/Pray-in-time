@@ -550,4 +550,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get prayerRemindersSubtitle =>
       'قبل الصلوات بـ 15 دقيقة وقبل الفجر بـ 30 و15 دقيقة';
+
+  @override
+  String get prayerRemindersEnabled => 'تم تفعيل التذكير قبل الصلاة';
+
+  @override
+  String get prayerRemindersDisabled => 'تم إيقاف التذكير قبل الصلاة';
 }

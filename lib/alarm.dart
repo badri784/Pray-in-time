@@ -30,8 +30,7 @@ CalculationParameters buildPrayerParams() {
   return params;
 }
 
-Future<bool> loadPrayerRemindersEnabled() async 
-{
+Future<bool> loadPrayerRemindersEnabled() async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   return prefs.getBool(kPrayerRemindersPrefKey) ?? true;
 }
@@ -71,7 +70,7 @@ Future<void> schedulePrayerAlarms(
   final CalculationParameters params = buildPrayerParams();
 
   for (int day = 0; day < kDaysToSchedule; day++) {
-    final DateTime targetDate = now.add(Duration(days: day));
+    final DateTime targetDate = DateTime(now.year, now.month, now.day + day);
     final DateComponents dateComponents = DateComponents.from(targetDate);
     final PrayerTimes dailyPrayers = PrayerTimes(
       coordinates,
