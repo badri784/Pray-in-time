@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../core/logic/prayer_time_cubit.dart';
+import '../../../core/services/seasonal_icon_service.dart';
 import '../../../core/services/update_checker_service.dart';
 import '../../../core/services/whats_new_service.dart';
 import '../../widget/app_update_dialog.dart';
@@ -40,13 +41,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && mounted) {
+    if (!mounted) return;
+    if (state == AppLifecycleState.resumed) {
       context.read<PrayerTimeCubit>().getMyCoordinates();
+      SeasonalIconService.syncSeasonalAppIcon();
       setState(() {});
+    } else if (state == AppLifecycleState.paused) {
+      SeasonalIconService.applyPendingIcon();
     }
   }
 
   Future<void> _runStartupPrompts() async {
+    await SeasonalIconService.syncSeasonalAppIcon();
+    if (!mounted) return;
     final bool showWhatsNew = await WhatsNewService.shouldShowWhatsNew();
     if (!mounted) return;
     if (showWhatsNew) {

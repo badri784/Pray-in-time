@@ -53,6 +53,7 @@ dependencies:
   geocoding: ^5.0.1
   toastification: ^3.2.2
   animated_theme_switcher: ^2.0.10
+  dynamic_app_icon_flutter_plus: ^2.2.1
 
 dev_dependencies:
   flutter_test:
