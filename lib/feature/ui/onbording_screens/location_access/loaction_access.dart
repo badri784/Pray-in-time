@@ -8,6 +8,7 @@ import '../../../../core/helper/extensionss.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/logic/prayer_time_state.dart';
+import '../../../../core/services/whats_new_service.dart';
 import '../../../../core/theming/app_palette.dart';
 import '../../../widget/prayer_time_error_widget.dart';
 import '../notification_access/widget/allow_notification_button.dart';
@@ -60,6 +61,7 @@ class LoactionAccess extends StatelessWidget {
                             final SharedPreferences prefs =
                                 await SharedPreferences.getInstance();
                             await prefs.setBool('isFirstLaunch', false);
+                            await WhatsNewService.markCurrentBuildSeen();
                             await cubit.getLoactionPermisons();
                             if (!context.mounted) return;
                             context.pushAndRemoveUntilname(Routes.homeScreen);

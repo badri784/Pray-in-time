@@ -11,20 +11,20 @@ import 'contact_action_tile.dart';
 class ContactMethodsCard extends StatelessWidget {
   const ContactMethodsCard({
     super.key,
-    required this.phoneNumber,
+    required this.portfolioDisplayUrl,
     required this.emailAddress,
-    required this.onCallPhone,
-    required this.onCopyPhone,
+    required this.onOpenPortfolio,
+    required this.onCopyPortfolio,
     required this.onOpenWhatsApp,
     required this.onSendEmail,
     required this.onCopyEmail,
     required this.onOpenLinkedIn,
   });
 
-  final String phoneNumber;
+  final String portfolioDisplayUrl;
   final String emailAddress;
-  final VoidCallback onCallPhone;
-  final VoidCallback onCopyPhone;
+  final VoidCallback onOpenPortfolio;
+  final VoidCallback onCopyPortfolio;
   final VoidCallback onOpenWhatsApp;
   final VoidCallback onSendEmail;
   final VoidCallback onCopyEmail;
@@ -42,32 +42,32 @@ class ContactMethodsCard extends StatelessWidget {
       child: Column(
         children: [
           const Gap(6),
-          // 1. Direct Phone Call
+          // 1. Portfolio
           ContactActionTile(
-            icon: Icons.phone_in_talk_rounded,
-            title: l10n.callDirectly,
-            subtitle: '\u200E$phoneNumber\u200E',
-            onTap: onCallPhone,
+            icon: Icons.language_rounded,
+            title: l10n.portfolioTitle,
+            subtitle: '\u200E$portfolioDisplayUrl\u200E',
+            onTap: onOpenPortfolio,
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  tooltip: l10n.copyPhoneTooltip,
+                  tooltip: l10n.copyPortfolioTooltip,
                   icon: Icon(
                     Icons.copy_rounded,
                     color: p.textMuted,
                     size: 18.clampSp(),
                   ),
-                  onPressed: onCopyPhone,
+                  onPressed: onCopyPortfolio,
                 ),
                 IconButton(
-                  tooltip: l10n.callTooltip,
+                  tooltip: l10n.openPortfolioTooltip,
                   icon: Icon(
-                    Icons.call_rounded,
+                    Icons.open_in_new_rounded,
                     color: p.accent,
                     size: 20.clampSp(),
                   ),
-                  onPressed: onCallPhone,
+                  onPressed: onOpenPortfolio,
                 ),
               ],
             ),

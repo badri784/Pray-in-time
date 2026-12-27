@@ -60,7 +60,7 @@ class NotificationHelper {
 
   static NotificationDetails _buildReminderDetails(bool isArabic) {
     return _buildAndroidDetails(
-      channelId: 'prayer_reminder_channel_v1',
+      channelId: 'prayer_reminder_channel_v2',
       channelName: isArabic ? 'تذكير قبل الصلاة' : 'Prayer Reminders',
       channelDescription: isArabic
           ? 'إشعارات التذكير قبل دخول وقت الصلاة'
@@ -68,6 +68,7 @@ class NotificationHelper {
       importance: Importance.high,
       priority: Priority.high,
       category: AndroidNotificationCategory.reminder,
+      soundName: 'prayer_reminder',
     );
   }
 

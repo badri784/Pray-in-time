@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../services/native_adhan_service.dart';
+
 class ThemeCubit extends Cubit<ThemeMode> {
   ThemeCubit(super.initialMode);
 
@@ -21,6 +23,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
     emit(mode);
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString(prefKey, mode == ThemeMode.light ? 'light' : 'dark');
+    await NativeAdhanService.updateWidgets();
   }
 
   Future<void> toggleTheme() async {

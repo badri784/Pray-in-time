@@ -63,9 +63,7 @@ class _AlarmAndNofiticationSectionState
       if (!mounted) return;
       final l10n = context.l10n;
       context.showAppSnackBar(
-        enabled
-            ? l10n.prayerRemindersEnabled
-            : l10n.prayerRemindersDisabled,
+        enabled ? l10n.prayerRemindersEnabled : l10n.prayerRemindersDisabled,
         type: enabled ? ToastificationType.success : ToastificationType.info,
         alignment: Alignment.topCenter,
       );

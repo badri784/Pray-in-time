@@ -6,19 +6,25 @@ import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.KeyEvent
 import android.view.WindowManager
 import com.example.pray_in_time.adhan.AdhanPlaybackService
 import com.example.pray_in_time.adhan.AdhanScheduler
+import com.example.pray_in_time.widget.PrayerWidgetRenderer
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
     companion object {
         private const val TAG = "MainActivity"
         private const val ADHAN_CHANNEL = "com.example.pray_in_time/adhan_alarm"
+        private val alarmExecutor = Executors.newSingleThreadExecutor()
+        private val mainHandler = Handler(Looper.getMainLooper())
     }
 
     private var previewPlayer: MediaPlayer? = null
@@ -56,8 +62,11 @@ class MainActivity : FlutterActivity() {
                     if (id == null || prayerName == null || epochMillis == null) {
                         result.error("INVALID_ARGS", "Missing id, prayerName, or epochMillis", null)
                     } else {
-                        AdhanScheduler.schedule(applicationContext, id, prayerName, epochMillis)
-                        result.success(true)
+                        val appContext = applicationContext
+                        alarmExecutor.execute {
+                            AdhanScheduler.schedule(appContext, id, prayerName, epochMillis)
+                            mainHandler.post { result.success(true) }
+                        }
                     }
                 }
 
@@ -66,8 +75,11 @@ class MainActivity : FlutterActivity() {
                     if (id == null) {
                         result.error("INVALID_ARGS", "Missing id", null)
                     } else {
-                        AdhanScheduler.cancel(applicationContext, id)
-                        result.success(true)
+                        val appContext = applicationContext
+                        alarmExecutor.execute {
+                            AdhanScheduler.cancel(appContext, id)
+                            mainHandler.post { result.success(true) }
+                        }
                     }
                 }
 
@@ -102,6 +114,14 @@ class MainActivity : FlutterActivity() {
                 "stopPreview" -> {
                     stopPreviewPlayer()
                     result.success(true)
+                }
+
+                "updateWidgets" -> {
+                    val appContext = applicationContext
+                    alarmExecutor.execute {
+                        PrayerWidgetRenderer.updateAllWidgets(appContext)
+                        mainHandler.post { result.success(true) }
+                    }
                 }
 
                 "getAppBuildNumber" -> {

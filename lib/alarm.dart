@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:adhan/adhan.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -6,6 +8,8 @@ import 'notification_helper.dart';
 
 const int kDaysToSchedule = 14;
 const String kPrayerRemindersPrefKey = 'prayer_reminders_enabled';
+const String kWidgetPrayerDaysPrefKey = 'widget_prayer_days';
+const String _kScheduleSignaturePrefKey = 'prayer_schedule_signature_v1';
 
 const Map<int, String> prayerNamesAr = {
   0: 'الفجر',
@@ -48,26 +52,39 @@ Future<void> setPrayerRemindersEnabled(bool enabled) async {
   final double? savedLat = prefs.getDouble('saved_lat');
   final double? savedLng = prefs.getDouble('saved_lng');
   if (savedLat != null && savedLng != null) {
-    await schedulePrayerAlarms(Coordinates(savedLat, savedLng));
+    await schedulePrayerAlarms(Coordinates(savedLat, savedLng), force: true);
   }
 }
 
 Future<void> schedulePrayerAlarms(
   Coordinates coordinates, {
   String? languageCode,
+  bool force = false,
 }) async {
-  await NotificationHelper.init();
-  await NotificationHelper.flutterLocalNotificationsPlugin.cancelAll();
-
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final String resolvedLang =
       languageCode ?? prefs.getString('app_locale') ?? 'en';
   final bool isArabic = resolvedLang == 'ar';
   final bool remindersEnabled = prefs.getBool(kPrayerRemindersPrefKey) ?? true;
-  final Map<int, String> names = isArabic ? prayerNamesAr : prayerNamesEn;
-
   final DateTime now = DateTime.now();
+
+  final String dateKey = '${now.year}-${now.month}-${now.day}';
+  final String signature =
+      '$dateKey|${coordinates.latitude.toStringAsFixed(4)}|${coordinates.longitude.toStringAsFixed(4)}|$resolvedLang|$remindersEnabled|$kDaysToSchedule';
+
+  if (!force &&
+      prefs.getString(_kScheduleSignaturePrefKey) == signature &&
+      prefs.containsKey(kWidgetPrayerDaysPrefKey)) {
+    await NativeAdhanService.updateWidgets();
+    return;
+  }
+
+  await NotificationHelper.init();
+  await NotificationHelper.flutterLocalNotificationsPlugin.cancelAll();
+
+  final Map<int, String> names = isArabic ? prayerNamesAr : prayerNamesEn;
   final CalculationParameters params = buildPrayerParams();
+  final List<Map<String, int>> widgetDays = <Map<String, int>>[];
 
   for (int day = 0; day < kDaysToSchedule; day++) {
     final DateTime targetDate = DateTime(now.year, now.month, now.day + day);
@@ -77,6 +94,14 @@ Future<void> schedulePrayerAlarms(
       dateComponents,
       params,
     );
+
+    widgetDays.add(<String, int>{
+      'fajr': dailyPrayers.fajr.millisecondsSinceEpoch,
+      'dhuhr': dailyPrayers.dhuhr.millisecondsSinceEpoch,
+      'asr': dailyPrayers.asr.millisecondsSinceEpoch,
+      'maghrib': dailyPrayers.maghrib.millisecondsSinceEpoch,
+      'isha': dailyPrayers.isha.millisecondsSinceEpoch,
+    });
 
     final Map<int, DateTime> prayers = <int, DateTime>{
       0: dailyPrayers.fajr,
@@ -125,6 +150,10 @@ Future<void> schedulePrayerAlarms(
       );
     }
   }
+
+  await prefs.setString(kWidgetPrayerDaysPrefKey, jsonEncode(widgetDays));
+  await prefs.setString(_kScheduleSignaturePrefKey, signature);
+  await NativeAdhanService.updateWidgets();
 }
 
 Future<void> _schedulePrePrayerReminder({

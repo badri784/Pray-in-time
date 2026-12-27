@@ -93,9 +93,9 @@
   "developerRole": "Software Engineer • Pray in Time",
   "developerBio": "Have questions, feedback, or need help? Feel free to reach out anytime.",
   "getInTouchSection": "GET IN TOUCH",
-  "callDirectly": "Call Directly",
-  "copyPhoneTooltip": "Copy Phone",
-  "callTooltip": "Call",
+  "portfolioTitle": "Portfolio",
+  "copyPortfolioTooltip": "Copy Portfolio Link",
+  "openPortfolioTooltip": "Open Portfolio",
   "whatsappTitle": "WhatsApp",
   "whatsappSubtitle": "Chat on {phone}",
   "@whatsappSubtitle": {
@@ -127,7 +127,7 @@
   "whatsappDefaultMessage": "Hi Ahmed,\nI'm contacting you regarding the Pray in Time app.",
   "emailDefaultSubject": "Pray in Time Support & Feedback",
   "emailFeedbackSubject": "Pray in Time Feedback",
-  "phoneNumberLabel": "Phone number",
+  "portfolioLinkLabel": "Portfolio link",
   "emailAddressLabel": "Email address",
   "copiedToClipboard": "{label} copied to clipboard",
   "@copiedToClipboard": {
@@ -243,5 +243,16 @@
   "prayerRemindersTitle": "Pre-Prayer Reminders",
   "prayerRemindersSubtitle": "15 min before prayers, 30 & 15 min before Fajr",
   "prayerRemindersEnabled": "Pre-prayer reminders enabled",
-  "prayerRemindersDisabled": "Pre-prayer reminders disabled"
+  "prayerRemindersDisabled": "Pre-prayer reminders disabled",
+  "whatsNewTitle": "What's New in This Update",
+  "whatsNewSubtitle": "New features & improvements ready for you",
+  "whatsNewGotIt": "Got it",
+  "whatsNewLightModeTitle": "Light & Dark Themes",
+  "whatsNewLightModeDesc": "Switch anytime between Light and Dark mode from Settings.",
+  "whatsNewWidgetsTitle": "Home Screen Widgets (4×2 & 2×2)",
+  "whatsNewWidgetsDesc": "Add the prayer widget to your home screen for a live countdown.",
+  "whatsNewRemindersTitle": "Pre-Prayer Reminders",
+  "whatsNewRemindersDesc": "Gentle sound alert 15 min before prayers, and 30 & 15 min before Fajr.",
+  "whatsNewVolumeStopTitle": "Silence Adhan with Volume Keys",
+  "whatsNewVolumeStopDesc": "Press Volume Up or Down while Adhan plays to stop it immediately."
 }

@@ -5,7 +5,9 @@ import 'package:gap/gap.dart';
 
 import '../../../core/logic/prayer_time_cubit.dart';
 import '../../../core/services/update_checker_service.dart';
+import '../../../core/services/whats_new_service.dart';
 import '../../widget/app_update_dialog.dart';
+import '../../widget/whats_new_sheet.dart';
 import 'container_home_screen/alarms_armed.dart';
 import 'container_home_screen/container_next_prayer_builder.dart';
 import 'home_widget/daily_prayer.dart';
@@ -26,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkAppUpdate();
+      _runStartupPrompts();
     });
   }
 
@@ -44,7 +46,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  Future<void> _checkAppUpdate() async {
+  Future<void> _runStartupPrompts() async {
+    final bool showWhatsNew = await WhatsNewService.shouldShowWhatsNew();
+    if (!mounted) return;
+    if (showWhatsNew) {
+      await WhatsNewService.markCurrentBuildSeen();
+      if (!mounted) return;
+      await showWhatsNewSheet(context);
+      if (!mounted) return;
+    }
+
     final AppUpdateInfo? updateInfo =
         await UpdateCheckerService.checkForUpdate();
     if (!mounted || updateInfo == null) return;

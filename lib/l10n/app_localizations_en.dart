@@ -220,13 +220,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get getInTouchSection => 'GET IN TOUCH';
 
   @override
-  String get callDirectly => 'Call Directly';
+  String get portfolioTitle => 'Portfolio';
 
   @override
-  String get copyPhoneTooltip => 'Copy Phone';
+  String get copyPortfolioTooltip => 'Copy Portfolio Link';
 
   @override
-  String get callTooltip => 'Call';
+  String get openPortfolioTooltip => 'Open Portfolio';
 
   @override
   String get whatsappTitle => 'WhatsApp';
@@ -286,7 +286,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailFeedbackSubject => 'Pray in Time Feedback';
 
   @override
-  String get phoneNumberLabel => 'Phone number';
+  String get portfolioLinkLabel => 'Portfolio link';
 
   @override
   String get emailAddressLabel => 'Email address';
@@ -557,4 +557,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prayerRemindersDisabled => 'Pre-prayer reminders disabled';
+
+  @override
+  String get whatsNewTitle => 'What\'s New in This Update';
+
+  @override
+  String get whatsNewSubtitle => 'New features & improvements ready for you';
+
+  @override
+  String get whatsNewGotIt => 'Got it';
+
+  @override
+  String get whatsNewLightModeTitle => 'Light & Dark Themes';
+
+  @override
+  String get whatsNewLightModeDesc =>
+      'Switch anytime between Light and Dark mode from Settings.';
+
+  @override
+  String get whatsNewWidgetsTitle => 'Home Screen Widgets (4×2 & 2×2)';
+
+  @override
+  String get whatsNewWidgetsDesc =>
+      'Add the prayer widget to your home screen for a live countdown.';
+
+  @override
+  String get whatsNewRemindersTitle => 'Pre-Prayer Reminders';
+
+  @override
+  String get whatsNewRemindersDesc =>
+      'Gentle sound alert 15 min before prayers, and 30 & 15 min before Fajr.';
+
+  @override
+  String get whatsNewVolumeStopTitle => 'Silence Adhan with Volume Keys';
+
+  @override
+  String get whatsNewVolumeStopDesc =>
+      'Press Volume Up or Down while Adhan plays to stop it immediately.';
 }

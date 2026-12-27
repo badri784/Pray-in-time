@@ -488,23 +488,23 @@ abstract class AppLocalizations {
   /// **'GET IN TOUCH'**
   String get getInTouchSection;
 
-  /// No description provided for @callDirectly.
+  /// No description provided for @portfolioTitle.
   ///
   /// In en, this message translates to:
-  /// **'Call Directly'**
-  String get callDirectly;
+  /// **'Portfolio'**
+  String get portfolioTitle;
 
-  /// No description provided for @copyPhoneTooltip.
+  /// No description provided for @copyPortfolioTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Copy Phone'**
-  String get copyPhoneTooltip;
+  /// **'Copy Portfolio Link'**
+  String get copyPortfolioTooltip;
 
-  /// No description provided for @callTooltip.
+  /// No description provided for @openPortfolioTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Call'**
-  String get callTooltip;
+  /// **'Open Portfolio'**
+  String get openPortfolioTooltip;
 
   /// No description provided for @whatsappTitle.
   ///
@@ -608,11 +608,11 @@ abstract class AppLocalizations {
   /// **'Pray in Time Feedback'**
   String get emailFeedbackSubject;
 
-  /// No description provided for @phoneNumberLabel.
+  /// No description provided for @portfolioLinkLabel.
   ///
   /// In en, this message translates to:
-  /// **'Phone number'**
-  String get phoneNumberLabel;
+  /// **'Portfolio link'**
+  String get portfolioLinkLabel;
 
   /// No description provided for @emailAddressLabel.
   ///
@@ -1093,6 +1093,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pre-prayer reminders disabled'**
   String get prayerRemindersDisabled;
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s New in This Update'**
+  String get whatsNewTitle;
+
+  /// No description provided for @whatsNewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New features & improvements ready for you'**
+  String get whatsNewSubtitle;
+
+  /// No description provided for @whatsNewGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get whatsNewGotIt;
+
+  /// No description provided for @whatsNewLightModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Light & Dark Themes'**
+  String get whatsNewLightModeTitle;
+
+  /// No description provided for @whatsNewLightModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch anytime between Light and Dark mode from Settings.'**
+  String get whatsNewLightModeDesc;
+
+  /// No description provided for @whatsNewWidgetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Screen Widgets (4×2 & 2×2)'**
+  String get whatsNewWidgetsTitle;
+
+  /// No description provided for @whatsNewWidgetsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the prayer widget to your home screen for a live countdown.'**
+  String get whatsNewWidgetsDesc;
+
+  /// No description provided for @whatsNewRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-Prayer Reminders'**
+  String get whatsNewRemindersTitle;
+
+  /// No description provided for @whatsNewRemindersDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle sound alert 15 min before prayers, and 30 & 15 min before Fajr.'**
+  String get whatsNewRemindersDesc;
+
+  /// No description provided for @whatsNewVolumeStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Silence Adhan with Volume Keys'**
+  String get whatsNewVolumeStopTitle;
+
+  /// No description provided for @whatsNewVolumeStopDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Volume Up or Down while Adhan plays to stop it immediately.'**
+  String get whatsNewVolumeStopDesc;
 }
 
 class _AppLocalizationsDelegate

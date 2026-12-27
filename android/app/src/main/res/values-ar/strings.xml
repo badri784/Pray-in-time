@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_4x2_label">الصلاه في وقتها (4×2)</string>
+    <string name="widget_2x2_label">الصلاه في وقتها (2×2)</string>
+    <string name="widget_4x2_description">الصلاة القادمة والعداد التنازلي والصلوات الخمس</string>
+    <string name="widget_2x2_description">الصلاة القادمة والعداد التنازلي</string>
+</resources>

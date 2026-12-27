@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../alarm.dart';
+import '../services/native_adhan_service.dart';
 
 class LocaleCubit extends Cubit<Locale> {
   LocaleCubit(Locale initialLocale) : super(initialLocale) {
@@ -43,8 +44,11 @@ class LocaleCubit extends Cubit<Locale> {
         await schedulePrayerAlarms(
           Coordinates(savedLat, savedLng),
           languageCode: newLocale.languageCode,
+          force: true,
         );
       } catch (_) {}
+    } else {
+      await NativeAdhanService.updateWidgets();
     }
   }
 

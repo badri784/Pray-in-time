@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.PowerManager
 import android.util.Log
+import com.example.pray_in_time.widget.PrayerWidgetRenderer
 
 class AdhanAlarmReceiver : BroadcastReceiver() {
     companion object {
@@ -18,6 +19,10 @@ class AdhanAlarmReceiver : BroadcastReceiver() {
         Log.d(TAG, "Adhan alarm triggered! ID=$id, prayer=$prayerName")
 
         AdhanScheduler.removeSavedEntryOnly(context, id)
+        PrayerWidgetRenderer.updateAllWidgets(
+            context = context,
+            referenceNowMillis = System.currentTimeMillis() + 5_000L
+        )
 
         val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
         val wakeLock = powerManager.newWakeLock(

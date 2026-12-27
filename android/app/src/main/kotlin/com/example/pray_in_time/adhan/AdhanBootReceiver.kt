@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.example.pray_in_time.widget.PrayerWidgetRenderer
 
 class AdhanBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -16,6 +17,7 @@ class AdhanBootReceiver : BroadcastReceiver() {
         ) {
             Log.d("AdhanBootReceiver", "Rescheduling saved Adhan alarms after $action")
             AdhanScheduler.rescheduleSavedAlarms(context)
+            PrayerWidgetRenderer.updateAllWidgets(context)
         }
     }
 }

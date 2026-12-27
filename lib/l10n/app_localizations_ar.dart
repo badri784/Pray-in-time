@@ -220,13 +220,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get getInTouchSection => 'وسائل التواصل';
 
   @override
-  String get callDirectly => 'اتصال مباشر';
+  String get portfolioTitle => 'Website';
 
   @override
-  String get copyPhoneTooltip => 'نسخ الرقم';
+  String get copyPortfolioTooltip => 'نسخ رابط الموقع';
 
   @override
-  String get callTooltip => 'اتصال';
+  String get openPortfolioTooltip => 'فتح الموقع';
 
   @override
   String get whatsappTitle => 'واتساب';
@@ -286,7 +286,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emailFeedbackSubject => 'ملاحظات حول تطبيق صلاتي في وقتها';
 
   @override
-  String get phoneNumberLabel => 'رقم الهاتف';
+  String get portfolioLinkLabel => 'رابط الموقع';
 
   @override
   String get emailAddressLabel => 'البريد الإلكتروني';
@@ -556,4 +556,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get prayerRemindersDisabled => 'تم إيقاف التذكير قبل الصلاة';
+
+  @override
+  String get whatsNewTitle => 'ما الجديد في هذا التحديث';
+
+  @override
+  String get whatsNewSubtitle => 'مزايا وتحسينات جديدة أصبحت جاهزة لك';
+
+  @override
+  String get whatsNewGotIt => 'تمام، فهمت';
+
+  @override
+  String get whatsNewLightModeTitle => 'الوضع النهاري والليلي';
+
+  @override
+  String get whatsNewLightModeDesc =>
+      'بدّل في أي وقت بين الوضع النهاري والليلي من الإعدادات.';
+
+  @override
+  String get whatsNewWidgetsTitle => 'ويدجت الشاشة الرئيسية (4×2 و 2×2)';
+
+  @override
+  String get whatsNewWidgetsDesc =>
+      'أضف الويدجت على شاشة هاتفك لمتابعة الصلاة القادمة والعداد مباشرة.';
+
+  @override
+  String get whatsNewRemindersTitle => 'التذكير قبل الصلاة بصوت هادئ';
+
+  @override
+  String get whatsNewRemindersDesc =>
+      'تنبيه قبل كل صلاة بـ 15 دقيقة، وقبل الفجر بـ 30 و15 دقيقة.';
+
+  @override
+  String get whatsNewVolumeStopTitle => 'إيقاف الأذان بأزرار الصوت';
+
+  @override
+  String get whatsNewVolumeStopDesc =>
+      'اضغط زر رفع أو خفض الصوت أثناء الأذان لإيقافه فوراً.';
 }

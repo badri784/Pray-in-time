@@ -116,7 +116,7 @@ class PrayerTimeCubit extends Cubit<PrayerTimeState> {
       emit(PrayerTimeLoaded(prayerTimes));
 
       try {
-        await schedulePrayerAlarms(myCoordinates);
+        await schedulePrayerAlarms(myCoordinates, force: true);
       } catch (alarmError) {
         emit(PrayerTimeError('⚠️ Failed to schedule alarms: $alarmError'));
       }

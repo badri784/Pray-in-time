@@ -16,14 +16,15 @@ import 'contact_us_widget/quick_message_form.dart';
 class ContactUsScreen extends StatelessWidget {
   const ContactUsScreen({super.key});
 
-  static const String _phoneNumber = '01500730240';
+  static const String _portfolioUrl = 'https://ahmed.elbadri.workers.dev/';
+  static const String _portfolioDisplayUrl = 'ahmed.elbadri.workers.dev';
   static const String _whatsappNumber = '201500730240';
   static const String _emailAddress = 'aelbadri23@gmail.com';
   static const String _linkedinUrl =
       'https://www.linkedin.com/in/ahmed-salah-g63/';
 
-  void _callPhone(BuildContext context) {
-    launchExternalUri(context, Uri(scheme: 'tel', path: _phoneNumber));
+  void _openPortfolio(BuildContext context) {
+    launchExternalUri(context, Uri.parse(_portfolioUrl));
   }
 
   void _openWhatsApp(BuildContext context) {
@@ -80,13 +81,13 @@ class ContactUsScreen extends StatelessWidget {
             ),
             const Gap(10),
             ContactMethodsCard(
-              phoneNumber: _phoneNumber,
+              portfolioDisplayUrl: _portfolioDisplayUrl,
               emailAddress: _emailAddress,
-              onCallPhone: () => _callPhone(context),
-              onCopyPhone: () => _copyToClipboard(
+              onOpenPortfolio: () => _openPortfolio(context),
+              onCopyPortfolio: () => _copyToClipboard(
                 context,
-                _phoneNumber,
-                l10n.phoneNumberLabel,
+                _portfolioUrl,
+                l10n.portfolioLinkLabel,
               ),
               onOpenWhatsApp: () => _openWhatsApp(context),
               onSendEmail: () => _sendEmail(context),

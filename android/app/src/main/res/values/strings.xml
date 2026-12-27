@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_4x2_label">Pray in Time (4×2)</string>
+    <string name="widget_2x2_label">Pray in Time (2×2)</string>
+    <string name="widget_4x2_description">Next prayer, live countdown, and daily five prayer times</string>
+    <string name="widget_2x2_description">Next prayer and live countdown</string>
+</resources>
