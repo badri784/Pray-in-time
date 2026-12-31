@@ -7,7 +7,6 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/logic/prayer_time_state.dart';
-import '../../../widget/prayer_time_error_widget.dart';
 import '../../../widget/prayer_time_loading_widget.dart';
 import 'prayer_time_list_tile.dart';
 
@@ -28,7 +27,7 @@ class PrayerTimeWidget extends StatelessWidget {
             ),
           );
         } else if (state is PrayerTimeError) {
-          return PrayerTimeErrorWidget(message: state.message);
+          return const SizedBox.shrink();
         } else if (state is PrayerTimeLoaded) {
           return PrayerTimeListTile(prayerTimes: state.prayerTimes);
         }

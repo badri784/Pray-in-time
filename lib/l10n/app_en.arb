@@ -6,6 +6,7 @@
   "okButton": "OK",
   "comingSoon": "Coming Soon...",
   "retryAgain": "Try Again",
+  "openLocationSettings": "Location Settings",
   "onboardingNotificationTitle": "Never Miss A Prayer",
   "onboardingNotificationSubtitle": "Allow notifications to wake up your screen and\nhear the beautiful Adhan at prayer times",
   "allowNotificationsButton": "Allow Notifications",
@@ -88,7 +89,7 @@
   "contactUs": "Contact Us",
   "privacyPolicy": "Privacy Policy",
   "aboutAndRateUs": "About & Rate Us",
-  "versionNumber": "v1.1.0",
+  "versionNumber": "v1.2.0",
   "developerName": "Ahmed Salah",
   "developerRole": "Software Engineer • Pray in Time",
   "developerBio": "Have questions, feedback, or need help? Feel free to reach out anytime.",
@@ -174,7 +175,7 @@
       }
     }
   },
-  "privacyFooterVersion": "Pray in Time • Version 1.1.0",
+  "privacyFooterVersion": "Pray in Time • Version 1.2.0",
   "privacyLastUpdated": "Last Updated: December 2026",
   "aboutHeroTagline": "Your faithful companion for accurate prayer times & full Adhan alerts — built with privacy and simplicity.",
   "rateUsCardTitle": "Enjoying Pray in Time?",
@@ -212,6 +213,8 @@
   "adhanSoundGazySubtitle": "Calm reverent Adhan",
   "adhanSoundQatami": "Sheikh Nasser Al-Qatami",
   "adhanSoundQatamiSubtitle": "Melodious soulful Adhan",
+  "adhanSoundNaqshbandi": "Sheikh Sayed Al-Naqshbandi",
+  "adhanSoundNaqshbandiSubtitle": "Classic serene Adhan",
   "adhanSoundSaved": "Adhan sound set to {name}",
   "@adhanSoundSaved": {
     "placeholders": {

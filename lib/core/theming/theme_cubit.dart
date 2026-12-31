@@ -13,10 +13,16 @@ class ThemeCubit extends Cubit<ThemeMode> {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? saved = prefs.getString(prefKey);
     if (saved == 'light') return ThemeMode.light;
-    return ThemeMode.dark;
+    if (saved == 'dark') return ThemeMode.dark;
+    return ThemeMode.system;
   }
 
-  bool get isLight => state == ThemeMode.light;
+  bool get isLight {
+    if (state == ThemeMode.light) return true;
+    if (state == ThemeMode.dark) return false;
+    return WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+        Brightness.light;
+  }
 
   Future<void> setThemeMode(ThemeMode mode) async {
     if (state == mode) return;

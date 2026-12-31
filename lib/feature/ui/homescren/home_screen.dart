@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
 
 import '../../../core/logic/prayer_time_cubit.dart';
+import '../../../core/logic/prayer_time_state.dart';
 import '../../../core/services/seasonal_icon_service.dart';
 import '../../../core/services/update_checker_service.dart';
 import '../../../core/services/whats_new_service.dart';
@@ -86,12 +87,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               const HijriDateWidget(),
               Gap(25.h),
               const ConrtainerOfNextPrayreBuilder(),
-              Gap(8.h),
-              const DailyPrayerSchedule(),
-              Gap(8.h),
-              const PrayerTimeWidget(),
-              Gap(8.h),
-              const AlarmsArmed(),
+              BlocSelector<PrayerTimeCubit, PrayerTimeState, bool>(
+                selector: (state) => state is PrayerTimeError,
+                builder: (context, isError) {
+                  if (isError) return const SizedBox.shrink();
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Gap(8.h),
+                      const DailyPrayerSchedule(),
+                      Gap(8.h),
+                      const PrayerTimeWidget(),
+                      Gap(8.h),
+                      const AlarmsArmed(),
+                    ],
+                  );
+                },
+              ),
             ],
           ),
         ),

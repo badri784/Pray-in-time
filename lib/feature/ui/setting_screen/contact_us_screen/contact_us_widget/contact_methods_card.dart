@@ -12,6 +12,7 @@ class ContactMethodsCard extends StatelessWidget {
   const ContactMethodsCard({
     super.key,
     required this.portfolioDisplayUrl,
+    required this.whatsappDisplayHandle,
     required this.emailAddress,
     required this.onOpenPortfolio,
     required this.onCopyPortfolio,
@@ -22,6 +23,7 @@ class ContactMethodsCard extends StatelessWidget {
   });
 
   final String portfolioDisplayUrl;
+  final String whatsappDisplayHandle;
   final String emailAddress;
   final VoidCallback onOpenPortfolio;
   final VoidCallback onCopyPortfolio;
@@ -79,7 +81,7 @@ class ContactMethodsCard extends StatelessWidget {
             icon: Icons.chat_rounded,
             iconColor: p.isDark ? const Color(0xFF25D366) : p.emerald,
             title: l10n.whatsappTitle,
-            subtitle: l10n.whatsappSubtitle('\u200E+20 150 073 0240\u200E'),
+            subtitle: l10n.whatsappSubtitle('\u200E$whatsappDisplayHandle\u200E'),
             onTap: onOpenWhatsApp,
             trailing: Container(
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),

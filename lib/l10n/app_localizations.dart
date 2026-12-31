@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -133,6 +130,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try Again'**
   String get retryAgain;
+
+  /// No description provided for @openLocationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Settings'**
+  String get openLocationSettings;
 
   /// No description provided for @onboardingNotificationTitle.
   ///
@@ -461,7 +464,7 @@ abstract class AppLocalizations {
   /// No description provided for @versionNumber.
   ///
   /// In en, this message translates to:
-  /// **'v1.1.0'**
+  /// **'v1.2.0'**
   String get versionNumber;
 
   /// No description provided for @developerName.
@@ -809,7 +812,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyFooterVersion.
   ///
   /// In en, this message translates to:
-  /// **'Pray in Time • Version 1.1.0'**
+  /// **'Pray in Time • Version 1.2.0'**
   String get privacyFooterVersion;
 
   /// No description provided for @privacyLastUpdated.
@@ -991,6 +994,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Melodious soulful Adhan'**
   String get adhanSoundQatamiSubtitle;
+
+  /// No description provided for @adhanSoundNaqshbandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheikh Sayed Al-Naqshbandi'**
+  String get adhanSoundNaqshbandi;
+
+  /// No description provided for @adhanSoundNaqshbandiSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic serene Adhan'**
+  String get adhanSoundNaqshbandiSubtitle;
 
   /// No description provided for @adhanSoundSaved.
   ///

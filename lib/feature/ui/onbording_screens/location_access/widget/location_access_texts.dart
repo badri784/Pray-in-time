@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:gap/gap.dart';
 
-import '../../../../../core/helper/font_weight_helper.dart';
 import '../../../../../core/localization/l10n_extension.dart';
+import '../../../../../core/theming/app_palette.dart';
 
 class LocationAccessTexts extends StatelessWidget {
   const LocationAccessTexts({super.key});
@@ -10,30 +11,28 @@ class LocationAccessTexts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final p = context.palette;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           l10n.onboardingLocationTitle,
           textAlign: TextAlign.center,
-          style: context.isArabic
-              ? GoogleFonts.cairo(
-                  fontSize: 24,
-                  fontWeight: FontWeightHelper.bold,
-                  color: Colors.white,
-                )
-              : GoogleFonts.libertinusSans(
-                  fontSize: 24,
-                  fontWeight: FontWeightHelper.bold,
-                ),
+          style: context.adaptiveFont(
+            fontSize: 22.sp,
+            fontWeight: FontWeight.w700,
+            color: p.textPrimary,
+          ),
         ),
-        const SizedBox(height: 8),
+        Gap(8.h),
         Text(
           l10n.onboardingLocationSubtitle,
           textAlign: TextAlign.center,
           style: context.adaptiveFont(
-            fontSize: 16,
-            color: Colors.white.withValues(alpha: 0.40),
+            fontSize: 15.sp,
+            fontWeight: FontWeight.w400,
+            color: p.textSecondary,
+            height: 1.5,
           ),
         ),
       ],

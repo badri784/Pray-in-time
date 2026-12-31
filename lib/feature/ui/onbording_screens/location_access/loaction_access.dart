@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:gap/gap.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toastification/toastification.dart';
 
@@ -10,6 +13,7 @@ import '../../../../core/logic/prayer_time_cubit.dart';
 import '../../../../core/logic/prayer_time_state.dart';
 import '../../../../core/services/whats_new_service.dart';
 import '../../../../core/theming/app_palette.dart';
+import '../../../../core/theming/app_theme.dart';
 import '../../../widget/prayer_time_error_widget.dart';
 import '../notification_access/widget/allow_notification_button.dart';
 import '../notification_access/widget/notification_access_header.dart';
@@ -26,43 +30,51 @@ class LoactionAccess extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<PrayerTimeCubit>();
     final l10n = context.l10n;
-    return Scaffold(
-      backgroundColor: const Color(0xff090b15),
-      body: SafeArea(
-        child: Stack(
+    final p = context.palette;
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: p.isDark ? AppTheme.darkOverlayStyle : AppTheme.lightOverlayStyle,
+      child: Scaffold(
+        backgroundColor: p.isDark ? const Color(0xff090b15) : p.background,
+        body: Stack(
           children: [
-            const NotificationAccessHeader(),
             const LocationTopWatermark(),
             const LocationAmbientBacklight(),
-            const LocationAccessBackground(),
             const LocationBottomWatermark(),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 120,
+            SafeArea(
               child: Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    const NotificationAccessHeader(),
+                    const Expanded(
+                      child: LocationAccessBackground(),
+                    ),
                     const LocationAccessTexts(),
-                    const SizedBox(height: 8),
+                    Gap(24.h),
                     BlocConsumer<PrayerTimeCubit, PrayerTimeState>(
                       builder: (context, state) {
                         if (state is PrayerTimeLoading) {
-                          return const Center(
-                            child: CircularProgressIndicator(),
+                          return Center(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 10.h),
+                              child: CircularProgressIndicator(
+                                color: p.accent,
+                              ),
+                            ),
                           );
                         }
                         return AllowButtonWidget(
                           text: l10n.enableLocationButton,
                           onpressed: () async {
+                            final bool granted = await cubit
+                                .getLoactionPermisons();
+                            if (!granted || !context.mounted) return;
                             final SharedPreferences prefs =
                                 await SharedPreferences.getInstance();
                             await prefs.setBool('isFirstLaunch', false);
                             await WhatsNewService.markCurrentBuildSeen();
-                            await cubit.getLoactionPermisons();
                             if (!context.mounted) return;
                             context.pushAndRemoveUntilname(Routes.homeScreen);
                           },
@@ -70,9 +82,6 @@ class LoactionAccess extends StatelessWidget {
                       },
                       listener: (context, state) async {
                         if (state is LoactionPermissionGranted) {
-                          // final SharedPreferences prefs =
-                          //     await SharedPreferences.getInstance();
-                          // await prefs.setBool('isFirstLaunch', false);
                           context.pushReplacementName(Routes.homeScreen);
                         }
                         if (state is PrayerTimeError) {
@@ -84,19 +93,9 @@ class LoactionAccess extends StatelessWidget {
                             type: ToastificationType.error,
                           );
                         }
-                        const SizedBox.shrink();
-                        // AllowButtonWidget(
-                        //   text: 'Enaple Location Access',
-                        //   onpressed: () async {
-                        //     await context
-                        //         .read<PrayerTimeCubit>()
-                        //         .getLoactionPermisons();
-                        //     if (!context.mounted) return;
-                        //     context.pushReplacementName(Routes.homeScreen);
-                        //   },
-                        // );
                       },
                     ),
+                    Gap(32.h),
                   ],
                 ),
               ),

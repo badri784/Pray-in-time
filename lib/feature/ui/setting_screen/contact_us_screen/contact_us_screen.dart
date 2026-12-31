@@ -18,7 +18,7 @@ class ContactUsScreen extends StatelessWidget {
 
   static const String _portfolioUrl = 'https://ahmed.elbadri.workers.dev/';
   static const String _portfolioDisplayUrl = 'ahmed.elbadri.workers.dev';
-  static const String _whatsappNumber = '201500730240';
+  static const String _whatsappUsername = 'badri911';
   static const String _emailAddress = 'aelbadri23@gmail.com';
   static const String _linkedinUrl =
       'https://www.linkedin.com/in/ahmed-salah-g63/';
@@ -30,7 +30,7 @@ class ContactUsScreen extends StatelessWidget {
   void _openWhatsApp(BuildContext context) {
     final text = context.l10n.whatsappDefaultMessage;
     final uri = Uri.parse(
-      'https://wa.me/$_whatsappNumber?text=${Uri.encodeComponent(text)}',
+      'https://wa.me/$_whatsappUsername?text=${Uri.encodeComponent(text)}',
     );
     launchExternalUri(context, uri);
   }
@@ -82,6 +82,7 @@ class ContactUsScreen extends StatelessWidget {
             const Gap(10),
             ContactMethodsCard(
               portfolioDisplayUrl: _portfolioDisplayUrl,
+              whatsappDisplayHandle: '@$_whatsappUsername',
               emailAddress: _emailAddress,
               onOpenPortfolio: () => _openPortfolio(context),
               onCopyPortfolio: () => _copyToClipboard(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:gap/gap.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/localization/l10n_extension.dart';
 import '../../../../../core/theming/app_palette.dart';
@@ -12,13 +11,11 @@ class DeveloperProfileCard extends StatelessWidget {
     this.name,
     this.role,
     this.bio,
-    this.initials = 'AS',
   });
 
   final String? name;
   final String? role;
   final String? bio;
-  final String initials;
 
   @override
   Widget build(BuildContext context) {
@@ -36,26 +33,21 @@ class DeveloperProfileCard extends StatelessWidget {
         children: [
           Container(
             width: 54.w,
-            height: 54.h,
+            height: 54.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [
-                  p.emerald,
-                  p.gold,
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+              color: Colors.white,
+              border: Border.all(
+                color: p.isDark
+                    ? p.gold.withValues(alpha: 0.25)
+                    : p.cardBorder,
+                width: 1,
               ),
             ),
-            child: Center(
-              child: Text(
-                initials,
-                style: GoogleFonts.inter(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 18.sp,
-                ),
+            child: ClipOval(
+              child: Image.asset(
+                'assets/image/AppIcon.png',
+                fit: BoxFit.cover,
               ),
             ),
           ),

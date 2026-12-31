@@ -11,10 +11,7 @@ import '../../../../core/logic/prayer_time_state.dart';
 import '../../../../core/theming/app_palette.dart';
 import '../../../widget/prayer_time_error_widget.dart';
 import '../../../widget/prayer_time_loading_widget.dart';
-import 'alarm_active.dart';
-import 'next_prayer.dart';
-import 'prayer_at.dart';
-import 'timer_for_next_prayer.dart';
+import 'conteiner_loaded_prayer.dart';
 
 class ConrtainerOfNextPrayreBuilder extends StatelessWidget {
   const ConrtainerOfNextPrayreBuilder({super.key});
@@ -28,8 +25,9 @@ class ConrtainerOfNextPrayreBuilder extends StatelessWidget {
       builder: (context, state) {
         if (state is PrayerTimeLoading) {
           return Container(
-            height: min(250.h, 300),
+            constraints: BoxConstraints(minHeight: min(250.h, 300)),
             width: double.infinity,
+            padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
             decoration: p.heroDecoration(radius: 16.r),
             child: PrayerTimeLoadingWidget(text: l10n.loadingPrayer),
           );
@@ -59,33 +57,15 @@ class ConrtainerOfNextPrayreBuilder extends StatelessWidget {
             nextPrayerTime = prayerTimes.timeForPrayer(currentNext);
           }
 
-          return Container(
-            height: min(250.h, 300),
-            width: double.infinity,
-            decoration: p.heroDecoration(radius: 16.r),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const Spacer(),
-                NextPrayerWidget(nextPrayer: nextPrayer),
-                const Spacer(),
-                TimerForNextPrayer(nextPrayerTime: nextPrayerTime),
-                const Spacer(),
-                PrayerAtTime(
-                  nextPrayerTimes: nextPrayerTime,
-                  nextPrayer: nextPrayer,
-                ),
-                const Spacer(),
-                const AlarmActive(),
-                const Spacer(),
-              ],
-            ),
+          return ContainerLoadedPrayer(
+            nextPrayer: nextPrayer,
+            nextPrayerTime: nextPrayerTime,
           );
         } else {
           return Container(
-            height: min(250.h, 300),
+            constraints: BoxConstraints(minHeight: min(250.h, 300)),
             width: double.infinity,
+            padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
             decoration: p.heroDecoration(radius: 16.r),
             child: Center(
               child: Text(

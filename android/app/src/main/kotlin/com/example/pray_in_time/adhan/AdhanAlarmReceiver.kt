@@ -33,6 +33,7 @@ class AdhanAlarmReceiver : BroadcastReceiver() {
 
         val serviceIntent = Intent(context, AdhanPlaybackService::class.java).apply {
             action = AdhanPlaybackService.ACTION_START_ADHAN
+            putExtra(AdhanScheduler.EXTRA_ALARM_ID, id)
             putExtra(AdhanScheduler.EXTRA_PRAYER_NAME, prayerName)
         }
 

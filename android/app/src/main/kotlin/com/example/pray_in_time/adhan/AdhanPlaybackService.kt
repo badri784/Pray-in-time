@@ -51,8 +51,15 @@ class AdhanPlaybackService : Service() {
             return when (soundKey) {
                 "adhan_gazy" -> R.raw.adhan_gazy
                 "nasser_elkatame" -> R.raw.nasser_elkatame
+                "adhan_naqshbandi" -> R.raw.adhan_naqshbandi
                 else -> R.raw.alarm
             }
+        }
+
+        fun isFajrPrayer(prayerName: String?, alarmId: Int = -1): Boolean {
+            if (alarmId >= 0 && alarmId % 10 == 0) return true
+            val normalized = prayerName?.trim()?.lowercase(Locale.ROOT) ?: return false
+            return normalized == "fajr" || normalized == "الفجر"
         }
     }
 
@@ -69,7 +76,10 @@ class AdhanPlaybackService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
-    private fun getSelectedSoundResId(): Int {
+    private fun getSelectedSoundResId(prayerName: String?, alarmId: Int): Int {
+        if (isFajrPrayer(prayerName, alarmId)) {
+            return R.raw.fajr_alafasy
+        }
         val prefs = getSharedPreferences(FLUTTER_PREFS_NAME, Context.MODE_PRIVATE)
         val saved = prefs.getString(FLUTTER_SOUND_KEY, null)
         return resolveSoundResId(saved)
@@ -94,6 +104,7 @@ class AdhanPlaybackService : Service() {
 
         val isArabic = isArabicLocale()
         val defaultPrayer = if (isArabic) "الصلاة" else "Prayer"
+        val alarmId = intent?.getIntExtra(AdhanScheduler.EXTRA_ALARM_ID, -1) ?: -1
         val prayerName = intent?.getStringExtra(AdhanScheduler.EXTRA_PRAYER_NAME) ?: defaultPrayer
         ensureNotificationChannels(isArabic)
 
@@ -108,11 +119,11 @@ class AdhanPlaybackService : Service() {
             startForeground(FOREGROUND_NOTIFICATION_ID, notification)
         }
 
-        startAdhanAudio(prayerName)
+        startAdhanAudio(prayerName, alarmId)
         return START_NOT_STICKY
     }
 
-    private fun startAdhanAudio(prayerName: String) {
+    private fun startAdhanAudio(prayerName: String, alarmId: Int) {
         releaseAudioAndWakeLock()
 
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -126,7 +137,7 @@ class AdhanPlaybackService : Service() {
         requestAlarmAudioFocus()
 
         try {
-            val afd = resources.openRawResourceFd(getSelectedSoundResId())
+            val afd = resources.openRawResourceFd(getSelectedSoundResId(prayerName, alarmId))
             mediaPlayer = MediaPlayer().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()

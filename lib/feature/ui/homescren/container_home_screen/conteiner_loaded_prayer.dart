@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:gap/gap.dart';
 
 import '../../../../core/theming/app_palette.dart';
 import 'alarm_active.dart';
@@ -21,25 +22,25 @@ class ContainerLoadedPrayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: min(250.h, 300),
+      constraints: BoxConstraints(minHeight: min(250.h, 300)),
       width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
       decoration: context.palette.heroDecoration(radius: 16.r),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const Spacer(),
           NextPrayerWidget(nextPrayer: nextPrayer),
-          const Spacer(),
+          Gap(12.h),
           TimerForNextPrayer(nextPrayerTime: nextPrayerTime),
-          const Spacer(),
+          Gap(10.h),
           PrayerAtTime(
-            nextPrayerTimes: nextPrayerTime!,
+            nextPrayerTimes: nextPrayerTime,
             nextPrayer: nextPrayer,
           ),
-          const Spacer(),
+          Gap(14.h),
           const AlarmActive(),
-          const Spacer(),
         ],
       ),
     );

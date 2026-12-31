@@ -27,6 +27,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get retryAgain => 'إعادة المحاولة';
 
   @override
+  String get openLocationSettings => 'إعدادات الموقع';
+
+  @override
   String get onboardingNotificationTitle => 'لا تفوّت صلاتك أبداً';
 
   @override
@@ -204,7 +207,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutAndRateUs => 'عن التطبيق وتقييمنا';
 
   @override
-  String get versionNumber => 'الإصدار 1.1.0';
+  String get versionNumber => 'الإصدار 1.2.0';
 
   @override
   String get developerName => 'أحمد البدري';
@@ -402,7 +405,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get privacyFooterVersion => 'صلاتي في وقتها • الإصدار 1.1.0';
+  String get privacyFooterVersion => 'صلاتي في وقتها • الإصدار 1.2.0';
 
   @override
   String get privacyLastUpdated => 'آخر تحديث: ديسمبر 2026';
@@ -500,6 +503,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adhanSoundQatamiSubtitle => 'الاذان بصوت الشيخ ناصر القطامي';
+
+  @override
+  String get adhanSoundNaqshbandi => 'الشيخ سيد النقشبندي';
+
+  @override
+  String get adhanSoundNaqshbandiSubtitle => 'الأذان بصوت الشيخ سيد النقشبندي';
 
   @override
   String adhanSoundSaved(String name) {

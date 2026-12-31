@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Build
@@ -92,7 +93,7 @@ object PrayerWidgetRenderer {
         referenceNowMillis: Long = System.currentTimeMillis()
     ) {
         val prefs = context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE)
-        val isDark = prefs.getString(KEY_THEME, "dark") != "light"
+        val isDark = resolveIsDark(context, prefs.getString(KEY_THEME, null))
         val isArabic = resolveIsArabic(prefs.getString(KEY_LOCALE, null))
         val state = resolveWidgetState(context, prefs.getString(KEY_WIDGET_DAYS, null), referenceNowMillis)
 
@@ -106,6 +107,18 @@ object PrayerWidgetRenderer {
                 nowMillis = System.currentTimeMillis()
             )
             appWidgetManager.updateAppWidget(appWidgetId, views)
+        }
+    }
+
+    private fun resolveIsDark(context: Context, savedTheme: String?): Boolean {
+        return when (savedTheme) {
+            "light" -> false
+            "dark" -> true
+            else -> {
+                val nightModeFlags =
+                    context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+                nightModeFlags == Configuration.UI_MODE_NIGHT_YES
+            }
         }
     }
 

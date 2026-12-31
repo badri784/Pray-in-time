@@ -15,8 +15,10 @@ class AlarmActive extends StatelessWidget {
     final p = context.palette;
 
     return Container(
-      constraints: BoxConstraints(minWidth: min(200.w, 280)),
-      height: 36.h,
+      constraints: BoxConstraints(
+        minWidth: min(200.w, 280),
+        minHeight: 36.h,
+      ),
       decoration: BoxDecoration(
         color: p.gold.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(20.r),

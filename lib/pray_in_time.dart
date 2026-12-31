@@ -38,7 +38,14 @@ class PrayerInTimeApp extends StatelessWidget {
           splitScreenMode: true,
           builder: (context, child) {
             final Locale initialLocale = context.read<LocaleCubit>().state;
-            final bool initialIsLight = context.read<ThemeCubit>().isLight;
+            final ThemeMode initialThemeMode = context.read<ThemeCubit>().state;
+            final Brightness platformBrightness = MediaQuery.platformBrightnessOf(
+              context,
+            );
+            final bool initialIsLight =
+                initialThemeMode == ThemeMode.light ||
+                (initialThemeMode == ThemeMode.system &&
+                    platformBrightness == Brightness.light);
             final ThemeData initTheme = initialIsLight
                 ? AppTheme.lightTheme(initialLocale)
                 : AppTheme.darkTheme(initialLocale);
@@ -73,7 +80,7 @@ class PrayerInTimeApp extends StatelessWidget {
                           localizationsDelegates:
                               AppLocalizations.localizationsDelegates,
                           supportedLocales: AppLocalizations.supportedLocales,
-                          theme: activeTheme,
+                          theme:activeTheme,
                           initialRoute: isFirstLaunch
                               ? Routes.notificationAccess
                               : Routes.homeScreen,

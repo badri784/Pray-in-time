@@ -14,6 +14,7 @@ class AdhanSound {
     AdhanSound(id: 'alarm'),
     AdhanSound(id: 'adhan_gazy'),
     AdhanSound(id: 'nasser_elkatame'),
+    AdhanSound(id: 'adhan_naqshbandi'),
   ];
 
   static AdhanSound byId(String? id) {
@@ -29,6 +30,8 @@ class AdhanSound {
         return l10n.adhanSoundGazy;
       case 'nasser_elkatame':
         return l10n.adhanSoundQatami;
+      case 'adhan_naqshbandi':
+        return l10n.adhanSoundNaqshbandi;
       default:
         return l10n.adhanSoundDefault;
     }
@@ -40,6 +43,8 @@ class AdhanSound {
         return l10n.adhanSoundGazySubtitle;
       case 'nasser_elkatame':
         return l10n.adhanSoundQatamiSubtitle;
+      case 'adhan_naqshbandi':
+        return l10n.adhanSoundNaqshbandiSubtitle;
       default:
         return l10n.adhanSoundDefaultSubtitle;
     }

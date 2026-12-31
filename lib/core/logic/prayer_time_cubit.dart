@@ -19,27 +19,26 @@ class PrayerTimeCubit extends Cubit<PrayerTimeState> {
   static const String errLoadCity = 'load_city_error';
   static const String errLoadPrayerTimes = 'load_prayer_times_error';
 
-  Future<void> getLoactionPermisons() async {
-    bool serviceEnabled;
-    LocationPermission permission;
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  Future<bool> getLoactionPermisons() async {
+    final bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       debugPrint('Location services are disabled.');
       emit(PrayerTimeError(errLocationDisabled));
-      return;
+      return false;
     }
-    permission = await Geolocator.checkPermission();
+    LocationPermission permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
         emit(PrayerTimeError(errLocationDenied));
-        return;
+        return false;
       }
     }
     if (permission == LocationPermission.deniedForever) {
       emit(PrayerTimeError(errLocationPermanentlyDenied));
-      return;
+      return false;
     }
+    return true;
   }
 
   Future<void> getMyCoordinates() async {
@@ -66,6 +65,71 @@ class PrayerTimeCubit extends Cubit<PrayerTimeState> {
     }
   }
 
+  Future<Position?> _getCachedPosition() async {
+    try {
+      final Position? fused = await Geolocator.getLastKnownPosition();
+      if (fused != null) return fused;
+    } catch (_) {}
+    try {
+      return await Geolocator.getLastKnownPosition(
+        forceAndroidLocationManager: true,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<Position?> _getFreshPosition() async {
+    try {
+      return await Geolocator.getCurrentPosition(
+        locationSettings: AndroidSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: const Duration(seconds: 12),
+        ),
+      );
+    } catch (e) {
+      debugPrint('High-accuracy GPS failed/timed out: $e');
+    }
+    try {
+      return await Geolocator.getCurrentPosition(
+        locationSettings: AndroidSettings(
+          accuracy: LocationAccuracy.low,
+          forceLocationManager: true,
+          timeLimit: const Duration(seconds: 8),
+        ),
+      );
+    } catch (e) {
+      debugPrint('LocationManager fallback failed: $e');
+      return null;
+    }
+  }
+
+  Future<void> _refreshPositionSilently(
+    SharedPreferences prefs,
+    Coordinates fallback,
+  ) async {
+    final Position? fresh = await _getFreshPosition();
+    if (fresh == null || isClosed) return;
+
+    final bool movedSignificantly =
+        (fresh.latitude - fallback.latitude).abs() > 0.01 ||
+        (fresh.longitude - fallback.longitude).abs() > 0.01;
+
+    await prefs.setDouble('saved_lat', fresh.latitude);
+    await prefs.setDouble('saved_lng', fresh.longitude);
+    if (!movedSignificantly || isClosed) return;
+
+    await prefs.remove('cityName');
+    final Coordinates updated = Coordinates(fresh.latitude, fresh.longitude);
+    final PrayerTimes prayerTimes = PrayerTimes(
+      updated,
+      DateComponents.from(DateTime.now()),
+      buildPrayerParams(),
+    );
+    emit(PrayerTimeLoaded(prayerTimes));
+    await schedulePrayerAlarms(updated, force: true);
+  }
+
   Future<void> getPrayerTimes() async {
     emit(PrayerTimeLoading());
     try {
@@ -76,22 +140,29 @@ class PrayerTimeCubit extends Cubit<PrayerTimeState> {
       log('saved loaction ======= $savedLng');
 
       Position? position;
+      bool usedCachedOnFirstLaunch = false;
+      final bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       LocationPermission permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied && savedLat == null) {
         permission = await Geolocator.requestPermission();
       }
-      if (permission == LocationPermission.whileInUse ||
-          permission == LocationPermission.always) {
-        try {
-          position = await Geolocator.getCurrentPosition(
-            desiredAccuracy: LocationAccuracy.high,
-            timeLimit: const Duration(seconds: 5),
-          );
-          debugPrint('Current position: $position');
-        } catch (e) {
-          debugPrint('GPS current position timed out/unavailable: $e');
-          position = await Geolocator.getLastKnownPosition();
-          debugPrint('Last known position: $position');
+      final bool hasPermission =
+          permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always;
+
+      if (hasPermission) {
+        if (savedLat == null || savedLng == null) {
+          position = await _getCachedPosition();
+          if (position != null) {
+            usedCachedOnFirstLaunch = true;
+          } else if (serviceEnabled) {
+            position = await _getFreshPosition();
+          }
+        } else {
+          if (serviceEnabled) {
+            position = await _getFreshPosition();
+          }
+          position ??= await _getCachedPosition();
         }
       }
 
@@ -104,6 +175,12 @@ class PrayerTimeCubit extends Cubit<PrayerTimeState> {
         myCoordinates = Coordinates(position.latitude, position.longitude);
       } else if (savedLat != null && savedLng != null) {
         myCoordinates = Coordinates(savedLat, savedLng);
+      } else if (permission == LocationPermission.deniedForever) {
+        emit(PrayerTimeError(errLocationPermanentlyDenied));
+        return;
+      } else if (permission == LocationPermission.denied) {
+        emit(PrayerTimeError(errLocationDenied));
+        return;
       } else {
         emit(PrayerTimeError(errLocationDisabled));
         return;
@@ -119,6 +196,10 @@ class PrayerTimeCubit extends Cubit<PrayerTimeState> {
         await schedulePrayerAlarms(myCoordinates, force: true);
       } catch (alarmError) {
         emit(PrayerTimeError('⚠️ Failed to schedule alarms: $alarmError'));
+      }
+
+      if (usedCachedOnFirstLaunch && serviceEnabled && !isClosed) {
+        _refreshPositionSilently(prefs, myCoordinates);
       }
     } catch (e) {
       emit(PrayerTimeError(errLoadPrayerTimes));

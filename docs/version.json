@@ -1,8 +1,8 @@
 {
-  "latest_version": "1.1.0",
+  "latest_version": "1.2.0",
   "build_number": 2,
   "force_update": false,
   "download_url": "https://apkpure.com/pray-in-time/com.ahmedsalah.pray_in_time",
-  "notes_ar": "• إضافة أصوات جديدة للمؤذنين مع إمكانية الاستماع\n• إضافة صفحة تقييم ومشاركة التطبيق\n• تقليل حجم التطبيق لأكثر من 60%",
-  "notes_en": "• Added new Muezzin Adhan sounds with audio preview\n• Added About & Rate Us screen\n• Reduced APK size by over 60%"
+  "notes_ar": "• إضافة الوضع النهاري والليلي مع اتباع ثيم الهاتف تلقائياً\n• إضافة ويدجت الشاشة الرئيسية (4×2 و 2×2) بعدّاد حي للصلاة القادمة\n• تذكير قبل الصلاة بصوت هادئ (15 دقيقة قبل كل صلاة و30/15 دقيقة قبل الفجر)\n• إضافة أذان الشيخ سيد النقشبندي وتخصيص أذان الفجر وإيقاف الأذان بأزرار الصوت\n• تغيير أيقونة التطبيق تلقائياً في رمضان والأعياد",
+  "notes_en": "• Added Light & Dark themes with automatic system theme support\n• Added 4×2 & 2×2 Home Screen Widgets with live prayer countdown\n• Added pre-prayer reminders with a gentle alert sound\n• Added Sheikh Al-Naqshbandi Adhan, dedicated Fajr Adhan & volume-button stop\n• Added automatic seasonal app icons for Ramadan and Eid"
 }

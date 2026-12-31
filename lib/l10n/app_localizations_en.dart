@@ -27,6 +27,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retryAgain => 'Try Again';
 
   @override
+  String get openLocationSettings => 'Location Settings';
+
+  @override
   String get onboardingNotificationTitle => 'Never Miss A Prayer';
 
   @override
@@ -204,7 +207,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutAndRateUs => 'About & Rate Us';
 
   @override
-  String get versionNumber => 'v1.1.0';
+  String get versionNumber => 'v1.2.0';
 
   @override
   String get developerName => 'Ahmed Salah';
@@ -402,7 +405,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get privacyFooterVersion => 'Pray in Time • Version 1.1.0';
+  String get privacyFooterVersion => 'Pray in Time • Version 1.2.0';
 
   @override
   String get privacyLastUpdated => 'Last Updated: December 2026';
@@ -501,6 +504,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adhanSoundQatamiSubtitle => 'Melodious soulful Adhan';
+
+  @override
+  String get adhanSoundNaqshbandi => 'Sheikh Sayed Al-Naqshbandi';
+
+  @override
+  String get adhanSoundNaqshbandiSubtitle => 'Classic serene Adhan';
 
   @override
   String adhanSoundSaved(String name) {

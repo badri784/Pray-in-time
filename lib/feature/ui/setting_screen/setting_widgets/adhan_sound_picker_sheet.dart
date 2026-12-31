@@ -86,47 +86,57 @@ class _AdhanSoundPickerSheetState extends State<AdhanSoundPickerSheet> {
   Widget build(BuildContext context) {
     final p = context.palette;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: p.sheetBg,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        border: Border(
-          top: BorderSide(
-            color: p.gold.withValues(alpha: 0.25),
-            width: 1,
-          ),
+    return SafeArea(
+      top: false,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.88,
         ),
-      ),
-      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 28.h),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 44.w,
-              height: 4.h,
-              decoration: BoxDecoration(
-                color: p.textMuted.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(10.r),
+        child: Container(
+          decoration: BoxDecoration(
+            color: p.sheetBg,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+            border: Border(
+              top: BorderSide(
+                color: p.gold.withValues(alpha: 0.25),
+                width: 1,
               ),
             ),
           ),
-          Gap(18.h),
-          const _SheetHeader(),
-          Gap(18.h),
-          ...AdhanSound.all.map(
-            (sound) => _SoundOptionTile(
-              sound: sound,
-              isSelected: sound.id == _selectedId,
-              isPlaying: sound.id == _playingId,
-              onSelect: () => _selectSound(sound),
-              onTogglePreview: () => _togglePreview(sound),
+          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 28.h),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 44.w,
+                    height: 4.h,
+                    decoration: BoxDecoration(
+                      color: p.textMuted.withValues(alpha: 0.3),
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                  ),
+                ),
+                Gap(18.h),
+                const _SheetHeader(),
+                Gap(18.h),
+                ...AdhanSound.all.map(
+                  (sound) => _SoundOptionTile(
+                    sound: sound,
+                    isSelected: sound.id == _selectedId,
+                    isPlaying: sound.id == _playingId,
+                    onSelect: () => _selectSound(sound),
+                    onTogglePreview: () => _togglePreview(sound),
+                  ),
+                ),
+                Gap(14.h),
+                _SheetActionButtons(onBack: _handleBack, onSave: _handleSave),
+              ],
             ),
           ),
-          Gap(14.h),
-          _SheetActionButtons(onBack: _handleBack, onSave: _handleSave),
-        ],
+        ),
       ),
     );
   }
