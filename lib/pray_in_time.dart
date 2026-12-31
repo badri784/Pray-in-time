@@ -1,5 +1,6 @@
 import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:toastification/toastification.dart';
@@ -58,19 +59,26 @@ class PrayerInTimeApp extends StatelessWidget {
                           myTheme.brightness == Brightness.dark
                           ? AppTheme.darkTheme(locale)
                           : AppTheme.lightTheme(locale);
-                      return MaterialApp(
-                        debugShowCheckedModeBanner: false,
-                        scrollBehavior: const _AppScrollBehavior(),
-                        onGenerateTitle: (ctx) => ctx.l10n.appTitle,
-                        locale: locale,
-                        localizationsDelegates:
-                            AppLocalizations.localizationsDelegates,
-                        supportedLocales: AppLocalizations.supportedLocales,
-                        theme: activeTheme,
-                        initialRoute: isFirstLaunch
-                            ? Routes.notificationAccess
-                            : Routes.homeScreen,
-                        onGenerateRoute: appRouter.generateRoute,
+                      final SystemUiOverlayStyle overlayStyle =
+                          activeTheme.brightness == Brightness.dark
+                          ? AppTheme.darkOverlayStyle
+                          : AppTheme.lightOverlayStyle;
+                      return AnnotatedRegion<SystemUiOverlayStyle>(
+                        value: overlayStyle,
+                        child: MaterialApp(
+                          debugShowCheckedModeBanner: false,
+                          scrollBehavior: const _AppScrollBehavior(),
+                          onGenerateTitle: (ctx) => ctx.l10n.appTitle,
+                          locale: locale,
+                          localizationsDelegates:
+                              AppLocalizations.localizationsDelegates,
+                          supportedLocales: AppLocalizations.supportedLocales,
+                          theme: activeTheme,
+                          initialRoute: isFirstLaunch
+                              ? Routes.notificationAccess
+                              : Routes.homeScreen,
+                          onGenerateRoute: appRouter.generateRoute,
+                        ),
                       );
                     },
                   );

@@ -1,9 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_color.dart';
 import 'app_palette.dart';
 
 class AppTheme {
+  static const SystemUiOverlayStyle lightOverlayStyle = SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.dark,
+    statusBarBrightness: Brightness.light,
+  );
+
+  static const SystemUiOverlayStyle darkOverlayStyle = SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+  );
+
   static ThemeData lightTheme([Locale? locale]) {
     final bool isArabic = locale?.languageCode == 'ar';
     final String? fontFamily = isArabic
@@ -21,6 +34,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         elevation: 0,
+        systemOverlayStyle: lightOverlayStyle,
       ),
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.lightEmerald,
@@ -57,6 +71,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         elevation: 0,
+        systemOverlayStyle: darkOverlayStyle,
       ),
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primaryEmerald,

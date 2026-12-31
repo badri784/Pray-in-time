@@ -115,7 +115,7 @@ flutter_native_splash:
 
   # hide notif bar on android. ios already hides it by default. 
   # Has no effect in web since web has no notification bar.
-  fullscreen: true                # default false
+  fullscreen: false               # default false
   # if you dont want to hide notif bar, for android just set this to false,
   # but for ios, add this to your flutter main():
   # WidgetsFlutterBinding.ensureInitialized(); 
